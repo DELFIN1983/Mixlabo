@@ -18,7 +18,7 @@
 <body><main>
 <header><h1>🍹 MixLabo Admin</h1><div><a href="./index.html">← На сайт</a> <button id="lang" class="soft" type="button">🇩🇪 DE</button></div></header>
 <section class="panel" id="loginPanel"><h2 id="loginTitle">Вход администратора</h2><form id="loginForm"><label id="emailLabel" for="email">Электронная почта</label><input type="email" id="email" autocomplete="username" required><label id="passwordLabel" for="password">Пароль</label><input type="password" id="password" autocomplete="current-password" required><p><button type="submit" id="loginButton">Войти</button></p></form></section>
-<section class="panel hide" id="adminPanel"><button id="recipeToggle" type="button" class="soft">🍓 Рецепты / Rezepte</button><button id="socialToggle" type="button" class="soft">📣 Auto Publish / Telegram</button><h2 id="reviewsTitle">Управление отзывами</h2><div><button class="soft" id="reload" type="button">Обновить</button><button class="soft" id="logout" type="button">Выйти</button></div><p class="meta" id="count"></p><div id="list"></div></section>
+<section class="panel hide" id="adminPanel"><button id="recipeToggle" type="button" class="soft">🍓 Рецепты / Rezepte</button><button id="socialToggle" type="button" class="soft">📣 Control Center / Публикации</button><h2 id="reviewsTitle">Управление отзывами</h2><div><button class="soft" id="reload" type="button">Обновить</button><button class="soft" id="logout" type="button">Выйти</button></div><p class="meta" id="count"></p><div id="list"></div></section>
 <section class="panel hide recipe-editor" id="recipePanel">
 <h2 id="recipeHeading">🍓 Публикация рецептов / Rezepte veröffentlichen</h2>
 <p class="meta">Полученный через Formspree рецепт сначала проверьте. Затем внесите сюда название, состав и способ приготовления на двух языках. После проверки нажмите «Опубликовать на сайте» — страница обновится через Cloudflare. Резервная кнопка сохраняет файл recipes.html на компьютер. Данные черновиков хранятся только в этом браузере.</p>
@@ -46,9 +46,9 @@
 <p class="meta">Публикация загружает действующий recipes.html, сохраняет старые рецепты и добавляет новые. Никаких ручных загрузок GitHub при успешной автоматической публикации не требуется.</p><p class="meta">После загрузки файла ссылка будет: <a href="./recipes.html" target="_blank" rel="noopener">mixlabo.de/recipes.html</a>. Кнопка «Рецепты» на главной странице уже работает.</p>
 </section>
 <section class="panel hide recipe-editor" id="socialPanel">
-<h2>📣 MixLabo Auto Publish — Telegram</h2>
+<h2>📣 MixLabo Control Center 2.0</h2>
 <p class="meta">Публикация в @MixLaboOfficial. Фото и видео должны уже находиться на mixlabo.de. / Medien müssen bereits auf mixlabo.de liegen.</p>
-<form id="socialForm" novalidate>
+<p class="meta">Telegram — подключён. YouTube, Instagram, Facebook и MixLabo — подключение к общему журналу ещё не выполнено. TikTok — вручную.</p><form id="socialForm" novalidate>
 <label for="socialType">Тип / Typ</label><select id="socialType"><option value="text">Текст / Text</option><option value="photo">Фото / Foto</option><option value="video">Видео / Video</option></select>
 <div id="socialMedia" class="hide"><label for="socialUrl">Ссылка на файл / Medien-URL</label><input id="socialUrl" type="url" disabled placeholder="https://mixlabo.de/…"></div>
 <label for="socialText">Текст, описание, хештеги (RU / DE / EN)</label><textarea id="socialText" maxlength="4096" placeholder="Название, описание, #MixLabo"></textarea>
@@ -56,7 +56,11 @@
 <p class="meta">Ключ не сохраняется. / Schlüssel wird nicht gespeichert.</p>
 <button id="socialSend" class="success" type="submit">🚀 Опубликовать в Telegram / Veröffentlichen</button>
 <p id="socialStatus" class="status" role="status" aria-live="polite"></p>
-</form></section>
+</form>
+<div class="panel"><h3>Журнал публикаций / Veröffentlichungen</h3>
+<p class="meta">Последние 100 записей модуля. Старые посты и ручные изменения в Telegram не синхронизируются автоматически.</p>
+<button id="journalLoad" type="button" class="soft">👁 Посмотреть публикации / Anzeigen</button>
+<p id="journalStatus" class="status" role="status" aria-live="polite"></p><div id="journalList"></div></div></section>
 <p class="status" id="status" role="status" aria-live="polite"></p>
 </main>
 <script>
@@ -74,7 +78,7 @@ const t=()=>dictionary[language];
 function status(message,isError=false){$('status').textContent=message;$('status').className=isError?'status error':'status'}
 function setBusy(v){busy=v;document.querySelectorAll('button').forEach(x=>{if(x.id!=='lang')x.disabled=v})}
 function headers(){return {'apikey':KEY,'Authorization':'Bearer '+token,'Content-Type':'application/json'}}
-function logout(message=''){$('socialPanel').classList.add('hide');$('socialKey').value='';$('recipePanel').classList.add('hide');token=null;expiry=0;$('adminPanel').classList.add('hide');$('loginPanel').classList.remove('hide');$('password').value='';$('list').replaceChildren();status(message)}
+function logout(message=''){$('socialPanel').classList.add('hide');$('socialKey').value='';$('journalList').replaceChildren();$('journalStatus').textContent='';$('recipePanel').classList.add('hide');token=null;expiry=0;$('adminPanel').classList.add('hide');$('loginPanel').classList.remove('hide');$('password').value='';$('list').replaceChildren();status(message)}
 async function request(path,options={}){
 if(!token||Date.now()>expiry){logout(t().unauthorized);throw Error(t().unauthorized)}
 const response=await fetch(URL+'/rest/v1/reviews'+path,{...options,headers:{...headers(),...(options.headers||{})},cache:'no-store'});
@@ -319,7 +323,7 @@ $('socialType').onchange=syncSocialType;
 syncSocialType();
 window.addEventListener('pageshow',syncSocialType);
 $('socialForm').onsubmit=async e=>{
- e.preventDefault();if(socialBusy)return;
+ e.preventDefault();if(socialBusy||journalBusy)return;
  if(!token||Date.now()>expiry){logout(t().unauthorized);return}
  const info=$('socialStatus'),btn=$('socialSend'),type=$('socialType').value,text=$('socialText').value.trim(),key=$('socialKey').value;
  if(!['text','photo','video'].includes(type)){info.textContent='Выберите тип публикации.';return}
@@ -336,10 +340,55 @@ $('socialForm').onsubmit=async e=>{
   const response=await fetch(SOCIAL_ENDPOINT,{method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:serialized});
   const result=await response.json();
   if(!response.ok||result.success!==true||result.platform!=='Telegram'||!result.message_id)throw Error('HTTP '+response.status+(result.error_code?' / Telegram '+result.error_code:''));
-  lastSocialPayload=serialized;info.textContent='✅ Telegram подтвердил публикацию / Veröffentlicht. ID: '+result.message_id;
+  lastSocialPayload=serialized;info.textContent='✅ Telegram подтвердил публикацию / Veröffentlicht. ID: '+result.message_id+(result.warning?' — '+result.warning:'');
  }catch(err){info.textContent='⚠️ Нет подтверждения: '+err.message+'. Проверьте канал перед повторной отправкой.';}
  finally{socialBusy=false;btn.disabled=false;}
 };
+
+
+// Unified journal: only authenticated requests; no credentials persisted.
+let journalBusy=false;
+async function journalRequest(payload,key){
+ const r=await fetch(SOCIAL_ENDPOINT,{method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify(payload)});
+ const j=await r.json();if(!r.ok||j.success!==true)throw Error(j.description||j.error||('HTTP '+r.status));return j;
+}
+function journalNode(tag,value){const n=document.createElement(tag);n.textContent=value;return n;}
+function journalRender(rows){
+ const root=$('journalList');root.replaceChildren();
+ if(!rows.length)root.append(journalNode('p','Публикаций пока нет / Keine Einträge'));
+ for(const r of rows){
+  const a=document.createElement('article');a.className='review';
+  a.append(journalNode('strong',r.platform+' · '+r.type+' · '+r.status),journalNode('p',new Date(r.created_at).toLocaleString()),journalNode('p',r.text||''));
+  if(r.platform==='Telegram'&&/^\d+$/.test(String(r.remote_id))&&r.status==='published'){
+   const link=document.createElement('a');link.href='https://t.me/MixLaboOfficial/'+r.remote_id;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Открыть публикацию / Öffnen';a.append(link);
+   const buttons=document.createElement('div');buttons.className='actions';
+   buttons.append(makeButton('Редактировать / Bearbeiten','soft',()=>journalAction('edit',r)));
+   if(Date.now()-Date.parse(r.created_at)<48*3600000)buttons.append(makeButton('Удалить / Löschen','danger',()=>journalAction('delete',r)));
+   else buttons.append(journalNode('p','Удаление через бота: срок 48 часов истёк.'));
+   a.append(buttons);
+  }
+  root.append(a);
+ }
+}
+async function journalAction(action,row){
+ if(journalBusy||socialBusy||busy)return;
+ if(!token||Date.now()>expiry){logout(t().unauthorized);return;}
+ const info=$('journalStatus'),key=$('socialKey').value;
+ if(!key.trim()){info.textContent='Введите ADMIN_KEY в поле выше.';$('socialKey').focus();return;}
+ const payload={action};
+ if(row)payload.id=row.id;
+ if(action==='edit'){const v=prompt('Новый текст / Neuer Text',row.text||'');if(v===null)return;payload.text=v;}
+ if(action==='delete'&&!confirm('Удалить эту публикацию из Telegram? / Beitrag löschen?'))return;
+ journalBusy=true;$('journalLoad').disabled=true;$('socialSend').disabled=true;info.textContent='Выполняется…';$('socialKey').value='';
+ try{
+  const result=await journalRequest(payload,key);
+  const list=action==='list'?result:await journalRequest({action:'list'},key);
+  if(!token||Date.now()>expiry){logout(t().unauthorized);return;}
+  journalRender(list.publications||[]);info.textContent=result.warning||'✅ Журнал обновлён / Aktualisiert';
+ }catch(e){info.textContent='⚠️ '+e.message+' — проверьте канал перед повторным действием.';}
+ finally{journalBusy=false;$('journalLoad').disabled=false;$('socialSend').disabled=false;}
+}
+$('journalLoad').onclick=()=>journalAction('list');
 
 $('reload').onclick=()=>load();$('logout').onclick=()=>logout();applyLanguage();
 </script>
