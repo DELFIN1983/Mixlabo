@@ -18,7 +18,7 @@
 <body><main>
 <header><h1>🍹 MixLabo Admin</h1><div><a href="./index.html">← На сайт</a> <button id="lang" class="soft" type="button">🇩🇪 DE</button></div></header>
 <section class="panel" id="loginPanel"><h2 id="loginTitle">Вход администратора</h2><form id="loginForm"><label id="emailLabel" for="email">Электронная почта</label><input type="email" id="email" autocomplete="username" required><label id="passwordLabel" for="password">Пароль</label><input type="password" id="password" autocomplete="current-password" required><p><button type="submit" id="loginButton">Войти</button></p></form></section>
-<section class="panel hide" id="adminPanel"><button id="recipeToggle" type="button" class="soft">🍓 Рецепты / Rezepte</button><h2 id="reviewsTitle">Управление отзывами</h2><div><button class="soft" id="reload" type="button">Обновить</button><button class="soft" id="logout" type="button">Выйти</button></div><p class="meta" id="count"></p><div id="list"></div></section>
+<section class="panel hide" id="adminPanel"><button id="recipeToggle" type="button" class="soft">🍓 Рецепты / Rezepte</button><button id="socialToggle" type="button" class="soft">📣 Auto Publish / Telegram</button><h2 id="reviewsTitle">Управление отзывами</h2><div><button class="soft" id="reload" type="button">Обновить</button><button class="soft" id="logout" type="button">Выйти</button></div><p class="meta" id="count"></p><div id="list"></div></section>
 <section class="panel hide recipe-editor" id="recipePanel">
 <h2 id="recipeHeading">🍓 Публикация рецептов / Rezepte veröffentlichen</h2>
 <p class="meta">Полученный через Formspree рецепт сначала проверьте. Затем внесите сюда название, состав и способ приготовления на двух языках. После проверки нажмите «Опубликовать на сайте» — страница обновится через Cloudflare. Резервная кнопка сохраняет файл recipes.html на компьютер. Данные черновиков хранятся только в этом браузере.</p>
@@ -45,6 +45,18 @@
 <button id="recipeExport" class="soft" type="button">📥 Резервная копия recipes.html</button>
 <p class="meta">Публикация загружает действующий recipes.html, сохраняет старые рецепты и добавляет новые. Никаких ручных загрузок GitHub при успешной автоматической публикации не требуется.</p><p class="meta">После загрузки файла ссылка будет: <a href="./recipes.html" target="_blank" rel="noopener">mixlabo.de/recipes.html</a>. Кнопка «Рецепты» на главной странице уже работает.</p>
 </section>
+<section class="panel hide recipe-editor" id="socialPanel">
+<h2>📣 MixLabo Auto Publish — Telegram</h2>
+<p class="meta">Публикация в @MixLaboOfficial. Фото и видео должны уже находиться на mixlabo.de. / Medien müssen bereits auf mixlabo.de liegen.</p>
+<form id="socialForm">
+<label for="socialType">Тип / Typ</label><select id="socialType"><option value="text">Текст / Text</option><option value="photo">Фото / Foto</option><option value="video">Видео / Video</option></select>
+<div id="socialMedia" class="hide"><label for="socialUrl">Ссылка на файл / Medien-URL</label><input id="socialUrl" type="url" placeholder="https://mixlabo.de/…"></div>
+<label for="socialText">Текст, описание, хештеги (RU / DE / EN)</label><textarea id="socialText" maxlength="4096" placeholder="Название, описание, #MixLabo"></textarea>
+<label for="socialKey">ADMIN_KEY (Cloudflare)</label><input id="socialKey" type="password" autocomplete="off" spellcheck="false" required>
+<p class="meta">Ключ не сохраняется. / Schlüssel wird nicht gespeichert.</p>
+<button id="socialSend" class="success" type="submit">🚀 Опубликовать в Telegram / Veröffentlichen</button>
+<p id="socialStatus" class="status" role="status" aria-live="polite"></p>
+</form></section>
 <p class="status" id="status" role="status" aria-live="polite"></p>
 </main>
 <script>
@@ -62,7 +74,7 @@ const t=()=>dictionary[language];
 function status(message,isError=false){$('status').textContent=message;$('status').className=isError?'status error':'status'}
 function setBusy(v){busy=v;document.querySelectorAll('button').forEach(x=>{if(x.id!=='lang')x.disabled=v})}
 function headers(){return {'apikey':KEY,'Authorization':'Bearer '+token,'Content-Type':'application/json'}}
-function logout(message=''){$('recipePanel').classList.add('hide');token=null;expiry=0;$('adminPanel').classList.add('hide');$('loginPanel').classList.remove('hide');$('password').value='';$('list').replaceChildren();status(message)}
+function logout(message=''){$('socialPanel').classList.add('hide');$('socialKey').value='';$('recipePanel').classList.add('hide');token=null;expiry=0;$('adminPanel').classList.add('hide');$('loginPanel').classList.remove('hide');$('password').value='';$('list').replaceChildren();status(message)}
 async function request(path,options={}){
 if(!token||Date.now()>expiry){logout(t().unauthorized);throw Error(t().unauthorized)}
 const response=await fetch(URL+'/rest/v1/reviews'+path,{...options,headers:{...headers(),...(options.headers||{})},cache:'no-store'});
@@ -295,6 +307,34 @@ $('recipePublish').onclick=async()=>{
   $('publishKey').value='';
  }catch(err){info.textContent='⚠️ Не опубликовано или подтверждение отсутствует: '+err.message;}
  finally{btn.disabled=false}
+};
+
+
+// Telegram publisher: credentials are supplied only for explicit requests.
+const SOCIAL_ENDPOINT='https://mixlabo-auto-publish.kislowodsk63.workers.dev/';
+let socialBusy=false, lastSocialPayload=null;
+$('socialToggle').onclick=()=>{if(!token||Date.now()>expiry){logout(t().unauthorized);return} $('socialPanel').classList.toggle('hide');};
+$('socialType').onchange=()=>{const media=$('socialType').value!=='text';$('socialMedia').classList.toggle('hide',!media);$('socialUrl').required=media;$('socialText').maxLength=media?1024:4096;};
+$('socialForm').onsubmit=async e=>{
+ e.preventDefault();if(socialBusy)return;
+ if(!token||Date.now()>expiry){logout(t().unauthorized);return}
+ const info=$('socialStatus'),btn=$('socialSend'),type=$('socialType').value,text=$('socialText').value.trim(),key=$('socialKey').value;
+ const payload={type,text};
+ if(!key){info.textContent='Введите ADMIN_KEY.';return}
+ if((type==='text'&&!text)||text.length>(type==='text'?4096:1024)){info.textContent='Проверьте длину текста / Textlänge prüfen.';return}
+ if(type!=='text'){try{const u=new globalThis.URL($('socialUrl').value.trim());if(u.origin!=='https://mixlabo.de'||u.username||u.password)throw Error();payload.url=u.href;}catch{info.textContent='Нужна ссылка https://mixlabo.de/…';return}}
+ const serialized=JSON.stringify(payload);
+ if(serialized===lastSocialPayload){info.textContent='Этот материал уже отправлен в текущей сессии. Измените содержимое перед новой отправкой.';return}
+ if(!confirm('Опубликовать в Telegram @MixLaboOfficial? / Jetzt veröffentlichen?'))return;
+ socialBusy=true;btn.disabled=true;info.textContent='Отправка… / Wird gesendet…';
+ $('socialKey').value='';
+ try{
+  const response=await fetch(SOCIAL_ENDPOINT,{method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:serialized});
+  const result=await response.json();
+  if(!response.ok||result.success!==true||result.platform!=='Telegram'||!result.message_id)throw Error('HTTP '+response.status+(result.error_code?' / Telegram '+result.error_code:''));
+  lastSocialPayload=serialized;info.textContent='✅ Telegram подтвердил публикацию / Veröffentlicht. ID: '+result.message_id;
+ }catch(err){info.textContent='⚠️ Нет подтверждения: '+err.message+'. Проверьте канал перед повторной отправкой.';}
+ finally{socialBusy=false;btn.disabled=false;}
 };
 
 $('reload').onclick=()=>load();$('logout').onclick=()=>logout();applyLanguage();
