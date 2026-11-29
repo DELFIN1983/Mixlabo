@@ -48,9 +48,9 @@
 <section class="panel hide recipe-editor" id="socialPanel">
 <h2>📣 MixLabo Auto Publish — Telegram</h2>
 <p class="meta">Публикация в @MixLaboOfficial. Фото и видео должны уже находиться на mixlabo.de. / Medien müssen bereits auf mixlabo.de liegen.</p>
-<form id="socialForm">
+<form id="socialForm" novalidate>
 <label for="socialType">Тип / Typ</label><select id="socialType"><option value="text">Текст / Text</option><option value="photo">Фото / Foto</option><option value="video">Видео / Video</option></select>
-<div id="socialMedia" class="hide"><label for="socialUrl">Ссылка на файл / Medien-URL</label><input id="socialUrl" type="url" placeholder="https://mixlabo.de/…"></div>
+<div id="socialMedia" class="hide"><label for="socialUrl">Ссылка на файл / Medien-URL</label><input id="socialUrl" type="url" disabled placeholder="https://mixlabo.de/…"></div>
 <label for="socialText">Текст, описание, хештеги (RU / DE / EN)</label><textarea id="socialText" maxlength="4096" placeholder="Название, описание, #MixLabo"></textarea>
 <label for="socialKey">ADMIN_KEY (Cloudflare)</label><input id="socialKey" type="password" autocomplete="off" spellcheck="false" required>
 <p class="meta">Ключ не сохраняется. / Schlüssel wird nicht gespeichert.</p>
@@ -314,13 +314,17 @@ $('recipePublish').onclick=async()=>{
 const SOCIAL_ENDPOINT='https://mixlabo-auto-publish.kislowodsk63.workers.dev/';
 let socialBusy=false, lastSocialPayload=null;
 $('socialToggle').onclick=()=>{if(!token||Date.now()>expiry){logout(t().unauthorized);return} $('socialPanel').classList.toggle('hide');};
-$('socialType').onchange=()=>{const media=$('socialType').value!=='text';$('socialMedia').classList.toggle('hide',!media);$('socialUrl').required=media;$('socialText').maxLength=media?1024:4096;};
+function syncSocialType(){const media=$('socialType').value!=='text';$('socialMedia').classList.toggle('hide',!media);$('socialUrl').disabled=!media;$('socialUrl').required=media;$('socialText').maxLength=media?1024:4096;}
+$('socialType').onchange=syncSocialType;
+syncSocialType();
+window.addEventListener('pageshow',syncSocialType);
 $('socialForm').onsubmit=async e=>{
  e.preventDefault();if(socialBusy)return;
  if(!token||Date.now()>expiry){logout(t().unauthorized);return}
  const info=$('socialStatus'),btn=$('socialSend'),type=$('socialType').value,text=$('socialText').value.trim(),key=$('socialKey').value;
+ if(!['text','photo','video'].includes(type)){info.textContent='Выберите тип публикации.';return}
  const payload={type,text};
- if(!key){info.textContent='Введите ADMIN_KEY.';return}
+ if(!key.trim()){info.textContent='Введите ADMIN_KEY.';$('socialKey').focus();return}
  if((type==='text'&&!text)||text.length>(type==='text'?4096:1024)){info.textContent='Проверьте длину текста / Textlänge prüfen.';return}
  if(type!=='text'){try{const u=new globalThis.URL($('socialUrl').value.trim());if(u.origin!=='https://mixlabo.de'||u.username||u.password)throw Error();payload.url=u.href;}catch{info.textContent='Нужна ссылка https://mixlabo.de/…';return}}
  const serialized=JSON.stringify(payload);
