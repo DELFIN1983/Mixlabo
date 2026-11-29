@@ -72,6 +72,7 @@ const englishOverlays=overlays.map((x,i)=>[["Home", "Recipes", "Videos", "Ideas"
 function paintOverlay(){ghome.innerHTML=(lang==='en'?englishOverlays:overlays).map(([label,x,y,w,h,cls])=>`<div class="tr ${cls}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%">${label}</div>`).join('');}
 paintOverlay();
 document.querySelectorAll('[data-home-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.homeLang;render()});
+const neonRecipe={"ru": {"i": "100 г малины и ежевики, 100 г малинового мороженого, 150 мл молока, ½ банана, Киви, ягоды и мята для украшения", "m": "Взбейте ягоды, мороженое, молоко и банан до однородности. Перелейте в бокал, украсьте киви, ягодами и мятой."}, "de": {"i": "100 g Himbeeren und Brombeeren, 100 g Himbeereis, 150 ml Milch, ½ Banane, Kiwi, Beeren und Minze zum Garnieren", "m": "Beeren, Eis, Milch und Banane cremig mixen. In ein Glas gießen und mit Kiwi, Beeren und Minze garnieren."}, "en": {"i": "100 g raspberries and blackberries, 100 g raspberry ice cream, 150 ml milk, ½ banana, Kiwi, berries and mint to garnish", "m": "Blend the berries, ice cream, milk and banana until smooth. Pour into a glass and garnish with kiwi, berries and mint."}};
 function videoMarkup(){
  const german=lang==='de', english=lang==='en';
  const heading=english?'Our videos':german?'Unsere Videos':'Наши видео';
@@ -98,6 +99,7 @@ function videoMarkup(){
     </video>
   </section>
   <div class="ml-video-next">
+<section class="ml-video-item"><h2>🍓 NEON BERRY DREAM</h2><video controls playsinline preload="metadata" poster="MixLabo_Neon_Berry_Poster.jpg" aria-label="NEON BERRY DREAM"><source src="MixLabo_Neon_Berry_Dream.mp4" type="video/mp4"></video><details><summary>${english?'Show recipe':german?'Rezept anzeigen':'Показать рецепт'}</summary><p><strong>${L[lang].ingredients}:</strong> ${neonRecipe[lang].i}</p><p><strong>${L[lang].method}:</strong> ${neonRecipe[lang].m}</p></details></section>
    <section class="ml-video-item"><h2>🍹 Tropical Mirage</h2><p>${tropicalInfo}</p>
      <video controls playsinline preload="metadata" poster="MixLabo_Tropical_Poster.jpg" aria-label="Tropical Mirage">
        <source src="MixLabo_Tropical_Mirage_20s_with_original_sound.mp4" type="video/mp4">
