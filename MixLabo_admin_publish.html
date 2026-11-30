@@ -16,7 +16,7 @@
 </style>
 </head>
 <body><main>
-<header><h1>🍹 MixLabo Admin</h1><div><a href="./index.html">← На сайт</a> <button id="lang" class="soft" type="button">🇩🇪 DE</button></div></header>
+<header><h1>🍹 MixLabo Admin</h1><div><a href="./index.html">← На сайт</a> <button id="langRu" class="soft" type="button">RU</button> <button id="langDe" class="soft" type="button">DE</button> <button id="langEn" class="soft" type="button">EN</button></div></header>
 <section class="panel" id="loginPanel"><h2 id="loginTitle">Вход администратора</h2><form id="loginForm"><label id="emailLabel" for="email">Электронная почта</label><input type="email" id="email" autocomplete="username" required><label id="passwordLabel" for="password">Пароль</label><input type="password" id="password" autocomplete="current-password" required><p><button type="submit" id="loginButton">Войти</button></p></form></section>
 <section class="panel hide" id="adminPanel"><button id="recipeToggle" type="button" class="soft">🍓 Рецепты / Rezepte</button><button id="socialToggle" type="button" class="soft">📣 Control Center / Публикации</button><h2 id="reviewsTitle">Управление отзывами</h2><div><button class="soft" id="reload" type="button">Обновить</button><button class="soft" id="logout" type="button">Выйти</button></div><p class="meta" id="count"></p><div id="list"></div></section>
 <section class="panel hide recipe-editor" id="recipePanel">
@@ -46,9 +46,9 @@
 <p class="meta">Публикация загружает действующий recipes.html, сохраняет старые рецепты и добавляет новые. Никаких ручных загрузок GitHub при успешной автоматической публикации не требуется.</p><p class="meta">После загрузки файла ссылка будет: <a href="./recipes.html" target="_blank" rel="noopener">mixlabo.de/recipes.html</a>. Кнопка «Рецепты» на главной странице уже работает.</p>
 </section>
 <section class="panel hide recipe-editor" id="socialPanel">
-<h2>📣 MixLabo Control Center 2.0</h2>
+<h2>📣 MixLabo Control Center 2.2</h2>
 <p class="meta">Публикация в @MixLaboOfficial. Фото и видео должны уже находиться на mixlabo.de. / Medien müssen bereits auf mixlabo.de liegen.</p>
-<p class="meta">Telegram — подключён. YouTube, Instagram, Facebook и MixLabo — подключение к общему журналу ещё не выполнено. TikTok — вручную.</p><form id="socialForm" novalidate>
+<p class="meta">Telegram — подключён. YouTube — проверка и загрузка ниже. Instagram, Facebook и MixLabo — общий журнал пока не подключён. TikTok — вручную.</p><form id="socialForm" novalidate>
 <label for="socialType">Тип / Typ</label><select id="socialType"><option value="text">Текст / Text</option><option value="photo">Фото / Foto</option><option value="video">Видео / Video</option></select>
 <div id="socialMedia" class="hide"><label for="socialUrl">Ссылка на файл / Medien-URL</label><input id="socialUrl" type="url" disabled placeholder="https://mixlabo.de/…"></div>
 <label for="socialText">Текст, описание, хештеги (RU / DE / EN)</label><textarea id="socialText" maxlength="4096" placeholder="Название, описание, #MixLabo"></textarea>
@@ -57,6 +57,7 @@
 <button id="socialSend" class="success" type="submit">🚀 Опубликовать в Telegram / Veröffentlichen</button>
 <p id="socialStatus" class="status" role="status" aria-live="polite"></p>
 </form>
+<div class="panel" id="ytPanel"><h3>YouTube / Shorts</h3><p id="ytHelp" class="meta"></p><button id="ytCheck" type="button" class="soft"></button> <button id="ytConnect" type="button" class="soft" hidden></button><p id="ytStatus" role="status" aria-live="polite"></p><label id="ytUrlLabel" for="ytUrl"></label><input id="ytUrl" type="url" placeholder="https://mixlabo.de/video.mp4"><label id="ytTitleLabel" for="ytTitle"></label><input id="ytTitle" maxlength="100"><label id="ytDescLabel" for="ytDesc"></label><textarea id="ytDesc"></textarea><label id="ytPrivacyLabel" for="ytPrivacy"></label><select id="ytPrivacy"><option value="private">Private</option><option value="unlisted">Unlisted</option><option value="public">Public</option></select><label id="ytAudienceLabel" for="ytAudience"></label><select id="ytAudience"><option value="">—</option><option value="no">No / Нет / Nein</option><option value="yes">Yes / Да / Ja</option></select><button id="ytUpload" type="button" class="success" disabled></button></div>
 <div class="panel"><h3>Журнал публикаций / Veröffentlichungen</h3>
 <p class="meta">Последние 100 записей модуля. Старые посты и ручные изменения в Telegram не синхронизируются автоматически.</p>
 <button id="journalLoad" type="button" class="soft">👁 Посмотреть публикации / Anzeigen</button>
@@ -74,11 +75,12 @@ const $=id=>document.getElementById(id);
 const dictionary={
 ru:{loginTitle:'Вход администратора',emailLabel:'Электронная почта',passwordLabel:'Пароль',loginButton:'Войти',reviewsTitle:'Управление отзывами',reload:'Обновить',logout:'Выйти',pending:'Ожидает проверки',approved:'Одобрен',approve:'Одобрить',reject:'Отклонить',remove:'Удалить',empty:'Отзывов пока нет',count:'Всего отзывов: ',working:'Выполняется…',loading:'Загрузка отзывов…',signed:'Вход выполнен',badLogin:'Не удалось войти. Проверь почту и пароль.',unauthorized:'Сессия закончилась. Войди снова.',failed:'Ошибка запроса: ',deleteConfirm:'Удалить отзыв навсегда?',done:'Изменения сохранены',rating:'Оценка',recipe:'Рецепт',site:'О сайте'},
 de:{loginTitle:'Administrator-Anmeldung',emailLabel:'E-Mail-Adresse',passwordLabel:'Passwort',loginButton:'Anmelden',reviewsTitle:'Bewertungen verwalten',reload:'Aktualisieren',logout:'Abmelden',pending:'Wartet auf Freigabe',approved:'Freigegeben',approve:'Freigeben',reject:'Ablehnen',remove:'Löschen',empty:'Noch keine Bewertungen',count:'Bewertungen insgesamt: ',working:'Wird verarbeitet…',loading:'Bewertungen werden geladen…',signed:'Angemeldet',badLogin:'Anmeldung fehlgeschlagen. E-Mail und Passwort prüfen.',unauthorized:'Sitzung abgelaufen. Bitte erneut anmelden.',failed:'Anfrage fehlgeschlagen: ',deleteConfirm:'Bewertung endgültig löschen?',done:'Änderung gespeichert',rating:'Bewertung',recipe:'Rezept',site:'Zur Website'}};
+dictionary.en={loginTitle:'Administrator login',emailLabel:'Email',passwordLabel:'Password',loginButton:'Sign in',reviewsTitle:'Manage reviews',reload:'Refresh',logout:'Sign out',pending:'Pending',approved:'Approved',approve:'Approve',reject:'Reject',remove:'Delete',empty:'No reviews yet',count:'Total reviews: ',working:'Working…',loading:'Loading reviews…',signed:'Signed in',badLogin:'Login failed. Check email and password.',unauthorized:'Session expired. Sign in again.',failed:'Request failed: ',deleteConfirm:'Delete review permanently?',done:'Saved',rating:'Rating',recipe:'Recipe',site:'Website'};
 const t=()=>dictionary[language];
 function status(message,isError=false){$('status').textContent=message;$('status').className=isError?'status error':'status'}
-function setBusy(v){busy=v;document.querySelectorAll('button').forEach(x=>{if(x.id!=='lang')x.disabled=v})}
+function setBusy(v){busy=v;document.querySelectorAll('button').forEach(x=>{if(!['langRu','langDe','langEn'].includes(x.id))x.disabled=v})}
 function headers(){return {'apikey':KEY,'Authorization':'Bearer '+token,'Content-Type':'application/json'}}
-function logout(message=''){$('socialPanel').classList.add('hide');$('socialKey').value='';$('journalList').replaceChildren();$('journalStatus').textContent='';$('recipePanel').classList.add('hide');token=null;expiry=0;$('adminPanel').classList.add('hide');$('loginPanel').classList.remove('hide');$('password').value='';$('list').replaceChildren();status(message)}
+function logout(message=''){ytVerified=false;ytCanConnect=false;ytButtons();$('ytStatus').textContent='';$('socialPanel').classList.add('hide');$('socialKey').value='';$('journalList').replaceChildren();$('journalStatus').textContent='';$('recipePanel').classList.add('hide');token=null;expiry=0;$('adminPanel').classList.add('hide');$('loginPanel').classList.remove('hide');$('password').value='';$('list').replaceChildren();status(message)}
 async function request(path,options={}){
 if(!token||Date.now()>expiry){logout(t().unauthorized);throw Error(t().unauthorized)}
 const response=await fetch(URL+'/rest/v1/reviews'+path,{...options,headers:{...headers(),...(options.headers||{})},cache:'no-store'});
@@ -86,8 +88,8 @@ if(response.status===401){logout(t().unauthorized);throw Error(t().unauthorized)
 if(!response.ok){let msg='HTTP '+response.status;try{let body=await response.json();msg+=' '+(body.message||body.code||'')}catch{}throw Error(msg)}
 return response;
 }
-function applyLanguage(){const d=t();for(const id of ['loginTitle','emailLabel','passwordLabel','loginButton','reviewsTitle','reload','logout'])$(id).textContent=d[id];$('lang').textContent=language==='ru'?'🇩🇪 DE':'🇷🇺 RU';document.documentElement.lang=language}
-$('lang').onclick=()=>{language=language==='ru'?'de':'ru';applyLanguage();if(token)load()};
+function applyLanguage(){const d=t();for(const id of ['loginTitle','emailLabel','passwordLabel','loginButton','reviewsTitle','reload','logout'])$(id).textContent=d[id];for(const [id,l] of [['langRu','ru'],['langDe','de'],['langEn','en']]){$(id).setAttribute('aria-pressed',String(language===l));$(id).style.opacity=language===l?'1':'.65'}document.querySelector('header a').textContent=({ru:'← На сайт',de:'← Zur Website',en:'← Website'})[language];if(typeof translateYT==='function')translateYT();document.documentElement.lang=language}
+for(const [id,l] of [['langRu','ru'],['langDe','de'],['langEn','en']])$(id).onclick=()=>{language=l;applyLanguage();if(token)load()};
 $('loginForm').onsubmit=async event=>{
 event.preventDefault();if(busy)return;setBusy(true);status(t().working);
 try{
@@ -105,9 +107,9 @@ const rows=await response.json();$('count').textContent=t().count+rows.length;co
 if(!rows.length){const p=document.createElement('p');p.textContent=t().empty;container.append(p)}
 for(const r of rows){
 const article=document.createElement('article');article.className='review';
-const top=document.createElement('div');const name=document.createElement('strong');name.textContent=r.name|| (language==='ru'?'Гость':'Gast');top.append(name);
+const top=document.createElement('div');const name=document.createElement('strong');name.textContent=r.name|| ({ru:'Гость',de:'Gast',en:'Guest'})[language];top.append(name);
 const pill=document.createElement('span');pill.className='pill';pill.style.marginLeft='12px';pill.textContent=r.approved?t().approved:t().pending;top.append(pill);article.append(top);
-const meta=document.createElement('p');meta.className='meta';const when=new Date(r.created_at);meta.textContent='#'+r.id+' · '+(Number.isNaN(when.getTime())?'':when.toLocaleString(language==='ru'?'ru-RU':'de-DE'))+' · '+t().rating+': '+r.rating+' ★ · '+(r.recipe_id||t().site);article.append(meta);
+const meta=document.createElement('p');meta.className='meta';const when=new Date(r.created_at);meta.textContent='#'+r.id+' · '+(Number.isNaN(when.getTime())?'':when.toLocaleString(({ru:'ru-RU',de:'de-DE',en:'en-GB'})[language]))+' · '+t().rating+': '+r.rating+' ★ · '+(r.recipe_id||t().site);article.append(meta);
 const comment=document.createElement('p');comment.textContent=r.comment||'';article.append(comment);
 const actions=document.createElement('div');actions.className='actions';
 if(!r.approved)actions.append(makeButton(t().approve,'success',()=>change(r.id,true)));
@@ -323,7 +325,7 @@ $('socialType').onchange=syncSocialType;
 syncSocialType();
 window.addEventListener('pageshow',syncSocialType);
 $('socialForm').onsubmit=async e=>{
- e.preventDefault();if(socialBusy||journalBusy)return;
+ e.preventDefault();if(socialBusy||journalBusy||ytBusy)return;
  if(!token||Date.now()>expiry){logout(t().unauthorized);return}
  const info=$('socialStatus'),btn=$('socialSend'),type=$('socialType').value,text=$('socialText').value.trim(),key=$('socialKey').value;
  if(!['text','photo','video'].includes(type)){info.textContent='Выберите тип публикации.';return}
@@ -371,7 +373,7 @@ function journalRender(rows){
  }
 }
 async function journalAction(action,row){
- if(journalBusy||socialBusy||busy)return;
+ if(journalBusy||socialBusy||busy||ytBusy)return;
  if(!token||Date.now()>expiry){logout(t().unauthorized);return;}
  const info=$('journalStatus'),key=$('socialKey').value;
  if(!key.trim()){info.textContent='Введите ADMIN_KEY в поле выше.';$('socialKey').focus();return;}
@@ -390,6 +392,15 @@ async function journalAction(action,row){
 }
 $('journalLoad').onclick=()=>journalAction('list');
 
-$('reload').onclick=()=>load();$('logout').onclick=()=>logout();applyLanguage();
+
+let ytBusy=false, ytVerified=false, ytCanConnect=false;
+const ytWords={ru:['Используйте ADMIN_KEY выше. Сначала проверьте канал. MP4 должен быть на mixlabo.de.','Проверить канал','Подключить разрешение Google','Ссылка на MP4','Название','Описание','Видимость','Видео предназначено для детей?','Загрузить на YouTube'],de:['ADMIN_KEY oben eingeben. Kanal zuerst prüfen. MP4 muss auf mixlabo.de liegen.','Kanal prüfen','Google-Berechtigung verbinden','MP4-Link','Titel','Beschreibung','Sichtbarkeit','Für Kinder bestimmt?','Auf YouTube hochladen'],en:['Enter ADMIN_KEY above. Verify the channel first. MP4 must be hosted on mixlabo.de.','Verify channel','Connect Google permission','MP4 URL','Title','Description','Visibility','Made for kids?','Upload to YouTube']};
+function translateYT(){['ytHelp','ytCheck','ytConnect','ytUrlLabel','ytTitleLabel','ytDescLabel','ytPrivacyLabel','ytAudienceLabel','ytUpload'].forEach((id,i)=>$(id).textContent=ytWords[language][i]);}
+function ytButtons(){ $('ytCheck').disabled=ytBusy;$('ytConnect').disabled=ytBusy;$('ytConnect').hidden=!ytCanConnect;$('ytUpload').disabled=ytBusy||!ytVerified; }
+async function ytRequest(path,method,key,payload){const r=await fetch(SOCIAL_ENDPOINT+'youtube/'+path,{method,cache:'no-store',headers:{Authorization:'Bearer '+key,...(payload?{'Content-Type':'application/json'}:{})},...(payload?{body:JSON.stringify(payload)}:{})});const j=await r.json();if(!r.ok||!j.success){const e=Error(j.error||('HTTP '+r.status));e.detail=j;throw e;}return j;}
+async function ytAction(action){if(ytBusy||socialBusy||journalBusy||busy)return;if(!token||Date.now()>expiry){logout(t().unauthorized);return;}const key=$('socialKey').value;if(!key.trim()){$('ytStatus').textContent='ADMIN_KEY required';$('socialKey').focus();return;}let payload;if(action==='upload'){if(!ytVerified)return;let u;try{u=new globalThis.URL($('ytUrl').value.trim());if(u.origin!=='https://mixlabo.de'||u.username||u.password||!u.pathname.toLowerCase().endsWith('.mp4'))throw Error();}catch{$('ytStatus').textContent='MP4 URL: https://mixlabo.de/…';return;}if(!$('ytTitle').value.trim()||!$('ytAudience').value){$('ytStatus').textContent='Title + audience required / Название и аудитория обязательны';return;}payload={url:u.href,title:$('ytTitle').value.trim(),description:$('ytDesc').value,privacy:$('ytPrivacy').value,madeForKids:$('ytAudience').value==='yes'};if(!confirm('Upload to MixLabo YouTube / Загрузить на MixLabo? '+payload.privacy))return;}if(action==='start'&&!ytCanConnect)return;ytBusy=true;ytButtons();$('ytStatus').textContent='…';try{const j=await ytRequest(action,action==='channel'?'GET':'POST',key,payload);if(action==='channel'){ytVerified=j.verified===true;ytCanConnect=false;$('ytStatus').textContent=(ytVerified?'✅ ':'⚠️ ')+(j.channels||[]).map(c=>c.title+' '+c.handle+' ('+c.id+')').join(', ')+(ytVerified?'':' — MixLabo not verified');}else if(action==='start'){const u=new globalThis.URL(j.url);if(u.origin!=='https://accounts.google.com')throw Error('Unexpected authorization URL');ytVerified=false;ytCanConnect=false;location.assign(u.href);}else{$('ytStatus').textContent='✅ YouTube: '+j.video_id+(j.warning?' — '+j.warning:'');$('socialKey').value='';}}catch(e){if(action==='channel'){ytVerified=false;ytCanConnect=e.detail?.reauthorize===true||e.detail?.error==='YouTube authorization required';} $('ytStatus').textContent='⚠️ '+e.message+(e.detail?.reason?' / '+e.detail.reason:'')+(action==='upload'?' — Check YouTube before retrying.':'');}finally{ytBusy=false;ytButtons();}}
+$('ytCheck').onclick=()=>ytAction('channel');$('ytConnect').onclick=()=>ytAction('start');$('ytUpload').onclick=()=>ytAction('upload');
+
+$('reload').onclick=()=>load();$('logout').onclick=()=>logout();applyLanguage();ytButtons();
 </script>
 </body></html>
