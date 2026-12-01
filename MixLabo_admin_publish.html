@@ -48,7 +48,7 @@
 <section class="panel hide recipe-editor" id="socialPanel">
 <h2>📣 MixLabo Control Center 2.2</h2>
 <p class="meta">Публикация в @MixLaboOfficial. Фото и видео должны уже находиться на mixlabo.de. / Medien müssen bereits auf mixlabo.de liegen.</p>
-<p class="meta">Telegram — подключён. YouTube — проверка и загрузка ниже. Instagram, Facebook и MixLabo — общий журнал пока не подключён. TikTok — вручную.</p><form id="socialForm" novalidate>
+<p class="meta">Telegram — подключён. YouTube — проверка и загрузка ниже. Instagram — проверка подключения ниже. Facebook и MixLabo — общий журнал пока не подключён. TikTok — вручную.</p><form id="socialForm" novalidate>
 <label for="socialType">Тип / Typ</label><select id="socialType"><option value="text">Текст / Text</option><option value="photo">Фото / Foto</option><option value="video">Видео / Video</option></select>
 <div id="socialMedia" class="hide"><label for="socialUrl">Ссылка на файл / Medien-URL</label><input id="socialUrl" type="url" disabled placeholder="https://mixlabo.de/…"></div>
 <label for="socialText">Текст, описание, хештеги (RU / DE / EN)</label><textarea id="socialText" maxlength="4096" placeholder="Название, описание, #MixLabo"></textarea>
@@ -57,6 +57,7 @@
 <button id="socialSend" class="success" type="submit">🚀 Опубликовать в Telegram / Veröffentlichen</button>
 <p id="socialStatus" class="status" role="status" aria-live="polite"></p>
 </form>
+<div class="panel" id="igPanel"><h3>Instagram / Reels</h3><p class="meta">ADMIN_KEY ↑ · mixlabo.official</p><button id="igCheck" type="button" class="soft">Проверить Instagram / Verbindung prüfen / Check connection</button><p id="igStatus" role="status" aria-live="polite"></p></div>
 <div class="panel" id="ytPanel"><h3>YouTube / Shorts</h3><p id="ytHelp" class="meta"></p><button id="ytCheck" type="button" class="soft"></button> <button id="ytConnect" type="button" class="soft" hidden></button><p id="ytStatus" role="status" aria-live="polite"></p><label id="ytUrlLabel" for="ytUrl"></label><input id="ytUrl" type="url" placeholder="https://mixlabo.de/video.mp4"><label id="ytTitleLabel" for="ytTitle"></label><input id="ytTitle" maxlength="100"><label id="ytDescLabel" for="ytDesc"></label><textarea id="ytDesc"></textarea><label id="ytPrivacyLabel" for="ytPrivacy"></label><select id="ytPrivacy"><option value="private">Private</option><option value="unlisted">Unlisted</option><option value="public">Public</option></select><label id="ytAudienceLabel" for="ytAudience"></label><select id="ytAudience"><option value="">—</option><option value="no">No / Нет / Nein</option><option value="yes">Yes / Да / Ja</option></select><button id="ytUpload" type="button" class="success" disabled></button></div>
 <div class="panel"><h3>Журнал публикаций / Veröffentlichungen</h3>
 <p class="meta">Последние 100 записей модуля. Старые посты и ручные изменения в Telegram не синхронизируются автоматически.</p>
@@ -80,7 +81,7 @@ const t=()=>dictionary[language];
 function status(message,isError=false){$('status').textContent=message;$('status').className=isError?'status error':'status'}
 function setBusy(v){busy=v;document.querySelectorAll('button').forEach(x=>{if(!['langRu','langDe','langEn'].includes(x.id))x.disabled=v})}
 function headers(){return {'apikey':KEY,'Authorization':'Bearer '+token,'Content-Type':'application/json'}}
-function logout(message=''){ytVerified=false;ytCanConnect=false;ytButtons();$('ytStatus').textContent='';$('socialPanel').classList.add('hide');$('socialKey').value='';$('journalList').replaceChildren();$('journalStatus').textContent='';$('recipePanel').classList.add('hide');token=null;expiry=0;$('adminPanel').classList.add('hide');$('loginPanel').classList.remove('hide');$('password').value='';$('list').replaceChildren();status(message)}
+function logout(message=''){$('igStatus').textContent='';ytVerified=false;ytCanConnect=false;ytButtons();$('ytStatus').textContent='';$('socialPanel').classList.add('hide');$('socialKey').value='';$('journalList').replaceChildren();$('journalStatus').textContent='';$('recipePanel').classList.add('hide');token=null;expiry=0;$('adminPanel').classList.add('hide');$('loginPanel').classList.remove('hide');$('password').value='';$('list').replaceChildren();status(message)}
 async function request(path,options={}){
 if(!token||Date.now()>expiry){logout(t().unauthorized);throw Error(t().unauthorized)}
 const response=await fetch(URL+'/rest/v1/reviews'+path,{...options,headers:{...headers(),...(options.headers||{})},cache:'no-store'});
@@ -402,5 +403,7 @@ async function ytAction(action){if(ytBusy||socialBusy||journalBusy||busy)return;
 $('ytCheck').onclick=()=>ytAction('channel');$('ytConnect').onclick=()=>ytAction('start');$('ytUpload').onclick=()=>ytAction('upload');
 
 $('reload').onclick=()=>load();$('logout').onclick=()=>logout();applyLanguage();ytButtons();
+
+$('igCheck').onclick=async()=>{if(!token||Date.now()>expiry){logout(t().unauthorized);return;}const key=$('socialKey').value;if(!key.trim()){$('igStatus').textContent='ADMIN_KEY required';$('socialKey').focus();return;}const btn=$('igCheck');btn.disabled=true;$('igStatus').textContent='…';try{const r=await fetch(SOCIAL_ENDPOINT+'instagram/check',{headers:{Authorization:'Bearer '+key},cache:'no-store'});const j=await r.json();$('igStatus').textContent=r.ok&&j.verified?'✅ Instagram: '+j.username+' ('+j.id+')':'⚠️ '+(j.error||r.status)+' '+(j.details||[]).join('; ');}catch{$('igStatus').textContent='⚠️ Connection failed';}finally{btn.disabled=false;}};
 </script>
 </body></html>
