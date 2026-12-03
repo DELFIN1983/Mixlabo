@@ -21,14 +21,14 @@
 <section class="panel hide" id="adminPanel"><button id="recipeToggle" type="button" class="soft">🍓 Рецепты / Rezepte</button><button id="socialToggle" type="button" class="soft">📣 Control Center / Публикации</button><h2 id="reviewsTitle">Управление отзывами</h2><div><button class="soft" id="reload" type="button">Обновить</button><button class="soft" id="logout" type="button">Выйти</button></div><p class="meta" id="count"></p><div id="list"></div></section>
 <section class="panel hide recipe-editor" id="recipePanel">
 <h2 id="recipeHeading">🍓 Публикация рецептов / Rezepte veröffentlichen</h2>
-<p class="meta">Полученный через Formspree рецепт сначала проверьте. Затем внесите сюда название, состав и способ приготовления на двух языках. После проверки нажмите «Опубликовать на сайте» — страница обновится через Cloudflare. Резервная кнопка сохраняет файл recipes.html на компьютер. Данные черновиков хранятся только в этом браузере.</p>
-<div class="translate-controls"><button id="translateRuDe" type="button">🌐 Перевести RU → DE</button><button id="translateDeRu" type="button">🌐 Übersetzen DE → RU</button></div>
+<p class="meta">Полученный через Formspree рецепт сначала проверьте. Затем внесите сюда название, состав и способ приготовления на трёх языках. После проверки нажмите «Опубликовать на сайте» — страница обновится через Cloudflare. Резервная кнопка сохраняет файл recipes.html на компьютер. Данные черновиков хранятся только в этом браузере.</p>
+<div class="translate-controls"><button id="translateRuDe" type="button">🌐 Перевести RU → DE</button><button id="translateDeRu" type="button">🌐 Übersetzen DE → RU</button><button id="translateRuEn" type="button">🌐 RU → EN</button><button id="translateDeEn" type="button">🌐 DE → EN</button></div>
 <p class="meta">Заполни одну языковую колонку, затем нажми перевод: название, ингредиенты и приготовление заполнятся во второй колонке. Проверь перевод перед публикацией. Текст рецепта отправляется внешнему сервису MyMemory только после нажатия кнопки, без имени автора и почты. Бесплатный сервис имеет лимиты и требует интернет.</p>
 <p id="translateStatus" role="status" aria-live="polite"></p>
 <form id="recipeForm"><input type="hidden" id="recipeEditId">
-<div class="cols"><div><label for="recipeTitleRu">Название (RU) *</label><input id="recipeTitleRu" required maxlength="120"></div><div><label for="recipeTitleDe">Name (DE) *</label><input id="recipeTitleDe" required maxlength="120"></div></div>
-<div class="cols"><div><label for="recipeIngredientsRu">Ингредиенты (RU) *</label><textarea id="recipeIngredientsRu" required maxlength="2500"></textarea></div><div><label for="recipeIngredientsDe">Zutaten (DE) *</label><textarea id="recipeIngredientsDe" required maxlength="2500"></textarea></div></div>
-<div class="cols"><div><label for="recipeStepsRu">Приготовление (RU) *</label><textarea id="recipeStepsRu" required maxlength="3500"></textarea></div><div><label for="recipeStepsDe">Zubereitung (DE) *</label><textarea id="recipeStepsDe" required maxlength="3500"></textarea></div></div>
+<div class="cols"><div><label for="recipeTitleRu">Название (RU) *</label><input id="recipeTitleRu" required maxlength="120"></div><div><label for="recipeTitleDe">Name (DE) *</label><input id="recipeTitleDe" required maxlength="120"></div><div><label for="recipeTitleEn">Name (EN) *</label><input id="recipeTitleEn" required maxlength="120"></div></div>
+<div class="cols"><div><label for="recipeIngredientsRu">Ингредиенты (RU) *</label><textarea id="recipeIngredientsRu" required maxlength="2500"></textarea></div><div><label for="recipeIngredientsDe">Zutaten (DE) *</label><textarea id="recipeIngredientsDe" required maxlength="2500"></textarea></div><div><label for="recipeIngredientsEn">Ingredients (EN) *</label><textarea id="recipeIngredientsEn" required maxlength="2500"></textarea></div></div>
+<div class="cols"><div><label for="recipeStepsRu">Приготовление (RU) *</label><textarea id="recipeStepsRu" required maxlength="3500"></textarea></div><div><label for="recipeStepsDe">Zubereitung (DE) *</label><textarea id="recipeStepsDe" required maxlength="3500"></textarea></div><div><label for="recipeStepsEn">Preparation (EN) *</label><textarea id="recipeStepsEn" required maxlength="3500"></textarea></div></div>
 <div class="cols"><div><label for="recipeAuthor">Автор (только с разрешения)</label><input id="recipeAuthor" maxlength="100"></div><div><label for="recipeImage">Старое имя фото (не заполняй, если выбрал картинку ниже)</label><input id="recipeImage" placeholder="my-cocktail.jpg" maxlength="150"></div></div>
 <label for="recipePhotoFile">📷 Выбрать готовое изображение коктейля (JPG, PNG, WEBP)</label>
 <input id="recipePhotoFile" type="file" accept="image/jpeg,image/png,image/webp">
@@ -130,7 +130,7 @@ const RECIPE_IMAGES='mixlabo-recipe-images-v2';
 function getImages(){try{return JSON.parse(localStorage.getItem(RECIPE_IMAGES)||'{}')}catch{return {}}}
 function putImage(id,data){const imgs=getImages();imgs[id]=data;localStorage.setItem(RECIPE_IMAGES,JSON.stringify(imgs))}
 
-const recipeFields=['TitleRu','TitleDe','IngredientsRu','IngredientsDe','StepsRu','StepsDe','Author','Image'];
+const recipeFields=['TitleRu','TitleDe','TitleEn','IngredientsRu','IngredientsDe','IngredientsEn','StepsRu','StepsDe','StepsEn','Author','Image'];
 const recipeGet=id=>document.getElementById('recipe'+id);
 function readRecipes(){try{let x=JSON.parse(localStorage.getItem(RECIPE_STORE)||'[]');return Array.isArray(x)?x:[]}catch{return []}}
 function storeRecipes(rows){localStorage.setItem(RECIPE_STORE,JSON.stringify(rows));paintRecipes()}
@@ -176,10 +176,10 @@ async function remoteTranslate(text,from,to){
   return translated.join(' ').trim();
 }
 async function translateRecipe(from,to){
-  const button=$('translate'+(from==='ru'?'RuDe':'DeRu'));
+  const cap=x=>x[0].toUpperCase()+x.slice(1);const button=$('translate'+cap(from)+cap(to));
   const labels=['Title','Ingredients','Steps'];
-  const src=labels.map(x=>recipeGet(x+(from==='ru'?'Ru':'De')).value.trim());
-  const dst=labels.map(x=>recipeGet(x+(to==='ru'?'Ru':'De')));
+  const src=labels.map(x=>recipeGet(x+cap(from)).value.trim());
+  const dst=labels.map(x=>recipeGet(x+cap(to)));
   const info=$('translateStatus');
   if(src.some(x=>!x)){info.textContent=from==='ru'?'Сначала заполни название, ингредиенты и приготовление по-русски.':'Bitte zuerst Name, Zutaten und Zubereitung auf Deutsch ausfüllen.';return}
   if(dst.some(x=>x.value.trim())&&!confirm('Поля перевода уже содержат текст. Заменить их новым переводом? / Bereits vorhandene Übersetzung ersetzen?'))return;
@@ -195,6 +195,8 @@ async function translateRecipe(from,to){
 }
 $('translateRuDe').onclick=()=>translateRecipe('ru','de');
 $('translateDeRu').onclick=()=>translateRecipe('de','ru');
+$('translateRuEn').onclick=()=>translateRecipe('ru','en');
+$('translateDeEn').onclick=()=>translateRecipe('de','en');
 
 $('recipeToggle').onclick=()=>{$('recipePanel').classList.toggle('hide');paintRecipes()};
 $('recipeClear').onclick=()=>{$('recipeForm').reset();recipeGet('EditId').value='';pendingImage='';$('recipePhotoPreview').style.display='none'};
@@ -224,13 +226,13 @@ return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="v
 const rows=JSON.parse(document.getElementById('recipe-data').textContent);let de=false;const root=document.getElementById('recipes');function add(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}function render(){document.documentElement.lang=de?'de':'ru';document.getElementById('heading').textContent=de?'Rezepte':'Рецепты';document.getElementById('intro').textContent=de?'Von MixLabo geprüfte Rezepte':'Рецепты, проверенные редакцией MixLabo';document.getElementById('lang').textContent=de?'🇷🇺 RU':'🇩🇪 DE';root.replaceChildren();for(const r of rows){const c=add('article',undefined,'card');c.append(add('h2',de?r.titleDe:r.titleRu));if(r.image){const im=document.createElement('img');im.src='./'+encodeURIComponent(r.image);im.alt=de?r.titleDe:r.titleRu;im.loading='lazy';c.append(im)}if(r.author)c.append(add('p',(de?'Von: ':'Автор: ')+r.author,'muted'));c.append(add('h3',de?'Zutaten':'Ингредиенты'));c.append(add('p',de?r.ingredientsDe:r.ingredientsRu,'content'));c.append(add('h3',de?'Zubereitung':'Приготовление'));c.append(add('p',de?r.stepsDe:r.stepsRu,'content'));root.append(c)}if(!rows.length)root.textContent=de?'Noch keine Rezepte veröffentlicht.':'Пока нет опубликованных рецептов.';}document.getElementById('lang').onclick=()=>{de=!de;render()};render();<\/script></body></html>`;
 }
 function recipeArticle(doc,r,lang,img){
- const a=doc.createElement('article');a.className='recipe';a.dataset.lang=lang;
- const pic=doc.createElement('img');pic.className='drink';pic.alt=lang==='ru'?r.titleRu:r.titleDe;pic.loading='lazy';pic.src=img;
+ const a=doc.createElement('article');a.className='recipe';a.dataset.lang=lang;a.hidden=lang!=='ru';const suffix=lang[0].toUpperCase()+lang.slice(1);
+ const pic=doc.createElement('img');pic.className='drink';pic.alt=r['title'+suffix];pic.loading='lazy';pic.src=img;
  const d=doc.createElement('div');d.className='details';
- const h2=doc.createElement('h2');h2.textContent=lang==='ru'?r.titleRu:r.titleDe;d.append(h2);
+ const h2=doc.createElement('h2');h2.textContent=r['title'+suffix];d.append(h2);
  for(const [heading,value,tag] of [
-  [lang==='ru'?'Ингредиенты':'Zutaten',lang==='ru'?r.ingredientsRu:r.ingredientsDe,'ul'],
-  [lang==='ru'?'Приготовление':'Zubereitung',lang==='ru'?r.stepsRu:r.stepsDe,'ol']
+  [({ru:'Ингредиенты',de:'Zutaten',en:'Ingredients'})[lang],r['ingredients'+suffix],'ul'],
+  [({ru:'Приготовление',de:'Zubereitung',en:'Preparation'})[lang],r['steps'+suffix],'ol']
  ]){
   const h3=doc.createElement('h3');h3.textContent=heading;d.append(h3);
   const list=doc.createElement(tag);
@@ -261,22 +263,26 @@ if(already){
   );
   const oldRu=findCard('ru',r.titleRu);
   const oldDe=findCard('de',r.titleDe);
+  if(!r.titleEn||!r.ingredientsEn||!r.stepsEn){skipped++;continue;}
+  const oldEn=findCard('en',r.titleEn);
   if(!oldRu||!oldDe) throw Error('Не найдена пара RU/DE');
   const img=getImages()[r.id]||'';
   if(!img) throw Error('Нет изображения');
   oldRu.replaceWith(recipeArticle(doc,r,'ru',img));
   oldDe.replaceWith(recipeArticle(doc,r,'de',img));
+  if(oldEn)oldEn.replaceWith(recipeArticle(doc,r,'en',img));else foot.before(recipeArticle(doc,r,'en',img));
   added++;
   continue;
 }
 
   const img=getImages()[r.id]||'';
   if(!img){skipped++;continue}
-  for(const lang of ['ru','de'])foot.before(recipeArticle(doc,r,lang,img));
+  if(!r.titleEn||!r.ingredientsEn||!r.stepsEn)throw Error('Заполни английскую версию рецепта: '+r.titleRu);
+  for(const lang of ['ru','de','en'])foot.before(recipeArticle(doc,r,lang,img));
   added++;
  }
  if(!added)throw Error('Нет новых рецептов с изображениями. Сначала выбери фотографию и сохрани черновик.');
- doc.querySelectorAll('article.recipe[data-lang="de"]').forEach(el=>{el.hidden=true});
+ doc.querySelectorAll('article.recipe[data-lang="de"],article.recipe[data-lang="en"]').forEach(el=>{el.hidden=true});
  return {content:'<!doctype html>\n'+doc.documentElement.outerHTML,added,skipped};
 }
 $('recipeExport').onclick=async()=>{
