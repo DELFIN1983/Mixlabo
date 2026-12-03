@@ -23,7 +23,7 @@
 <h2 id="recipeHeading">🍓 Публикация рецептов / Rezepte veröffentlichen</h2>
 <p class="meta">Полученный через Formspree рецепт сначала проверьте. Затем внесите сюда название, состав и способ приготовления на трёх языках. После проверки нажмите «Опубликовать на сайте» — страница обновится через Cloudflare. Резервная кнопка сохраняет файл recipes.html на компьютер. Данные черновиков хранятся только в этом браузере.</p>
 <div class="translate-controls"><button id="translateRuDe" type="button">🌐 Перевести RU → DE</button><button id="translateDeRu" type="button">🌐 Übersetzen DE → RU</button><button id="translateRuEn" type="button">🌐 RU → EN</button><button id="translateDeEn" type="button">🌐 DE → EN</button></div>
-<p class="meta">Заполни одну языковую колонку, затем нажми перевод: название, ингредиенты и приготовление заполнятся во второй колонке. Проверь перевод перед публикацией. Текст рецепта отправляется внешнему сервису MyMemory только после нажатия кнопки, без имени автора и почты. Бесплатный сервис имеет лимиты и требует интернет.</p>
+<p class="meta">Заполни RU или DE, затем переведи во второй язык и EN. Проверь все три колонки перед сохранением. Проверь перевод перед публикацией. Текст рецепта отправляется внешнему сервису MyMemory только после нажатия кнопки, без имени автора и почты. Бесплатный сервис имеет лимиты и требует интернет.</p>
 <p id="translateStatus" role="status" aria-live="polite"></p>
 <form id="recipeForm"><input type="hidden" id="recipeEditId">
 <div class="cols"><div><label for="recipeTitleRu">Название (RU) *</label><input id="recipeTitleRu" required maxlength="120"></div><div><label for="recipeTitleDe">Name (DE) *</label><input id="recipeTitleDe" required maxlength="120"></div><div><label for="recipeTitleEn">Name (EN) *</label><input id="recipeTitleEn" required maxlength="120"></div></div>
@@ -50,7 +50,7 @@
 <p class="meta">Публикация в @MixLaboOfficial. Фото и видео должны уже находиться на mixlabo.de. / Medien müssen bereits auf mixlabo.de liegen.</p>
 <p class="meta">Telegram — подключён. YouTube — проверка и загрузка ниже. Instagram — проверка и публикация Reels ниже. Публикация рецептов на MixLabo — отдельная функция. TikTok — вручную.</p><form id="socialForm" novalidate>
 <label for="socialType">Тип / Typ</label><select id="socialType"><option value="text">Текст / Text</option><option value="photo">Фото / Foto</option><option value="video">Видео / Video</option></select>
-<div id="socialMedia" class="hide"><label for="socialUrl">Ссылка на файл / Medien-URL</label><input id="socialUrl" type="url" disabled placeholder="https://mixlabo.de/…"></div>
+<p class="meta">Для автоматического добавления в видеогалерею сайта загрузи готовое видео в корень GitHub с именем MixLabo_Name_with_recipe.mp4. После успешного развёртывания сайта ролик появится в разделе «Видео». Рецепт публикуется отдельно на трёх языках.</p><div id="socialMedia" class="hide"><label for="socialUrl">Ссылка на файл / Medien-URL</label><input id="socialUrl" type="url" disabled placeholder="https://mixlabo.de/…"></div>
 <label for="socialText">Текст, описание, хештеги (RU / DE / EN)</label><textarea id="socialText" maxlength="4096" placeholder="Название, описание, #MixLabo"></textarea>
 <label for="socialKey">ADMIN_KEY (Cloudflare)</label><input id="socialKey" type="password" autocomplete="off" spellcheck="false" required>
 <p class="meta">Ключ не сохраняется. / Schlüssel wird nicht gespeichert.</p>
@@ -266,7 +266,7 @@ if(already){
   if(!r.titleEn||!r.ingredientsEn||!r.stepsEn){skipped++;continue;}
   const oldEn=findCard('en',r.titleEn);
   if(!oldRu||!oldDe) throw Error('Не найдена пара RU/DE');
-  const img=getImages()[r.id]||'';
+  const img=getImages()[r.id]||oldRu.querySelector('img')?.getAttribute('src')||'';
   if(!img) throw Error('Нет изображения');
   oldRu.replaceWith(recipeArticle(doc,r,'ru',img));
   oldDe.replaceWith(recipeArticle(doc,r,'de',img));
