@@ -1,3 +1,4 @@
+// MixLabo publisher: Git-based deployment verification; runtime behavior unchanged.
 const REPO = "DELFIN1983/Mixlabo";
 const FILE = "recipes.html";
 const URL = `https://api.github.com/repos/${REPO}/contents/${FILE}`;
