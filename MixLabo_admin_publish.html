@@ -42,6 +42,12 @@
 <label for="publishKey">PUBLISH_KEY (секрет Cloudflare)</label><input id="publishKey" type="password" autocomplete="off" spellcheck="false" placeholder="Введи секретный ключ" style="max-width:520px">
 <button id="recipePublish" type="button" class="success">🚀 Опубликовать на сайте</button>
 <p id="publishStatus" class="status" role="status" aria-live="polite"></p></div>
+<div class="panel" id="siteVideoPanel" style="border-color:#315c80;margin:12px 0"><h3>🎬 Загрузка видео на MixLabo / Video hochladen / Upload video</h3>
+<p class="meta">MP4, max. 10 MiB. Используйте PUBLISH_KEY выше. Рецепты, обложки и соцсети не изменяются. / Rezepte, Vorschaubilder und soziale Medien bleiben unverändert. / Recipes, posters and social media are unchanged.</p>
+<label for="siteVideoFile">Выбрать MP4 / MP4 auswählen / Choose MP4</label><input id="siteVideoFile" type="file" accept=".mp4,video/mp4">
+<label for="siteVideoName">Имя файла на сайте / Dateiname / Filename</label><input id="siteVideoName" type="text" maxlength="113" spellcheck="false" placeholder="MixLabo_Ruby_Fire_with_recipe.mp4">
+<label><input id="siteVideoReplace" type="checkbox" style="display:inline;width:auto;vertical-align:middle"> Заменить существующее видео / Vorhandenes Video ersetzen / Replace existing video</label>
+<button id="siteVideoUpload" type="button" class="success">Загрузить MP4 / Hochladen / Upload</button><p id="siteVideoStatus" class="status" role="status" aria-live="polite"></p></div>
 <button id="recipeExport" class="soft" type="button">📥 Резервная копия recipes.html</button>
 <p class="meta">Публикация загружает действующий recipes.html, сохраняет старые рецепты и добавляет новые. Никаких ручных загрузок GitHub при успешной автоматической публикации не требуется.</p><p class="meta">После загрузки файла ссылка будет: <a href="./recipes.html" target="_blank" rel="noopener">mixlabo.de/recipes.html</a>. Кнопка «Рецепты» на главной странице уже работает.</p>
 </section>
@@ -82,7 +88,7 @@ const t=()=>dictionary[language];
 function status(message,isError=false){$('status').textContent=message;$('status').className=isError?'status error':'status'}
 function setBusy(v){busy=v;document.querySelectorAll('button').forEach(x=>{if(!['langRu','langDe','langEn'].includes(x.id))x.disabled=v})}
 function headers(){return {'apikey':KEY,'Authorization':'Bearer '+token,'Content-Type':'application/json'}}
-function logout(message=''){$('igStatus').textContent='';ytVerified=false;ytCanConnect=false;ytButtons();$('ytStatus').textContent='';$('socialPanel').classList.add('hide');$('socialKey').value='';$('journalList').replaceChildren();$('journalStatus').textContent='';$('recipePanel').classList.add('hide');token=null;expiry=0;$('adminPanel').classList.add('hide');$('loginPanel').classList.remove('hide');$('password').value='';$('list').replaceChildren();status(message)}
+function logout(message=''){ $('publishKey').value='';$('siteVideoFile').value='';$('siteVideoName').value='';$('siteVideoReplace').checked=false;$('siteVideoStatus').textContent='';$('igStatus').textContent='';ytVerified=false;ytCanConnect=false;ytButtons();$('ytStatus').textContent='';$('socialPanel').classList.add('hide');$('socialKey').value='';$('journalList').replaceChildren();$('journalStatus').textContent='';$('recipePanel').classList.add('hide');token=null;expiry=0;$('adminPanel').classList.add('hide');$('loginPanel').classList.remove('hide');$('password').value='';$('list').replaceChildren();status(message)}
 async function request(path,options={}){
 if(!token||Date.now()>expiry){logout(t().unauthorized);throw Error(t().unauthorized)}
 const response=await fetch(URL+'/rest/v1/reviews'+path,{...options,headers:{...headers(),...(options.headers||{})},cache:'no-store'});
@@ -475,6 +481,33 @@ async function publishSelected(names,out){
  }catch(e){out.textContent='⚠️ '+e.message;}finally{if(multiBusy)multiLock(false);}
 }
 $('multiSend').onclick=()=>publishSelected(multiNames.filter(n=>$('multi'+n).checked),$('multiStatus'));
+
+(function(){
+ const file=$('siteVideoFile'), name=$('siteVideoName'), replace=$('siteVideoReplace'), button=$('siteVideoUpload'), out=$('siteVideoStatus');
+ let uploading=false;
+ file.addEventListener('change',()=>{name.value=file.files[0]?.name||'';replace.checked=false;out.textContent='';});
+ button.addEventListener('click',async()=>{
+  if(uploading)return;
+  if(!token||Date.now()>expiry){logout(t().unauthorized);return;}
+  const f=file.files[0], n=name.value.trim(), key=$('publishKey').value.trim(), overwrite=replace.checked;
+  if(!f||!/^MixLabo_[A-Za-z0-9_]{1,100}\.mp4$/.test(n)||!/\.mp4$/i.test(f.name)){out.textContent='Выберите MP4 и правильное имя файла MixLabo_…mp4.';return;}
+  if(f.size<12||f.size>10*1024*1024){out.textContent='Размер MP4: 12 bytes – 10 MiB.';return;}
+  if(!key){out.textContent='Введите PUBLISH_KEY выше.';$('publishKey').focus();return;}
+  if(!confirm((overwrite?'Разрешить замену / Allow replacement: ':'Загрузить / Upload: ')+n+'?'))return;
+  uploading=true;button.disabled=true;file.disabled=true;name.disabled=true;replace.disabled=true;out.textContent='Отправляю MP4 / Uploading…';
+  try{
+   const u=new globalThis.URL(PUBLISH_ENDPOINT.replace(/\/publish$/,'/upload-video'));u.searchParams.set('name',n);if(overwrite)u.searchParams.set('replace','1');
+   const response=await fetch(u.toString(),{method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'video/mp4','X-Publish-Key':key},body:f});
+   let j=null;try{j=await response.json()}catch(e){}
+   if(response.status===409){throw Error('Файл уже существует или конфликт обновления. Проверьте имя и разрешение на замену.');}
+   if(!response.ok||j?.ok!==true||!j.commit){throw Error('HTTP '+response.status+(j?.error?' — '+j.error:'')+(j?.githubStatus?' / GitHub '+j.githubStatus:''));}
+   out.textContent='✅ GitHub подтвердил загрузку / Upload committed: '+j.commit.slice(0,12)+'. Дождитесь публикации GitHub Pages; сайт ещё не проверен. ';
+   const a=document.createElement('a');a.href='https://mixlabo.de/'+encodeURIComponent(n);a.textContent='Видео / Video';a.target='_blank';a.rel='noopener noreferrer';out.appendChild(a);
+   file.value='';replace.checked=false;
+  }catch(e){out.textContent='⚠️ '+e.message+' — проверьте GitHub перед повтором.';}
+  finally{$('publishKey').value='';uploading=false;button.disabled=false;file.disabled=false;name.disabled=false;replace.disabled=false;}
+ });
+})();
 
 </script>
 </body></html>
