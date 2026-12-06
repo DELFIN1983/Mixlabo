@@ -204,7 +204,15 @@ $('translateDeRu').onclick=()=>translateRecipe('de','ru');
 $('translateRuEn').onclick=()=>translateRecipe('ru','en');
 $('translateDeEn').onclick=()=>translateRecipe('de','en');
 
-$('recipeToggle').onclick=()=>{$('recipePanel').classList.toggle('hide');paintRecipes()};
+function openAdminSection(id){
+ if(!token||Date.now()>expiry){logout(t().unauthorized);return;}
+ const other=id==='recipePanel'?'socialPanel':'recipePanel';
+ $(other).classList.add('hide');
+ $(id).classList.remove('hide');
+ if(id==='recipePanel')paintRecipes();
+ $(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('recipeToggle').onclick=()=>openAdminSection('recipePanel');
 $('recipeClear').onclick=()=>{$('recipeForm').reset();recipeGet('EditId').value='';pendingImage='';$('recipePhotoPreview').style.display='none'};
 let pendingImage='';
 $('recipePhotoFile').addEventListener('change',async e=>{
@@ -333,7 +341,7 @@ $('recipePublish').onclick=async()=>{
 // Telegram publisher: credentials are supplied only for explicit requests.
 const SOCIAL_ENDPOINT='https://mixlabo-auto-publish.kislowodsk63.workers.dev/';
 let socialBusy=false, lastSocialPayload=null;
-$('socialToggle').onclick=()=>{if(!token||Date.now()>expiry){logout(t().unauthorized);return} $('socialPanel').classList.toggle('hide');};
+$('socialToggle').onclick=()=>openAdminSection('socialPanel');
 function syncSocialType(){const media=$('socialType').value!=='text';$('socialMedia').classList.toggle('hide',!media);$('socialUrl').disabled=!media;$('socialUrl').required=media;$('socialText').maxLength=media?1024:4096;}
 $('socialType').onchange=syncSocialType;
 syncSocialType();
