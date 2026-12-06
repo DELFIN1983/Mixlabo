@@ -466,7 +466,8 @@ function multiInput(){
 }
 function multiLock(v){multiBusy=v;for(const id of ['multiSend','socialSend','igCheck','igCreate','igReady','igPublish','ytCheck','ytConnect','ytUpload','journalLoad'])$(id).disabled=v;if(!v){ytButtons();$('igPublish').disabled=!igReadyId||igReadyId!==$('igContainer').value.trim();}}
 async function publishSelected(names,out){
- if(multiBusy||socialBusy||journalBusy||ytBusy||igBusy||busy)return;
+ if(multiBusy)return;
+ if(socialBusy||journalBusy||ytBusy||igBusy||busy){out.textContent='⚠️ Другая операция ещё выполняется. / Another operation is in progress.';return;}
  try{multiSession();const {payload:p,key}=multiInput();if(!names.length)throw Error('Выберите площадки / Select platforms');
  if(names.includes('Telegram')&&p.text.length>(p.type==='text'?4096:1024))throw Error('Telegram: текст слишком длинный');
  if(names.some(n=>n==='Instagram'||n==='YouTube')&&(p.type!=='video'||!new globalThis.URL(p.url).pathname.toLowerCase().endsWith('.mp4')))throw Error('Instagram / YouTube: MP4 required');
@@ -475,7 +476,7 @@ async function publishSelected(names,out){
  if(names.includes('YouTube')&&(!yt.title||yt.title.length>100||!$('ytAudience').value||new TextEncoder().encode(yt.description).length>5000))throw Error('YouTube: title, audience, description required');
  const attempt=n=>JSON.stringify([n,p,n==='YouTube'?yt:null]);
  if(names.some(n=>sentAttempts.has(attempt(n))||(n==='Telegram'&&JSON.stringify(p)===lastSocialPayload)))throw Error('Материал уже отправлялся. Проверьте площадку; снимите её галочку перед повтором.');
- if(!confirm('Опубликовать / Publish: '+names.join(', ')+(names.includes('YouTube')?' (YouTube: '+yt.privacy+')':'' )+'?'))return;
+ if(!confirm('Опубликовать / Publish: '+names.join(', ')+(names.includes('YouTube')?' (YouTube: '+yt.privacy+')':'' )+'?')){out.textContent='Публикация не подтверждена. / Publication not confirmed.';return;}
  multiLock(true);out.textContent='';
  for(const n of names){
   out.textContent+=n+': …\n';
