@@ -1,4 +1,4 @@
-// MixLabo publisher: Git-based deployment verification; runtime behavior unchanged.
+// Authenticated MixLabo publisher for recipes and media.
 const REPO = "DELFIN1983/Mixlabo";
 const FILE = "recipes.html";
 const URL = `https://api.github.com/repos/${REPO}/contents/${FILE}`;
@@ -48,16 +48,32 @@ function encodeHTML(html) {
 }
 
 // Only authenticated requests from the allowed site reach this handler.
-async function uploadVideo(request, env, origin) {
+function mediaType(name, bytes) {
+  const extension = name.split(".").pop().toLowerCase();
+  const matches = (offset, signature) =>
+    signature.every((byte, index) => bytes[offset + index] === byte);
+  if (extension === "mp4" && bytes.length >= 12 && matches(4, [102, 116, 121, 112]))
+    return "video/mp4";
+  if (extension === "png" && matches(0, [137, 80, 78, 71, 13, 10, 26, 10]))
+    return "image/png";
+  if (["jpg", "jpeg"].includes(extension) && matches(0, [255, 216, 255]))
+    return "image/jpeg";
+  if (extension === "webp" && matches(0, [82, 73, 70, 70]) && matches(8, [87, 69, 66, 80]))
+    return "image/webp";
+  return null;
+}
+
+async function uploadMedia(request, env, origin, videoOnly) {
   try {
     const u = new globalThis.URL(request.url);
     const name = u.searchParams.get("name") || "";
     const limit = 10 * 1024 * 1024;
-    if (!/^MixLabo_[A-Za-z0-9_]{1,100}\.mp4$/.test(name))
+    if (!/^MixLabo_[A-Za-z0-9_-]{1,100}\.(?:mp4|jpe?g|png|webp)$/i.test(name) ||
+        (videoOnly && !/^MixLabo_[A-Za-z0-9_]{1,100}\.mp4$/.test(name)))
       return respond({error:"Invalid filename"},400,origin);
-    if (!request.body) return respond({error:"Missing video"},400,origin);
+    if (!request.body) return respond({error:"Missing media"},400,origin);
     if (Number(request.headers.get("Content-Length")) > limit)
-      return respond({error:"Video too large"},413,origin);
+      return respond({error:"Media too large"},413,origin);
     const reader = request.body.getReader();
     const chunks = [];
     let size = 0;
@@ -67,7 +83,7 @@ async function uploadVideo(request, env, origin) {
       size += value.length;
       if (size > limit) {
         await reader.cancel();
-        return respond({error:"Video too large"},413,origin);
+        return respond({error:"Media too large"},413,origin);
       }
       chunks.push(value);
     }
@@ -77,8 +93,8 @@ async function uploadVideo(request, env, origin) {
       bytes.set(chunk,offset);
       offset += chunk.length;
     }
-    if (size < 12 || String.fromCharCode(...bytes.subarray(4,8)) !== "ftyp")
-      return respond({error:"Invalid MP4"},400,origin);
+    const type = mediaType(name, bytes);
+    if (!type) return respond({error:"Invalid media format"},400,origin);
 
     const url = `https://api.github.com/repos/${REPO}/contents/${encodeURIComponent(name)}`;
     const headers = {
@@ -89,7 +105,7 @@ async function uploadVideo(request, env, origin) {
       "Content-Type": "application/json"
     };
     const old = await fetch(url+"?ref=main",{headers});
-    const body = {message:`Upload video ${name}`,content:encodeBytes(bytes),branch:"main"};
+    const body = {message:`Upload ${type.startsWith("video") ? "video" : "image"} ${name}`,content:encodeBytes(bytes),branch:"main"};
     if (old.ok) {
       if (u.searchParams.get("replace") !== "1")
         return respond({error:"File already exists"},409,origin);
@@ -105,9 +121,10 @@ async function uploadVideo(request, env, origin) {
       return respond({error:"Upload failed",githubStatus:saved.status},502,origin);
     const result = await saved.json();
     if (!result.commit?.sha) return respond({error:"Missing commit confirmation"},502,origin);
-    return respond({ok:true,video:"https://mixlabo.de/"+name,commit:result.commit.sha},200,origin);
+    const media = "https://mixlabo.de/" + encodeURIComponent(name);
+    return respond({ok:true,media,...(type === "video/mp4" ? {video:media} : {}),commit:result.commit.sha},200,origin);
   } catch {
-    return respond({error:"Video publishing failed"},500,origin);
+    return respond({error:"Media publishing failed"},500,origin);
   }
 }
 
@@ -125,7 +142,7 @@ export default {
       }});
     }
     if (path === "/health") {
-      return respond({ok:true,configured:Boolean(env.GITHUB_TOKEN && env.PUBLISH_KEY)},200,origin);
+      return respond({ok:true,configured:Boolean(env.GITHUB_TOKEN && env.PUBLISH_KEY),mediaUpload:true},200,origin);
     }
     if (!ORIGINS.includes(origin)) return respond({error:"Origin denied"},403,origin);
     if (!env.GITHUB_TOKEN || !env.PUBLISH_KEY) return respond({error:"Not configured"},503,origin);
@@ -143,8 +160,8 @@ export default {
         return respond({error:"Instagram connection failed"},502,origin);
       }
     }
-    if (path === "/upload-video" && request.method === "POST") {
-      return uploadVideo(request,env,origin);
+    if ((path === "/upload-video" || path === "/upload-media") && request.method === "POST") {
+      return uploadMedia(request,env,origin,path === "/upload-video");
     }
     if (path !== "/publish" || request.method !== "POST") return respond({error:"Not found"},404,origin);
     try {
