@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /MixLabo_admin
+Disallow: /index%20(3).html
+Sitemap: https://mixlabo.de/sitemap.xml
