@@ -312,6 +312,7 @@ render();
       <nav class="ml-nav" aria-label="${english?'Navigation':german?'Navigation':'Навигация'}">${['home','recipes','videos','ideas','partners'].map((x,i)=>`<button type="button" data-ml-go="${x}"><span>${['⌂','🍸','▶','💡','🤝'][i]}</span>${navNames[i]}</button>`).join('')}</nav>
       <section class="ml-banner"><h1><span class="ml-pink">${english?'Cocktails':german?'Cocktails':'Коктейли'}</span><br><span class="ml-green">${english?'Smoothies':german?'Smoothies':'Смузи'}</span><br><span class="ml-yellow">${english?'Lemonades':german?'Limonaden':'Лимонады'}</span></h1>
         <p>${intro}</p><div class="ml-home-actions"><button type="button" data-ml-go="recipes">${english?'Explore recipes →':german?'Zu den Rezepten →':'Перейти к рецептам →'}</button>
+        <button type="button" class="ml-ad-link" data-ml-go="advertise">${english?'Advertise':german?'Werbung':'Реклама'}</button>
         </div><img class="ml-banner-art" src="design.jpg" alt="MixLabo"></section>
       <div class="ml-cats">${cats.map(c=>`<button type="button" data-ml-go="recipes">${c}</button>`).join('')}</div>
       <section aria-label="${english?'Popular recipes':german?'Beliebte Rezepte':'Популярные рецепты'}"><div class="ml-section-title"><h2>${english?'Popular recipes':german?'Beliebte Rezepte':'Популярные рецепты'}</h2><button type="button" class="ml-business-mobile" data-ml-go="partners">${mlBusinessCtaMarkup()}</button><button type="button" data-ml-go="recipes">${english?'View all recipes →':german?'Alle ansehen →':'Все рецепты →'}</button></div>
@@ -380,8 +381,8 @@ showInitialPhoto();
 <!-- MixLabo: independent advertising slide; the original homepage artwork and features are retained. -->
 <style>
 .ml-slide-arrow{position:absolute;z-index:12;top:50%;transform:translateY(-50%);display:none;align-items:center;justify-content:center;width:45px;height:76px;border:2px solid #ff67eb;border-radius:25px;color:#76f3ff;background:#130521dd;box-shadow:0 0 15px #ff43df,0 0 12px #16cdff inset;font-size:36px;cursor:pointer}
-#ml-arrow-left{left:5px}#ml-arrow-right{right:5px;flex-direction:column;gap:7px;height:auto;padding:13px 0;font:700 16px/1.1 Arial,sans-serif;color:white;background:#230833}
-#ml-arrow-right span{writing-mode:vertical-rl;letter-spacing:.5px}
+#ml-arrow-left{left:5px}#ml-arrow-right{right:10px;flex-direction:row;gap:7px;width:auto;height:46px;padding:0 14px;white-space:nowrap;font:700 16px/1.1 Arial,sans-serif;color:white;background:#230833}
+#ml-arrow-right span{writing-mode:horizontal-tb;letter-spacing:.5px}
 #ml-arrow-right::after{content:"❯";font-size:20px;color:#76f3ff}
 .ml-slide-arrow:focus-visible,.ml-slide-arrow:hover{outline:3px solid #a5faff}
 .panel:has(.ml-ad-page){padding:0;background:#030208;overflow:auto}
@@ -406,7 +407,9 @@ showInitialPhoto();
 #ml-copy-fallback:not([hidden]){display:block;width:100%;min-height:110px;margin-top:10px}
 @media(max-width:700px){
  .ml-slide-arrow{position:fixed;top:44%;width:34px;height:60px;font-size:27px;z-index:25}
- #ml-arrow-left{left:2px}#ml-arrow-right{right:3px;font-size:14px;padding:10px 0;gap:4px}
+ #ml-arrow-left{left:2px}#ml-arrow-right{display:none!important}
+ .ml-home-actions .ml-ad-link{background:#230833;border:2px solid #ff67eb;box-shadow:0 0 10px #ff43df88,0 0 12px #16cdff inset;font:bold 16px Arial,sans-serif;gap:7px}
+ .ml-ad-link::after{content:"❯";color:#76f3ff}
  .panel:has(.ml-ad-page){padding:0;overflow:auto}
  .ml-ad-page{min-height:100dvh;padding-bottom:55px}
  .ml-ad-image-wrap{overflow:hidden;height:clamp(250px,88vw,430px)}
