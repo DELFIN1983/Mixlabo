@@ -85,7 +85,33 @@ const mlCategoryTitles={"малиновый коктейль со сливкам
 const mlCategoryLabels={ru:['Категории рецептов','Все','Безалкогольные','Алкогольные','Полезные','В этой категории пока нет рецептов.'],de:['Rezeptkategorien','Alle','Alkoholfrei','Mit Alkohol','Healthy','In dieser Kategorie gibt es noch keine Rezepte.'],en:['Recipe categories','All','Non-Alcoholic','Alcoholic','Healthy','No recipes in this category yet.']};
 const mlCategoryKeys=['all','nonalcoholic','alcoholic','healthy'];
 let mlCategory=new URLSearchParams(location.search).get('category');if(!mlCategoryKeys.includes(mlCategory))mlCategory='all';
-function mlFilterRecipes(lang){const words=mlCategoryLabels[lang]||mlCategoryLabels.ru;const nav=document.getElementById('mlCategories');nav.setAttribute('aria-label',words[0]);nav.querySelectorAll('button').forEach((b,i)=>{b.textContent=words[i+1];b.setAttribute('aria-pressed',String(b.dataset.category===mlCategory))});let count=0;document.querySelectorAll('article.recipe').forEach(a=>{const title=a.querySelector('h2')?.textContent.trim().toLowerCase();const c=a.dataset.category||mlCategoryTitles[title];a.hidden=a.dataset.lang!==lang||(mlCategory!=='all'&&c!==mlCategory);if(!a.hidden)count++});const empty=document.getElementById('mlCategoryEmpty');empty.textContent=words[5];empty.hidden=count>0;try{const u=new URL(location.href);if(mlCategory==='all')u.searchParams.delete('category');else u.searchParams.set('category',mlCategory);history.replaceState(null,'',u)}catch(e){}}
+function mlFilterRecipes(lang){
+ const words=mlCategoryLabels[lang]||mlCategoryLabels.ru;
+ const nav=document.getElementById('mlCategories');
+ const totals=Object.fromEntries(mlCategoryKeys.map(key=>[key,0]));
+ document.querySelectorAll('article.recipe').forEach(card=>{
+  if(card.dataset.lang!==lang){card.hidden=true;return}
+  const category=card.dataset.category||mlCategoryTitles[card.querySelector('h2')?.textContent.trim().toLowerCase()];
+  totals.all++;
+  if(category!=='all'&&mlCategoryKeys.includes(category))totals[category]++;
+  card.hidden=mlCategory!=='all'&&category!==mlCategory;
+ });
+ nav.setAttribute('aria-label',words[0]);
+ nav.querySelectorAll('button').forEach(button=>{
+  const key=button.dataset.category;
+  button.textContent=words[mlCategoryKeys.indexOf(key)+1]+' ('+totals[key]+')';
+  button.setAttribute('aria-pressed',String(key===mlCategory));
+ });
+ const empty=document.getElementById('mlCategoryEmpty');
+ empty.textContent=words[5];empty.hidden=totals[mlCategory]>0;
+ try{const u=new URL(location.href);if(mlCategory==='all')u.searchParams.delete('category');else u.searchParams.set('category',mlCategory);history.replaceState(null,'',u)}catch(e){}}
+// Update live edits without observing changes to the counters themselves.
+new MutationObserver(records=>{
+ if(records.some(r=>r.target.closest?.('article.recipe')||
+  [...r.addedNodes,...r.removedNodes].some(n=>n.matches?.('article.recipe')||n.querySelector?.('article.recipe')))){
+  mlFilterRecipes(document.documentElement.lang);
+ }
+}).observe(document.getElementById('mlCategories').parentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-category','data-lang']});
 document.getElementById('mlCategories').addEventListener('click',e=>{const b=e.target.closest('button[data-category]');if(!b)return;mlCategory=b.dataset.category;mlFilterRecipes(document.documentElement.lang)});
 function mlApplySeo(lang,kind){const w=({"ru":{"recipes":"Рецепты коктейлей и смузи","video":"Видео приготовления","home":"Главная","back":"Все рецепты","watch":"Смотреть видео","desc":"Рецепты алкогольных и безалкогольных коктейлей, смузи и напитков MixLabo: ингредиенты и приготовление.","main":"MixLabo — рецепты коктейлей, смузи, видео и рекламные ролики для баров и ресторанов.","partners":"Рекламные видеоролики для баров, кафе и ресторанов — MixLabo."},"de":{"recipes":"Cocktail- und Smoothie-Rezepte","video":"Rezeptvideo","home":"Startseite","back":"Alle Rezepte","watch":"Video ansehen","desc":"Alkoholische und alkoholfreie Cocktails, Smoothies und Drinks von MixLabo: Zutaten und Zubereitung.","main":"MixLabo: Cocktail- und Smoothie-Rezepte, Videos und Werbevideos für Bars und Restaurants.","partners":"Werbevideos für Bars, Cafés und Restaurants von MixLabo."},"en":{"recipes":"Cocktail and smoothie recipes","video":"Recipe video","home":"Home","back":"All recipes","watch":"Watch video","desc":"Alcoholic and alcohol-free cocktails, smoothies and drinks by MixLabo: ingredients and preparation.","main":"MixLabo: cocktail and smoothie recipes, videos and promotional videos for bars and restaurants.","partners":"Promotional videos for bars, cafés and restaurants by MixLabo."}})[lang];if(!w)return;const u=new URL('https://mixlabo.de/');if(kind==='recipes')u.pathname='/recipes.html';u.searchParams.set('lang',lang);if(kind==='partners')u.searchParams.set('section','partners');const desc=kind==='recipes'?w.desc:kind==='partners'?w.partners:w.main;document.querySelector('meta[name="description"]').content=desc;document.querySelector('meta[property="og:description"]').content=desc;document.querySelector('meta[property="og:title"]').content=document.title;let c=document.querySelector('link[rel="canonical"]');if(!c){c=document.createElement('link');c.rel='canonical';document.head.append(c)}c.href=u.href;document.querySelectorAll('link[data-ml-hreflang]').forEach(x=>x.remove());for(const code of ['ru','de','en','x-default']){const link=document.createElement('link');link.rel='alternate';link.hreflang=code;const a=new URL(u);a.searchParams.set('lang',code==='x-default'?'de':code);link.href=a.href;link.dataset.mlHreflang='1';document.head.append(link)}}
 function setLang(lang){if(!Object.hasOwn(labels,lang))lang='ru';document.documentElement.lang=lang;document.title='MixLabo — '+labels[lang][0];mlApplySeo(lang,'recipes');document.getElementById('headerTitle').textContent=labels[lang][0];document.getElementById('lead').textContent=labels[lang][1];mlFilterRecipes(lang);Object.keys(labels).forEach(l=>{const b=document.getElementById(l);b.classList.toggle('active',l===lang);b.setAttribute('aria-pressed',String(l===lang))});try{localStorage.setItem('mixlabo-lang',lang);localStorage.setItem('mixlabo_language',lang)}catch(e){}document.getElementById('homeLink').href='index.html?lang='+lang+'&v=3';try{const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url)}catch(e){}}
