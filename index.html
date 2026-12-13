@@ -83,7 +83,7 @@ paintOverlay();
 document.querySelectorAll('[data-home-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.homeLang;render()});
 const neonRecipe={"ru": {"i": "100 г малины и ежевики, 100 г малинового мороженого, 150 мл молока, ½ банана, Киви, ягоды и мята для украшения", "m": "Взбейте ягоды, мороженое, молоко и банан до однородности. Перелейте в бокал, украсьте киви, ягодами и мятой."}, "de": {"i": "100 g Himbeeren und Brombeeren, 100 g Himbeereis, 150 ml Milch, ½ Banane, Kiwi, Beeren und Minze zum Garnieren", "m": "Beeren, Eis, Milch und Banane cremig mixen. In ein Glas gießen und mit Kiwi, Beeren und Minze garnieren."}, "en": {"i": "100 g raspberries and blackberries, 100 g raspberry ice cream, 150 ml milk, ½ banana, Kiwi, berries and mint to garnish", "m": "Blend the berries, ice cream, milk and banana until smooth. Pour into a glass and garnish with kiwi, berries and mint."}};
 const mlNewCocktails=[{"key": "Fire_Whisky", "title": "FIRE WHISKY", "icon": "🔥", "fresh": true, "ru": {"i": ["50 мл бурбона", "10 мл кленового сиропа", "2 дэша биттера Ангостура", "Апельсиновая цедра и лёд"], "m": "Перемешивайте бурбон, сироп и биттер со льдом 20 секунд. Процедите в низкий стакан на крупный кубик льда. Сожмите цедру над стаканом. Огонь и дым в ролике — визуальные эффекты."}, "de": {"i": ["50 ml Bourbon", "10 ml Ahornsirup", "2 Spritzer Angostura-Bitter", "Orangenzeste und Eis"], "m": "Bourbon, Sirup und Bitter 20 Sekunden auf Eis rühren. Über einen großen Eiswürfel in einen Tumbler abseihen. Die Zeste über dem Glas ausdrücken. Feuer und Rauch sind Videoeffekte."}, "en": {"i": ["50 ml bourbon", "10 ml maple syrup", "2 dashes Angostura bitters", "Orange peel and ice"], "m": "Stir the bourbon, syrup and bitters with ice for 20 seconds. Strain over a large ice cube in a rocks glass. Twist the peel over the glass. Fire and smoke are video effects."}}, {"key": "Smoky_Rose", "title": "SMOKY ROSE", "icon": "🌹", "fresh": true, "ru": {"i": ["40 мл джина", "30 мл клюквенного сока", "15 мл лимонного сока", "10 мл розового сиропа", "Лёд и лепесток пищевой розы"], "m": "Взбейте все жидкости со льдом в шейкере. Процедите в охлаждённый бокал и украсьте лепестком розы. Дым добавлен в видео."}, "de": {"i": ["40 ml Gin", "30 ml Cranberrysaft", "15 ml Zitronensaft", "10 ml Rosensirup", "Eis und ein essbares Rosenblatt"], "m": "Alle Flüssigkeiten mit Eis shaken. In eine gekühlte Coupette abseihen und mit dem Rosenblatt garnieren. Der Rauch ist ein Videoeffekt."}, "en": {"i": ["40 ml gin", "30 ml cranberry juice", "15 ml lemon juice", "10 ml rose syrup", "Ice and an edible rose petal"], "m": "Shake all liquids with ice. Strain into a chilled coupe and garnish with the petal. The smoke is a video effect."}}, {"key": "Red_Temptation", "title": "RED TEMPTATION", "icon": "🍓", "fresh": true, "ru": {"i": ["45 мл белого рома", "3 ягоды клубники и 4 ягоды малины", "20 мл сока лайма", "10 мл сахарного сиропа", "Лёд"], "m": "Разомните ягоды в шейкере. Добавьте ром, сок лайма, сироп и лёд. Взбейте и процедите через мелкое сито в охлаждённый бокал."}, "de": {"i": ["45 ml weißer Rum", "3 Erdbeeren und 4 Himbeeren", "20 ml Limettensaft", "10 ml Zuckersirup", "Eis"], "m": "Beeren im Shaker zerdrücken. Rum, Limettensaft, Sirup und Eis dazugeben. Shaken und durch ein feines Sieb in ein gekühltes Glas gießen."}, "en": {"i": ["45 ml white rum", "3 strawberries and 4 raspberries", "20 ml lime juice", "10 ml simple syrup", "Ice"], "m": "Muddle the berries in a shaker. Add rum, lime juice, syrup and ice. Shake and fine-strain into a chilled glass."}}, {"key": "Blue_Passion", "title": "BLUE PASSION", "icon": "🍸", "fresh": true, "ru": {"i": ["35 мл водки", "20 мл ликёра «Блю Кюрасао»", "30 мл нектара маракуйи", "15 мл сока лайма", "Лёд и долька лайма"], "m": "Взбейте все жидкости со льдом в шейкере. Процедите в охлаждённый коктейльный бокал и украсьте лаймом."}, "de": {"i": ["35 ml Wodka", "20 ml Blue Curaçao", "30 ml Maracujanektar", "15 ml Limettensaft", "Eis und eine Limettenspalte"], "m": "Alle Flüssigkeiten mit Eis shaken. In ein gekühltes Cocktailglas abseihen und mit Limette garnieren."}, "en": {"i": ["35 ml vodka", "20 ml blue curaçao", "30 ml passion fruit nectar", "15 ml lime juice", "Ice and a lime wedge"], "m": "Shake all liquids with ice. Strain into a chilled cocktail glass and garnish with lime."}},{"key":"Emerald_Kiss","title":"EMERALD KISS","icon":"🍸","ru":{"i":["40 мл джина","20 мл зелёного дынного ликёра","15 мл свежего сока лайма","80 мл газированной воды","Лёд","Долька лайма и свежая мята"],"m":"Наполнить высокий стакан льдом. Влить джин, дынный ликёр и сок лайма. Добавить газированную воду, осторожно перемешать. Украсить лаймом и мятой."},"de":{"i":["40 ml Gin","20 ml grüner Melonenlikör","15 ml frischer Limettensaft","80 ml Sprudelwasser","Eiswürfel","Limettenscheibe und frische Minze"],"m":"Ein Longdrinkglas mit Eis füllen. Gin, Melonenlikör und Limettensaft hinzufügen. Mit Sprudelwasser auffüllen und vorsichtig umrühren. Mit Limette und Minze garnieren."},"en":{"i":["40 ml gin","20 ml green melon liqueur","15 ml fresh lime juice","80 ml sparkling water","Ice","Lime wedge and fresh mint"],"m":"Fill a highball glass with ice. Add gin, melon liqueur and lime juice. Top with sparkling water and stir gently. Garnish with lime and mint."}},{"key":"Ruby_Fire","title":"RUBY FIRE","icon":"🍒","ru":{"i":["40 мл водки","80 мл клюквенного сока","15 мл гранатового сиропа","15 мл свежего сока лайма","Лёд","Коктейльная вишня и долька лайма"],"m":"Наполнить шейкер льдом. Добавить водку, клюквенный сок, гранатовый сироп и сок лайма. Встряхнуть 10–15 секунд, процедить в бокал со свежим льдом. Украсить вишней и лаймом."},"de":{"i":["40 ml Wodka","80 ml Cranberrysaft","15 ml Granatapfelsirup","15 ml frischer Limettensaft","Eiswürfel","Cocktailkirsche und Limettenscheibe"],"m":"Einen Shaker mit Eis füllen. Wodka, Cranberrysaft, Granatapfelsirup und Limettensaft hinzufügen. 10–15 Sekunden shaken und in ein Glas mit frischem Eis abseihen. Mit Kirsche und Limette garnieren."},"en":{"i":["40 ml vodka","80 ml cranberry juice","15 ml pomegranate syrup","15 ml fresh lime juice","Ice","Cocktail cherry and lime wedge"],"m":"Fill a shaker with ice. Add vodka, cranberry juice, pomegranate syrup and lime juice. Shake for 10–15 seconds and strain into a glass with fresh ice. Garnish with a cherry and lime."}},{"key":"Blue_Lagoon_Night","title":"BLUE LAGOON NIGHT","icon":"💎","ru":{"i":["40 мл водки","20 мл ликёра Blue Curaçao","100 мл лимонада","Лёд","Долька лайма или лимона и свежая мята"],"m":"Наполнить высокий бокал льдом. Влить водку и Blue Curaçao, долить лимонад. Аккуратно перемешать и украсить цитрусом и мятой."},"de":{"i":["40 ml Wodka","20 ml Blue-Curaçao-Likör","100 ml Zitronenlimonade","Eiswürfel","Limetten- oder Zitronenscheibe und frische Minze"],"m":"Ein hohes Glas mit Eis füllen. Wodka und Blue Curaçao eingießen, mit Zitronenlimonade auffüllen. Vorsichtig umrühren und mit Zitrusfrucht und Minze garnieren."},"en":{"i":["40 ml vodka","20 ml blue curaçao liqueur","100 ml lemonade","Ice","Lime or lemon wedge and fresh mint"],"m":"Fill a tall glass with ice. Add vodka and blue curaçao, then top with lemonade. Stir gently and garnish with citrus and mint."}}];
-function mlNewCocktailCards(){const t={"ru":["Ингредиенты","Приготовление","Алкогольный коктейль · 1 порция","Показать рецепт"],"de":["Zutaten","Zubereitung","Alkoholischer Cocktail · 1 Portion","Rezept anzeigen"],"en":["Ingredients","Preparation","Alcoholic cocktail · 1 serving","Show recipe"]}[lang];return mlNewCocktails.map(d=>'<section class="ml-video-item"><h2>'+d.icon+' '+d.title+'</h2><p>'+t[2]+'</p><video controls playsinline preload="metadata" poster="MixLabo_'+d.key+(d.fresh?'_Poster.webp':'_Poster.jpg')+'" aria-label="'+d.title+'"><source src="MixLabo_'+d.key+(d.fresh?'.mp4':'_with_recipe.mp4')+(d.key==='Smoky_Rose'?'?v=2':'')+'" type="video/mp4"></video><details><summary>'+t[3]+'</summary><p><strong>'+t[0]+':</strong></p><ul>'+d[lang].i.map(i=>'<li>'+i+'</li>').join('')+'</ul><p><strong>'+t[1]+':</strong> '+d[lang].m+'</p></details></section>').join('')}
+function mlNewCocktailCards(){const t={"ru":["Ингредиенты","Приготовление","Алкогольный коктейль · 1 порция","Показать рецепт"],"de":["Zutaten","Zubereitung","Alkoholischer Cocktail · 1 Portion","Rezept anzeigen"],"en":["Ingredients","Preparation","Alcoholic cocktail · 1 serving","Show recipe"]}[lang];return mlNewCocktails.map(d=>'<section class="ml-video-item"><h2>'+d.icon+' '+d.title+'</h2><p>'+t[2]+'</p><video controls playsinline preload="metadata" poster="MixLabo_'+d.key+(d.fresh?'_Poster.webp':'_Poster.jpg')+(d.key==='Ruby_Fire'?'?v=313':'')+'" aria-label="'+d.title+'"><source src="MixLabo_'+d.key+(d.fresh?'.mp4':'_with_recipe.mp4')+(d.fresh||d.key==='Ruby_Fire'?'?v=313':'')+'" type="video/mp4"></video><details><summary>'+t[3]+'</summary><p><strong>'+t[0]+':</strong></p><ul>'+d[lang].i.map(i=>'<li>'+i+'</li>').join('')+'</ul><p><strong>'+t[1]+':</strong> '+d[lang].m+'</p></details></section>').join('')}
 function videoMarkup(){
  const german=lang==='de', english=lang==='en';
  const heading=english?'Our videos':german?'Unsere Videos':'Наши видео';
@@ -106,7 +106,7 @@ function videoMarkup(){
     <div class="ml-feature-tag">✨ ${featureLabel}</div>
     <h2>MixLabo Fantasy</h2><p>${featureInfo}</p>
     <video controls playsinline preload="metadata" poster="MixLabo_Fantasy_Poster.jpg" aria-label="MixLabo Fantasy">
-      <source src="MixLabo_Fantasy_Reel.mp4" type="video/mp4">
+      <source src="MixLabo_Fantasy_Reel.mp4?v=313" type="video/mp4">
     </video>
   </section>
   <div class="ml-video-next">
@@ -116,7 +116,7 @@ ${mlHealthyVideoCards()}
 <section class="ml-video-item"><h2>🍓 NEON BERRY DREAM</h2><video controls playsinline preload="metadata" poster="MixLabo_Neon_Berry_Poster.jpg" aria-label="NEON BERRY DREAM"><source src="MixLabo_Neon_Berry_Dream.mp4" type="video/mp4"></video><details><summary>${english?'Show recipe':german?'Rezept anzeigen':'Показать рецепт'}</summary><p><strong>${L[lang].ingredients}:</strong> ${neonRecipe[lang].i}</p><p><strong>${L[lang].method}:</strong> ${neonRecipe[lang].m}</p></details></section>
    <section class="ml-video-item"><h2>🍹 Tropical Mirage</h2><p>${tropicalInfo}</p>
      <video controls playsinline preload="metadata" poster="MixLabo_Tropical_Poster.jpg" aria-label="Tropical Mirage">
-       <source src="MixLabo_Tropical_Mirage_20s_with_original_sound.mp4" type="video/mp4">
+       <source src="MixLabo_Tropical_Mirage_20s_with_original_sound.mp4?v=313" type="video/mp4">
      </video><details><summary>${english?'Show recipe':german?'Rezept anzeigen':'Показать рецепт'}</summary><p>${english?'100 ml mango juice, 60 ml pineapple juice, 15 ml alcohol-free blue curaçao syrup, 15 ml grenadine, 10 ml lemon juice, ice and fruit. Pour in syrup and juices, add blue curaçao and garnish.':german?trDe:trRu}</p></details>
    </section>
    <section class="ml-video-item"><h2>🍓 ${english?'Strawberry milkshake':german?'Erdbeer-Milchshake':'Клубничный милкшейк'}</h2><p>${berryInfo}</p>
@@ -128,7 +128,7 @@ ${mlHealthyVideoCards()}
  </div>`;
 }
 // Discover published recipe videos without changing the existing gallery or social integrations.
-const mlHealthyVideoCardsData=[{"title":"RED VITAL","icon":"❤️","file":"MixLabo_RED_VITAL_raw.mp4","poster":"MixLabo_Red_Vital_Poster.webp","recipe":{"ru":"<p>Рубиновая свежесть · Безалкогольный · 1 порция · Без добавленного сахара</p><h3>Ингредиенты</h3><ul><li>60 г очищенной свёклы (сырой или варёной)</li><li>100 г яблока без сердцевины</li><li>60 г зёрен граната</li><li>100 мл холодной воды</li><li>2–3 кубика льда</li><li>Долька яблока, гранат и мята для украшения</li></ul><h3>Приготовление</h3><ol><li>Нарежьте свёклу и яблоко мелкими кусочками.</li><li>Добавьте в блендер свёклу, яблоко, гранат, воду и лёд. Взбивайте 45–60 секунд до нужной консистенции.</li><li>Перелейте в бокал и украсьте яблоком, гранатом и мятой.</li></ol>","de":"<p>Rubinrote Frische · Alkoholfrei · 1 Portion · Ohne Zuckerzusatz</p><h3>Zutaten</h3><ul><li>60 g geschälte Rote Bete (roh oder gekocht)</li><li>100 g Apfel ohne Kerngehäuse</li><li>60 g Granatapfelkerne</li><li>100 ml kaltes Wasser</li><li>2–3 Eiswürfel</li><li>Apfelscheibe, Granatapfelkerne und Minze zum Garnieren</li></ul><h3>Zubereitung</h3><ol><li>Rote Bete und Apfel klein schneiden.</li><li>Rote Bete, Apfel, Granatapfelkerne, Wasser und Eis 45–60 Sekunden bis zur gewünschten Konsistenz mixen.</li><li>In ein Glas füllen und mit Apfel, Granatapfel und Minze garnieren.</li></ol>","en":"<p>Ruby freshness · Alcohol-free · 1 serving · No added sugar</p><h3>Ingredients</h3><ul><li>60 g peeled beetroot (raw or cooked)</li><li>100 g cored apple</li><li>60 g pomegranate arils</li><li>100 ml cold water</li><li>2–3 ice cubes</li><li>Apple slice, pomegranate and mint for garnish</li></ul><h3>Preparation</h3><ol><li>Cut the beetroot and apple into small pieces.</li><li>Blend the beetroot, apple, pomegranate, water and ice for 45–60 seconds to the desired consistency.</li><li>Pour into a glass and garnish with apple, pomegranate and mint.</li></ol>"}},{"title":"BERRY POWER","icon":"🫐","file":"MixLabo_Berry_Power_with_recipe.mp4","poster":"MixLabo_Berry_Power_Poster.webp","recipe":{"ru":"<p>Ягодная свежесть · Безалкогольный · 1 порция · Без добавленного сахара</p><h3>Ингредиенты</h3><ul><li>50 г черники</li><li>50 г малины</li><li>50 г ежевики</li><li>150 мл натурального кефира без добавленного сахара</li><li>2–3 кубика льда</li><li>Мята и несколько ягод для украшения</li></ul><h3>Приготовление</h3><ol><li>Промойте ягоды, оставьте несколько для украшения.</li><li>Поместите ягоды, кефир и лёд в блендер. Взбивайте 30–45 секунд до однородности.</li><li>Перелейте в охлаждённый бокал, украсьте ягодами и мятой.</li></ol><p>Содержит молоко.</p>","de":"<p>Frische Beeren · Alkoholfrei · 1 Portion · Ohne Zuckerzusatz</p><h3>Zutaten</h3><ul><li>50 g Heidelbeeren</li><li>50 g Himbeeren</li><li>50 g Brombeeren</li><li>150 ml Naturkefir ohne Zuckerzusatz</li><li>2–3 Eiswürfel</li><li>Minze und einige Beeren zum Garnieren</li></ul><h3>Zubereitung</h3><ol><li>Beeren waschen und einige zum Garnieren beiseitelegen.</li><li>Beeren, Kefir und Eis in den Mixer geben. 30–45 Sekunden cremig mixen.</li><li>In ein gekühltes Glas füllen und mit Beeren und Minze garnieren.</li></ol><p>Enthält Milch.</p>","en":"<p>Berry freshness · Alcohol-free · 1 serving · No added sugar</p><h3>Ingredients</h3><ul><li>50 g blueberries</li><li>50 g raspberries</li><li>50 g blackberries</li><li>150 ml plain kefir with no added sugar</li><li>2–3 ice cubes</li><li>Mint and a few berries for garnish</li></ul><h3>Preparation</h3><ol><li>Wash the berries and reserve a few for garnish.</li><li>Put the berries, kefir and ice in a blender. Blend for 30–45 seconds until smooth.</li><li>Pour into a chilled glass and garnish with berries and mint.</li></ol><p>Contains milk.</p>"}}];
+const mlHealthyVideoCardsData=[{"title":"RED VITAL","icon":"❤️","file":"MixLabo_RED_VITAL_raw.mp4?v=313","poster":"MixLabo_Red_Vital_Poster.webp","recipe":{"ru":"<p>Рубиновая свежесть · Безалкогольный · 1 порция · Без добавленного сахара</p><h3>Ингредиенты</h3><ul><li>60 г очищенной свёклы (сырой или варёной)</li><li>100 г яблока без сердцевины</li><li>60 г зёрен граната</li><li>100 мл холодной воды</li><li>2–3 кубика льда</li><li>Долька яблока, гранат и мята для украшения</li></ul><h3>Приготовление</h3><ol><li>Нарежьте свёклу и яблоко мелкими кусочками.</li><li>Добавьте в блендер свёклу, яблоко, гранат, воду и лёд. Взбивайте 45–60 секунд до нужной консистенции.</li><li>Перелейте в бокал и украсьте яблоком, гранатом и мятой.</li></ol>","de":"<p>Rubinrote Frische · Alkoholfrei · 1 Portion · Ohne Zuckerzusatz</p><h3>Zutaten</h3><ul><li>60 g geschälte Rote Bete (roh oder gekocht)</li><li>100 g Apfel ohne Kerngehäuse</li><li>60 g Granatapfelkerne</li><li>100 ml kaltes Wasser</li><li>2–3 Eiswürfel</li><li>Apfelscheibe, Granatapfelkerne und Minze zum Garnieren</li></ul><h3>Zubereitung</h3><ol><li>Rote Bete und Apfel klein schneiden.</li><li>Rote Bete, Apfel, Granatapfelkerne, Wasser und Eis 45–60 Sekunden bis zur gewünschten Konsistenz mixen.</li><li>In ein Glas füllen und mit Apfel, Granatapfel und Minze garnieren.</li></ol>","en":"<p>Ruby freshness · Alcohol-free · 1 serving · No added sugar</p><h3>Ingredients</h3><ul><li>60 g peeled beetroot (raw or cooked)</li><li>100 g cored apple</li><li>60 g pomegranate arils</li><li>100 ml cold water</li><li>2–3 ice cubes</li><li>Apple slice, pomegranate and mint for garnish</li></ul><h3>Preparation</h3><ol><li>Cut the beetroot and apple into small pieces.</li><li>Blend the beetroot, apple, pomegranate, water and ice for 45–60 seconds to the desired consistency.</li><li>Pour into a glass and garnish with apple, pomegranate and mint.</li></ol>"}},{"title":"BERRY POWER","icon":"🫐","file":"MixLabo_Berry_Power_with_recipe.mp4","poster":"MixLabo_Berry_Power_Poster.webp","recipe":{"ru":"<p>Ягодная свежесть · Безалкогольный · 1 порция · Без добавленного сахара</p><h3>Ингредиенты</h3><ul><li>50 г черники</li><li>50 г малины</li><li>50 г ежевики</li><li>150 мл натурального кефира без добавленного сахара</li><li>2–3 кубика льда</li><li>Мята и несколько ягод для украшения</li></ul><h3>Приготовление</h3><ol><li>Промойте ягоды, оставьте несколько для украшения.</li><li>Поместите ягоды, кефир и лёд в блендер. Взбивайте 30–45 секунд до однородности.</li><li>Перелейте в охлаждённый бокал, украсьте ягодами и мятой.</li></ol><p>Содержит молоко.</p>","de":"<p>Frische Beeren · Alkoholfrei · 1 Portion · Ohne Zuckerzusatz</p><h3>Zutaten</h3><ul><li>50 g Heidelbeeren</li><li>50 g Himbeeren</li><li>50 g Brombeeren</li><li>150 ml Naturkefir ohne Zuckerzusatz</li><li>2–3 Eiswürfel</li><li>Minze und einige Beeren zum Garnieren</li></ul><h3>Zubereitung</h3><ol><li>Beeren waschen und einige zum Garnieren beiseitelegen.</li><li>Beeren, Kefir und Eis in den Mixer geben. 30–45 Sekunden cremig mixen.</li><li>In ein gekühltes Glas füllen und mit Beeren und Minze garnieren.</li></ol><p>Enthält Milch.</p>","en":"<p>Berry freshness · Alcohol-free · 1 serving · No added sugar</p><h3>Ingredients</h3><ul><li>50 g blueberries</li><li>50 g raspberries</li><li>50 g blackberries</li><li>150 ml plain kefir with no added sugar</li><li>2–3 ice cubes</li><li>Mint and a few berries for garnish</li></ul><h3>Preparation</h3><ol><li>Wash the berries and reserve a few for garnish.</li><li>Put the berries, kefir and ice in a blender. Blend for 30–45 seconds until smooth.</li><li>Pour into a chilled glass and garnish with berries and mint.</li></ol><p>Contains milk.</p>"}}];
 function mlHealthyVideoCards(){
  const summary=({ru:'Показать рецепт',de:'Rezept anzeigen',en:'Show recipe'})[lang];
  return mlHealthyVideoCardsData.map(d=>'<section class="ml-video-item"><h2>'+d.icon+' '+d.title+'</h2><video controls playsinline preload="metadata" poster="'+d.poster+'" aria-label="'+d.title+'"><source src="'+d.file+'" type="video/mp4"></video><details><summary>'+summary+'</summary>'+d.recipe[lang]+'</details></section>').join('');
@@ -136,7 +136,7 @@ function mlHealthyVideoCards(){
 let mlVideoDiscovery=null;
 function mlDiscoverVideos(){
  const root=document.querySelector('#panel .ml-video-next');if(!root)return;
- const existing=new Set([...document.querySelectorAll('#panel video source')].map(n=>n.getAttribute('src').toLowerCase()));
+ const existing=new Set([...document.querySelectorAll('#panel video source')].map(n=>n.getAttribute('src').split('?')[0].toLowerCase()));
  if(!mlVideoDiscovery)mlVideoDiscovery=fetch('https://api.github.com/repos/DELFIN1983/Mixlabo/contents/?ref=main',{headers:{Accept:'application/vnd.github+json'}}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(rows=>Array.isArray(rows)?rows.filter(f=>f.type==='file'&&/^MixLabo_[a-z0-9_-]+_with_recipe\.mp4$/i.test(f.name)).map(f=>f.name):[]).catch(()=>{mlVideoDiscovery=null;return []});
  mlVideoDiscovery.then(async names=>{
   const available=await Promise.all(names.filter(n=>!['mixlabo_red_vital_with_recipe.mp4','mixlabo_red_vital_manus_with_recipe.mp4','mixlabo_berry_power_with_recipe.mp4','mixlabo_red_vital_raw.mp4'].includes(n.toLowerCase())&&!existing.has(n.toLowerCase())).map(async name=>{try{const r=await fetch('./'+encodeURIComponent(name),{method:'HEAD'});return r.ok&&/video\/|octet-stream/i.test(r.headers.get('content-type')||'')?name:null}catch{return null}}));
@@ -152,7 +152,7 @@ const mlBusinessPrices=[149,299,499];
 let mlBusinessDraft={};
 function mlBusinessMarkup(){
  const t=mlBusinessCopy[lang];
- const samples=[['GOLDEN SUNSET','MixLabo_Golden_Sunset_with_recipe.mp4','MixLabo_Golden_Sunset_Poster.svg'],['NEON BERRY DREAM','MixLabo_Neon_Berry_Dream.mp4','MixLabo_Neon_Berry_Poster.jpg'],['MixLabo Fantasy','MixLabo_Fantasy_Reel.mp4','MixLabo_Fantasy_Poster.jpg']];
+ const samples=[['GOLDEN SUNSET','MixLabo_Golden_Sunset_with_recipe.mp4','MixLabo_Golden_Sunset_Poster.svg'],['NEON BERRY DREAM','MixLabo_Neon_Berry_Dream.mp4','MixLabo_Neon_Berry_Poster.jpg'],['MixLabo Fantasy','MixLabo_Fantasy_Reel.mp4?v=313','MixLabo_Fantasy_Poster.jpg']];
  const quick='<div class="ml-biz-quick"><strong>'+t.fast+'</strong><div><a class="ml-biz-btn ml-biz-telegram" href="https://t.me/MixLaboOfficial" target="_blank" rel="noopener noreferrer">'+t.telegram+'</a><a class="ml-biz-btn ml-biz-instagram" href="https://www.instagram.com/mixlabo.official/" target="_blank" rel="noopener noreferrer">'+t.instagram+'</a></div></div>';
  const field=(name,label,opts='')=>'<label>'+label+'<input name="'+name+'" '+opts+'></label>';
  return '<section class="ml-business"><div class="ml-biz-hero"><div class="studio">MixLabo · Creative Cocktail Studio</div><h1>'+t.heading+'</h1><p>'+t.intro+'</p><p class="ml-biz-promise">'+t.promise+'</p><button class="ml-biz-btn" type="button" data-biz-order="">'+t.order+'</button>'+quick+'</div><h2>'+t.samples+'</h2><p class="ml-biz-terms">'+t.sampleNote+'</p><div class="ml-biz-grid">'+samples.map(([name,src,poster],i)=>'<article class="ml-biz-card"><h3>'+name+'</h3><video controls playsinline preload="metadata" '+(poster?'poster="'+poster+'"':'')+' aria-label="'+name+'" data-biz-sample="'+i+'"><source src="'+src+'" type="video/mp4"></video><p class="ml-biz-meta"><span data-biz-duration>'+[18,17,16][i]+' '+t.seconds+'</span> · <span data-biz-ratio>MP4</span> · Reels/TikTok/Shorts<br>'+t.purpose[i]+'</p></article>').join('')+'</div><h2>'+t.packages+'</h2><div class="ml-biz-grid">'+mlBusinessPackages.map((name,i)=>'<article class="ml-biz-card"><h3>'+name+'</h3><p><strong>'+t.from+' '+mlBusinessPrices[i]+' €</strong></p><ul>'+t.features[i].concat(i===0?[]:[lang==='ru'?'До 2 раундов правок':lang==='de'?'Bis zu 2 Korrekturrunden':'Up to 2 revision rounds']).map(x=>'<li>'+x+'</li>').join('')+'</ul><button class="ml-biz-btn" type="button" data-biz-order="'+name+'">'+t.order+'</button></article>').join('')+'</div><p class="ml-biz-terms">'+t.terms+'</p><div class="ml-biz-hero ml-biz-info"><h2>'+t.result+'</h2><p>'+t.delivery+'</p><p>'+t.format+'</p><p>'+t.revisions+'</p></div><h2>'+t.process+'</h2><ol class="ml-biz-steps">'+t.steps.map((step,i)=>'<li><span>'+(i+1)+'</span>'+step+'</li>').join('')+'</ol><p class="ml-biz-guarantee">'+t.guarantee+'</p><button class="ml-biz-btn" type="button" data-biz-order="Starter">'+t.reserve+'</button><p>'+t.next+'</p><form class="ml-biz-form" id="ml-business-form"><h2>'+t.form+'</h2><div class="ml-biz-fields">'+field('name',t.name,'required maxlength="100" autocomplete="name"')+field('venue',t.venue,'required maxlength="150" autocomplete="organization"')+field('city',t.city,'required maxlength="100" autocomplete="address-level2"')+field('email',t.email,'type="email" required maxlength="160" autocomplete="email"')+field('messenger',t.messenger,'maxlength="150"')+field('instagram',t.instagram,'maxlength="200"')+'<label class="ml-biz-wide">'+t.package+'<select name="package">'+mlBusinessPackages.map((name,i)=>'<option value="'+name+'">'+name+' — '+t.from+' '+mlBusinessPrices[i]+' €</option>').join('')+'<option value="Custom">'+t.custom+'</option></select></label><label class="ml-biz-wide">'+t.cocktail+'<textarea name="message" required maxlength="1800"></textarea></label></div><div class="ml-honey" aria-hidden="true"><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div><p class="muted">'+t.note+'</p><button type="submit" class="ml-biz-btn">'+t.send+'</button><p role="status" id="ml-biz-status"></p>'+quick+'<p class="muted">'+t.next+'</p></form></section>';
@@ -185,7 +185,269 @@ const REVIEWS_READY = /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(SUPABASE_URL) 
 let reviewTab='recipe';
 let reviewRequest=0;
 function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function reviewMarkup(t){return `<h1>${t.reviews}</h1><div class="review-tabs"><button type="button" data-tab="recipe" class="${reviewTab==='recipe'?'selected':''}">${t.reviewRecipe}</button><button type="button" data-tab="site" class="${reviewTab==='site'?'selected':''}">${t.reviewSite}</button></div><form class="review-form" id="review-form">${reviewTab==='recipe'?`<label>${t.reviewChoose}<select name="drink">${items.map((r,i)=>`<option value="${i}">${safe(r[lang])}</option>`).join('')}</select></label>`:''}<label>${t.reviewName}<input name="author" maxlength="40" autocomplete="nickname"></label><label>${t.reviewRating}<select name="rating">${[5,4,3,2,1].map(n=>`<option value="${n}">${'★'.repeat(n)}${'☆'.repeat(5-n)}</option>`).join('')}</select></label><label>${t.reviewText}<textarea name="comment" maxlength="500" required></textarea></label><button type="submit">${t.reviewSend}</button><div id="review-feedback" role="status" aria-live="polite"></div></form><p class="review-note">${t.reviewNote}</p><div id="review-list" class="review-list" aria-live="polite"></div>`}
+const reviewDrinks=[
+ {
+  "ru": "FIRE WHISKY",
+  "img": "MixLabo_Fire_Whisky_Poster.webp",
+  "de": "FIRE WHISKY",
+  "en": "FIRE WHISKY",
+  "id": "FIRE WHISKY"
+ },
+ {
+  "ru": "SMOKY ROSE",
+  "img": "MixLabo_Smoky_Rose_Poster.webp",
+  "de": "SMOKY ROSE",
+  "en": "SMOKY ROSE",
+  "id": "SMOKY ROSE"
+ },
+ {
+  "ru": "RED TEMPTATION",
+  "img": "MixLabo_Red_Temptation_Poster.webp",
+  "de": "RED TEMPTATION",
+  "en": "RED TEMPTATION",
+  "id": "RED TEMPTATION"
+ },
+ {
+  "ru": "BLUE PASSION",
+  "img": "MixLabo_Blue_Passion_Poster.webp",
+  "de": "BLUE PASSION",
+  "en": "BLUE PASSION",
+  "id": "BLUE PASSION"
+ },
+ {
+  "ru": "Малиновый коктейль со сливками",
+  "img": "seo/images/raspberry-cream.jpg",
+  "de": "Himbeer-Cocktail mit Sahne",
+  "en": "Raspberry cocktail with cream",
+  "id": "Raspberry cocktail with cream"
+ },
+ {
+  "ru": "Клубничный коктейль со сливками",
+  "img": "seo/images/strawberry-cream.jpg",
+  "de": "Erdbeer-Cocktail mit Sahne",
+  "en": "Strawberry cocktail with cream",
+  "id": "Strawberry cocktail with cream"
+ },
+ {
+  "ru": "Черничный коктейль со сливками",
+  "img": "seo/images/blueberry-cream.jpg",
+  "de": "Heidelbeer-Cocktail mit Sahne",
+  "en": "Blueberry cocktail with cream",
+  "id": "Blueberry cocktail with cream"
+ },
+ {
+  "ru": "NEON BERRY DREAM",
+  "img": "MixLabo_Neon_Berry_Poster.jpg",
+  "de": "NEON BERRY DREAM",
+  "en": "NEON BERRY DREAM",
+  "id": "NEON BERRY DREAM"
+ },
+ {
+  "ru": "GOLDEN SUNSET",
+  "img": "seo/images/golden-sunset.jpg",
+  "de": "GOLDEN SUNSET",
+  "en": "GOLDEN SUNSET",
+  "id": "GOLDEN SUNSET"
+ },
+ {
+  "ru": "EMERALD KISS",
+  "img": "MixLabo_Emerald_Kiss_Poster.jpg",
+  "de": "EMERALD KISS",
+  "en": "EMERALD KISS",
+  "id": "EMERALD KISS"
+ },
+ {
+  "ru": "RUBY FIRE",
+  "img": "MixLabo_Ruby_Fire_Poster.jpg?v=313",
+  "de": "RUBY FIRE",
+  "en": "RUBY FIRE",
+  "id": "RUBY FIRE"
+ },
+ {
+  "ru": "BLUE LAGOON NIGHT",
+  "img": "MixLabo_Blue_Lagoon_Night_Poster.jpg",
+  "de": "BLUE LAGOON NIGHT",
+  "en": "BLUE LAGOON NIGHT",
+  "id": "BLUE LAGOON NIGHT"
+ },
+ {
+  "ru": "RUBY TROPIC",
+  "img": "MixLabo_Ruby_Tropic_Poster.webp",
+  "de": "RUBY TROPIC",
+  "en": "RUBY TROPIC",
+  "id": "RUBY TROPIC"
+ },
+ {
+  "ru": "Клубничный смузи",
+  "img": "drink1.jpg",
+  "de": "Erdbeer-Smoothie",
+  "en": "Strawberry smoothie",
+  "id": "drink1"
+ },
+ {
+  "ru": "Манго Мохито",
+  "img": "drink2.jpg",
+  "de": "Mango-Mojito",
+  "en": "Mango Mojito",
+  "id": "drink2"
+ },
+ {
+  "ru": "Tequila Sunrise",
+  "img": "drink3.jpg",
+  "de": "Tequila Sunrise",
+  "en": "Tequila Sunrise",
+  "id": "drink3"
+ },
+ {
+  "ru": "Голубая лагуна",
+  "img": "drink4.jpg",
+  "de": "Blaue Lagune",
+  "en": "Blue Lagoon",
+  "id": "drink4"
+ },
+ {
+  "ru": "Лесные ягоды",
+  "img": "drink5.jpg",
+  "de": "Waldbeeren",
+  "en": "Wild berries",
+  "id": "drink5"
+ },
+ {
+  "ru": "Детокс Микс",
+  "img": "drink6.jpg",
+  "de": "Detox-Mix",
+  "en": "Detox mix",
+  "id": "drink6"
+ },
+ {
+  "ru": "BERRY POWER",
+  "img": "MixLabo_Berry_Power_Poster.webp",
+  "de": "BERRY POWER",
+  "en": "BERRY POWER",
+  "id": "BERRY POWER"
+ },
+ {
+  "ru": "RED VITAL",
+  "img": "MixLabo_Red_Vital_Poster.webp",
+  "de": "RED VITAL",
+  "en": "RED VITAL",
+  "id": "RED VITAL"
+ },
+ {
+  "ru": "PROTEIN CREAM",
+  "img": "MixLabo_Protein_Cream_Poster.webp",
+  "de": "PROTEIN CREAM",
+  "en": "PROTEIN CREAM",
+  "id": "PROTEIN CREAM"
+ },
+ {
+  "ru": "GREEN VITALITY",
+  "img": "MixLabo_Green_Vitality_Poster.webp",
+  "de": "GREEN VITALITY",
+  "en": "GREEN VITALITY",
+  "id": "GREEN VITALITY"
+ },
+ {
+  "ru": "GOLDEN ENERGY",
+  "img": "MixLabo_Golden_Energy_Poster.webp",
+  "de": "GOLDEN ENERGY",
+  "en": "GOLDEN ENERGY",
+  "id": "GOLDEN ENERGY"
+ },
+ {
+  "ru": "PURPLE DREAM",
+  "img": "MixLabo_Purple_Dream_Poster.webp?v=e70a38b",
+  "de": "PURPLE DREAM",
+  "en": "PURPLE DREAM",
+  "id": "PURPLE DREAM"
+ },
+ {
+  "ru": "BLACK DIAMOND",
+  "img": "MixLabo_Black_Diamond_Poster.webp?v=e70a38b",
+  "de": "BLACK DIAMOND",
+  "en": "BLACK DIAMOND",
+  "id": "BLACK DIAMOND"
+ },
+ {
+  "ru": "WHITE PEARL",
+  "img": "MixLabo_White_Pearl_Poster.webp?v=e70a38b",
+  "de": "WHITE PEARL",
+  "en": "WHITE PEARL",
+  "id": "WHITE PEARL"
+ },
+ {
+  "ru": "VOLCANO",
+  "img": "MixLabo_Volcano_Poster.webp?v=e70a38b",
+  "de": "VOLCANO",
+  "en": "VOLCANO",
+  "id": "VOLCANO"
+ },
+ {
+  "ru": "PINK FANTASY",
+  "img": "MixLabo_Pink_Fantasy_Poster.webp?v=e70a38b",
+  "de": "PINK FANTASY",
+  "en": "PINK FANTASY",
+  "id": "PINK FANTASY"
+ },
+ {
+  "ru": "AMBER ROYAL",
+  "img": "MixLabo_Amber_Royal_Poster.webp?v=e70a38b",
+  "de": "AMBER ROYAL",
+  "en": "AMBER ROYAL",
+  "id": "AMBER ROYAL"
+ },
+ {
+  "id": "Tropical Mirage",
+  "ru": "Tropical Mirage",
+  "de": "Tropical Mirage",
+  "en": "Tropical Mirage",
+  "img": "MixLabo_Tropical_Poster.jpg"
+ },
+ {
+  "id": "Strawberry Milkshake",
+  "ru": "Клубничный милкшейк",
+  "de": "Erdbeer-Milchshake",
+  "en": "Strawberry Milkshake",
+  "img": "MixLabo_Strawberry_Poster.jpg"
+ },
+ {
+  "id": "MixLabo Fantasy",
+  "ru": "MixLabo Fantasy",
+  "de": "MixLabo Fantasy",
+  "en": "MixLabo Fantasy",
+  "img": "MixLabo_Fantasy_Poster.jpg"
+ }
+];
+const drinkById=new Map(reviewDrinks.map(d=>[d.id,d]));
+function reviewOptions(){
+ return [...reviewDrinks].sort((a,b)=>a[lang].localeCompare(b[lang],lang)).map(d=>`<option value="${safe(d.id)}">${safe(d[lang])}</option>`).join('');
+}
+let reviewSync;
+function refreshReviewDrinks(form){
+ if(!form.elements.drink)return;
+ if(!reviewSync)reviewSync=fetch('recipes.html',{cache:'no-cache'}).then(async response=>{
+  if(!response.ok)throw Error('catalog');
+  const template=document.createElement('template');
+  template.innerHTML=await response.text();
+  const lists=['en','ru','de'].map(l=>Array.from(template.content.querySelectorAll('article.recipe[data-lang="'+l+'"]')));
+  if(!lists.every(list=>list.length===lists[0].length))return;
+  const known=new Set(reviewDrinks.map(d=>d.en.toLowerCase()));
+  lists[0].forEach((a,i)=>{
+   const [en,ru,de]=lists.map(list=>list[i].querySelector('h2')?.textContent.trim());
+   if(!en||!ru||!de||known.has(en.toLowerCase())||/^(site|drink[0-9]+)$/i.test(en))return;
+   const img=a.querySelector('img')?.getAttribute('src')||'';
+   if(!img||!lists.every(list=>list[i].querySelector('img')?.getAttribute('src')===img))return;
+   if(!img.startsWith('data:image/')&&new URL(img,location.href).origin!==location.origin)return;
+   const d={id:en,en,ru,de,img};reviewDrinks.push(d);drinkById.set(en,d);known.add(en.toLowerCase());
+  });
+ }).catch(()=>{reviewSync=null});
+ reviewSync.then(()=>{
+  if(!form.isConnected)return;
+  const sel=form.elements.drink;
+  if(sel.options.length!==reviewDrinks.length){const value=sel.value;sel.innerHTML=reviewOptions();sel.value=value;}
+ });
+}
+function reviewMarkup(t){return `<h1>${t.reviews}</h1><div class="review-tabs"><button type="button" data-tab="recipe" class="${reviewTab==='recipe'?'selected':''}">${t.reviewRecipe}</button><button type="button" data-tab="site" class="${reviewTab==='site'?'selected':''}">${t.reviewSite}</button></div><form class="review-form" id="review-form">${reviewTab==='recipe'?`<label>${t.reviewChoose}<select name="drink" required>${reviewOptions()}</select></label>`:''}<label>${t.reviewName}<input name="author" maxlength="40" autocomplete="nickname"></label><label>${t.reviewRating}<select name="rating">${[5,4,3,2,1].map(n=>`<option value="${n}">${'★'.repeat(n)}${'☆'.repeat(5-n)}</option>`).join('')}</select></label><label>${t.reviewText}<textarea name="comment" maxlength="500" required></textarea></label><button type="submit">${t.reviewSend}</button><div id="review-feedback" role="status" aria-live="polite"></div></form><p class="review-note">${t.reviewNote}</p><div id="review-list" class="review-list" aria-live="polite"></div>`}
 function reviewsEndpoint(){return SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/reviews'}
 async function reviewsFetch(path,options={}){
   const response=await fetch(reviewsEndpoint()+path,{...options,headers:{apikey:SUPABASE_PUBLISHABLE_KEY,...(options.headers||{})}});
@@ -201,11 +463,10 @@ async function drawReviews(t){
     const response=await reviewsFetch('?select=id,created_at,name,comment,rating,recipe_id&approved=eq.true&order=created_at.desc&limit=100');
     const data=await response.json();
     if(request!==reviewRequest||view!=='reviews'||reviewTab!==tab||!box.isConnected)return;
-    const rows=data.filter(r=>tab==='site'?(r.recipe_id==null||r.recipe_id==='site'):(typeof r.recipe_id==='string'&&/^drink[1-6]$/.test(r.recipe_id)));
+    const rows=data.filter(r=>tab==='site'?(r.recipe_id==null||r.recipe_id==='site'):(typeof r.recipe_id==='string'&&r.recipe_id!==''&&r.recipe_id!=='site'));
     box.innerHTML=rows.length?rows.map(r=>{
       const stars=Number.isInteger(r.rating)?Math.min(5,Math.max(1,r.rating)):5;
-      const recipeIndex=items.findIndex(x=>x.img===r.recipe_id+'.jpg');
-      const recipeLabel=recipeIndex>=0?' · '+safe(items[recipeIndex][lang]):'';
+      const recipeLabel=tab==='recipe'?' · '+safe(drinkById.get(r.recipe_id)?.[lang]||r.recipe_id):'';
       const time=new Date(r.created_at);const date=Number.isFinite(time.getTime())?time.toLocaleString(lang==='en'?'en-GB':lang==='ru'?'ru-RU':'de-DE'):'';
       return `<article class="review-post"><strong>${safe(r.name||(lang==='en'?'Guest':lang==='ru'?'Гость':'Gast'))}</strong> <span class="review-stars">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</span>${recipeLabel}<p>${safe(r.comment)}</p><small>${safe(date)}</small></article>`
     }).join(''):`<p class="muted">${t.reviewEmpty}</p>`;
@@ -214,6 +475,7 @@ async function drawReviews(t){
 function wireReviews(t){
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{reviewTab=b.dataset.tab;render()});
   const f=document.getElementById('review-form');
+  refreshReviewDrinks(f);
   f.onsubmit=async e=>{
     e.preventDefault();const fd=new FormData(f),message=String(fd.get('comment')||'').trim();
     const feedback=document.getElementById('review-feedback');
@@ -221,15 +483,14 @@ function wireReviews(t){
     if(message.length>500){feedback.textContent=t.reviewLimit;return}
     if(!REVIEWS_READY){feedback.textContent=lang==='en'?'Supabase is not configured.':lang==='ru'?'Не настроен Supabase.':'Supabase ist nicht konfiguriert.';return}
     const rating=Number(fd.get('rating'));
-    const selected=Number(fd.get('drink'));
-    const recipeId=reviewTab==='recipe'&&Number.isInteger(selected)&&selected>=0&&selected<items.length?'drink'+(selected+1):null;
+    const recipeId=reviewTab==='recipe'?drinkById.get(fd.get('drink'))?.id:null;
     if(reviewTab==='recipe'&&!recipeId){feedback.textContent=t.reviewChoose;return}
     const body={name:String(fd.get('author')||'').trim().slice(0,40),comment:message,rating:Number.isInteger(rating)&&rating>=1&&rating<=5?rating:5,approved:false,recipe_id:recipeId};
     const submit=f.querySelector('[type="submit"]');submit.disabled=true;
     feedback.textContent=lang==='en'?'Sending…':lang==='ru'?'Отправляем…':'Wird gesendet…';
     try{
       await reviewsFetch('',{method:'POST',headers:{'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(body)});
-      if(f.isConnected){f.reset();feedback.textContent=t.reviewSaved;}
+      if(f.isConnected){f.reset();f.elements.drink?.dispatchEvent(new Event('change',{bubbles:true}));feedback.textContent=t.reviewSaved;}
       await drawReviews(t);
     }catch(err){if(f.isConnected)feedback.textContent=lang==='en'?'Submission failed. Check Supabase settings.':lang==='ru'?'Ошибка отправки. Проверьте настройки Supabase.':'Senden fehlgeschlagen. Supabase-Einstellungen prüfen.';console.error('MixLabo review submit:',err)}
     finally{if(submit.isConnected)submit.disabled=false}
@@ -333,7 +594,7 @@ document.addEventListener('change', function(e) {
   if (!e.target.matches('select[name="drink"]')) return;
 
   const select = e.target;
-  const index = Number(select.value);
+  const drink = drinkById.get(select.value);
   const form = select.closest('form');
   if (!form) return;
 
@@ -349,13 +610,12 @@ document.addEventListener('change', function(e) {
     select.closest('label').after(img);
   }
 
-  if (select.value === '' || !Number.isInteger(index) ||
-      index < 0 || index > 5) {
+  if (!drink) {
     img.style.display = 'none';
     return;
   }
 
-  img.src = 'drink' + (index + 1) + '.jpg';
+  img.src = drink.img;
   img.alt = select.options[select.selectedIndex].text;
   img.style.display = 'block';
 });
