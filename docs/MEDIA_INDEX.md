@@ -340,3 +340,13 @@
 - Образец French 75 из чата: по журналу создан, байты не получены; не архивирован. Наличие mix50/french-75.webp не доказывает совпадение с этим образцом.
 
 Новые доступные оригиналы сохранять без перезаписи прежних версий. Для каждого фиксировать название, исходный путь, SHA/версию, дату, статус утверждения и путь публикации. Не сохранять приватные материалы и секреты в публичном репозитории. Обновлять индекс после добавления или замены медиа.
+
+## 16.12.2026 — утверждённая светлая серия MixLabo 5
+Оригинал: /MixLabo/Approved/Seven-cocktails-bright-cycle-2026-12-16.png; комплект: /MixLabo/Approved/MixLabo_7_approved_webp.zip. Отдельные вырезки утверждённого коллажа, новые пути для карточек рецептов RU/DE/EN; старые обложки и видео сохраняются.
+- [whisky-sour.webp](../mix50/approved/2026-12-16-bright/whisky-sour.webp) — 382×507 px, Git blob ae2e64d753ed9d65c0d2645a37fe8f77475de0db
+- [old-fashioned.webp](../mix50/approved/2026-12-16-bright/old-fashioned.webp) — 374×507 px, Git blob aa8e261d6632d341d5ac3fcebb4dc0b492b27617
+- [vodka-martini.webp](../mix50/approved/2026-12-16-bright/vodka-martini.webp) — 373×507 px, Git blob 988fcf6ff463e3d35917cfb754f0e2f47ace48a5
+- [dry-martini.webp](../mix50/approved/2026-12-16-bright/dry-martini.webp) — 378×507 px, Git blob 34a8a65b12cfbd2af73e3d9e0bec589c5e48ed91
+- [manhattan.webp](../mix50/approved/2026-12-16-bright/manhattan.webp) — 505×508 px, Git blob 83391566f1277ba15cbdd952a875b76b247795bb
+- [boulevardier.webp](../mix50/approved/2026-12-16-bright/boulevardier.webp) — 506×508 px, Git blob 52fe5a5e2ee45cbd90be71233568033d04d4d03b
+- [americano.webp](../mix50/approved/2026-12-16-bright/americano.webp) — 504×508 px, Git blob 3d58f572f1223d2a754e98ca9f03245f8def03f2
