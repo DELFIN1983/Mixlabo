@@ -7,3 +7,7 @@ keep_vars = true
 [observability.logs]
 enabled = true
 invocation_logs = true
+
+[vars]
+GITHUB_APP_ID = "6255639"
+GITHUB_INSTALLATION_ID = "193809053"
