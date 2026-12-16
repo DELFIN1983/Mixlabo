@@ -41,6 +41,7 @@
 <p class="meta">Ключ вводится при публикации и не сохраняется в браузере или файле сайта. Не отправляйте его в чат.</p>
 <label for="publishKey">PUBLISH_KEY (секрет Cloudflare)</label><input id="publishKey" type="password" autocomplete="off" spellcheck="false" placeholder="Введи секретный ключ" style="max-width:520px">
 <button id="recipePublish" type="button" class="success">🚀 Опубликовать на сайте</button>
+<button id="githubAuthCheck" type="button" class="soft">Проверить GitHub / GitHub prüfen / Check GitHub</button>
 <p id="publishStatus" class="status" role="status" aria-live="polite"></p></div>
 <div class="panel" id="siteVideoPanel" style="border-color:#315c80;margin:12px 0"><h3>Загрузка медиа / Medien hochladen / Upload media</h3>
 <p class="meta">MP4, JPG, PNG, WebP · 10 MiB на файл / pro Datei / per file · PUBLISH_KEY</p>
@@ -311,6 +312,18 @@ $('recipeExport').onclick=async()=>{
 // The browser sends the authorization key only with an explicit user click.
 // NEVER embed GITHUB_TOKEN in this HTML. GitHub credentials remain server-side in Cloudflare.
 const PUBLISH_ENDPOINT='https://solitary-snowflake-6d1f.kislowodsk63.workers.dev/publish';
+$('githubAuthCheck').onclick=async()=>{
+ const btn=$('githubAuthCheck'),info=$('publishStatus'),key=$('publishKey').value.trim();
+ if(!key){info.textContent='PUBLISH_KEY';$('publishKey').focus();return;}
+ btn.disabled=true;info.textContent='GitHub …';
+ try{
+  const response=await fetch(PUBLISH_ENDPOINT.replace(/\/publish$/,'/github/check'),{method:'POST',mode:'cors',cache:'no-store',headers:{'X-Publish-Key':key}});
+  const result=await response.json();
+  if(!response.ok||result.ok!==true||result.authMode!=='app'||result.githubStatus!==200)throw Error('HTTP '+response.status+' · '+(result.authMode||'unknown')+' · '+(result.error||result.githubStatus||''));
+  info.textContent='✅ GitHub App · HTTP 200 · Авторизация подтверждена / Verbindung bestätigt / Authentication verified';
+ }catch(err){info.textContent='⚠ GitHub App: '+err.message;}
+ finally{$('publishKey').value='';btn.disabled=false;}
+};
 $('recipePublish').onclick=async()=>{
  const btn=$('recipePublish'),info=$('publishStatus');
  const publishKey=$('publishKey').value.trim();
