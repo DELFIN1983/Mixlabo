@@ -47,6 +47,93 @@ function encodeHTML(html) {
   return encodeBytes(new TextEncoder().encode(html));
 }
 
+// GitHub App mode is deliberately opt-in so deployment cannot invalidate a
+// working PAT before the app installation and Cloudflare secrets are ready.
+let installationTokenCache;
+function githubAuthMode(env) {
+  return env.GITHUB_AUTH_MODE === "app" ? "app" : "pat";
+}
+function githubConfigured(env) {
+  return githubAuthMode(env) === "app"
+    ? Boolean(env.GITHUB_APP_ID && env.GITHUB_INSTALLATION_ID && env.GITHUB_APP_PRIVATE_KEY)
+    : Boolean(env.GITHUB_TOKEN);
+}
+function base64url(bytes) {
+  return encodeBytes(bytes).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function der(tag, bytes) {
+  const size = bytes.length;
+  const length = [];
+  if (size < 128) length.push(size);
+  else {
+    let n = size;
+    while (n > 0) { length.unshift(n & 255); n = Math.floor(n / 256); }
+    length.unshift(128 | length.length);
+  }
+  const out = new Uint8Array(1 + length.length + size);
+  out[0] = tag;
+  out.set(length, 1);
+  out.set(bytes, 1 + length.length);
+  return out;
+}
+function concatBytes(...arrays) {
+  const out = new Uint8Array(arrays.reduce((n, a) => n + a.length, 0));
+  let offset = 0;
+  for (const a of arrays) { out.set(a, offset); offset += a.length; }
+  return out;
+}
+function privateKeyDer(pem) {
+  const normalized = String(pem).trim().replace(/\\n/g, "\n");
+  const match = normalized.match(/^-----BEGIN (RSA PRIVATE KEY|PRIVATE KEY)-----\s*([A-Za-z0-9+/=\s]+)-----END \1-----$/);
+  if (!match) throw new Error("Invalid GitHub App private key format");
+  const raw = Uint8Array.from(atob(match[2].replace(/\s/g, "")), c => c.charCodeAt(0));
+  if (match[1] === "PRIVATE KEY") return raw;
+  // GitHub may export PKCS#1 RSA PEM; Web Crypto imports PKCS#8.
+  const version = Uint8Array.of(0x02, 0x01, 0x00);
+  const rsaAlgorithm = Uint8Array.of(0x30, 0x0d, 0x06, 0x09, 0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x01, 0x05, 0x00);
+  return der(0x30, concatBytes(version, rsaAlgorithm, der(0x04, raw)));
+}
+async function resolveGithubToken(env) {
+  if (!githubConfigured(env)) throw new Error("GitHub auth not configured");
+  if (githubAuthMode(env) === "pat") return env.GITHUB_TOKEN;
+  const appId = String(env.GITHUB_APP_ID).trim();
+  const installationId = String(env.GITHUB_INSTALLATION_ID).trim();
+  if (!/^\d+$/.test(appId) || !/^\d+$/.test(installationId))
+    throw new Error("Invalid GitHub App identifiers");
+  const pem = env.GITHUB_APP_PRIVATE_KEY;
+  if (installationTokenCache && installationTokenCache.appId === appId &&
+      installationTokenCache.installationId === installationId &&
+      installationTokenCache.pem === pem &&
+      installationTokenCache.expiresAt > Date.now() + 120000)
+    return installationTokenCache.token;
+  const algorithm = {name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"};
+  const key = await crypto.subtle.importKey("pkcs8", privateKeyDer(pem), algorithm, false, ["sign"]);
+  const now = Math.floor(Date.now() / 1000);
+  const encoder = new TextEncoder();
+  const unsigned = base64url(encoder.encode(JSON.stringify({alg:"RS256",typ:"JWT"}))) + "." +
+    base64url(encoder.encode(JSON.stringify({iat:now-60,exp:now+540,iss:appId})));
+  const signature = new Uint8Array(await crypto.subtle.sign(algorithm.name,key,encoder.encode(unsigned)));
+  const response = await fetch("https://api.github.com/app/installations/" + installationId + "/access_tokens", {
+    method:"POST",
+    headers:{
+      Authorization:"Bearer " + unsigned + "." + base64url(signature),
+      Accept:"application/vnd.github+json",
+      "X-GitHub-Api-Version":"2022-11-28",
+      "User-Agent":"MixLabo-Publisher",
+      "Content-Type":"application/json"
+    },
+    body:JSON.stringify({repositories:[REPO.split("/")[1]],permissions:{contents:"write"}})
+  });
+  if (!response.ok) throw new Error("GitHub App token issuance failed");
+  const data = await response.json();
+  const expiresAt = Date.parse(data.expires_at);
+  if (typeof data.token !== "string" || !data.token || !Number.isFinite(expiresAt) ||
+      expiresAt <= Date.now() + 120000 || data.permissions?.contents !== "write")
+    throw new Error("Invalid GitHub App token response");
+  installationTokenCache = {appId,installationId,pem,token:data.token,expiresAt};
+  return data.token;
+}
+
 // Only authenticated requests from the allowed site reach this handler.
 function mediaType(name, bytes) {
   const extension = name.split(".").pop().toLowerCase();
@@ -96,9 +183,10 @@ async function uploadMedia(request, env, origin, videoOnly) {
     const type = mediaType(name, bytes);
     if (!type) return respond({error:"Invalid media format"},400,origin);
 
+    const token = await resolveGithubToken(env);
     const url = `https://api.github.com/repos/${REPO}/contents/${encodeURIComponent(name)}`;
     const headers = {
-      Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+      Authorization: `Bearer ${token}`,
       Accept: "application/vnd.github.object+json",
       "X-GitHub-Api-Version": "2022-11-28",
       "User-Agent": "MixLabo-Video",
@@ -142,13 +230,22 @@ export default {
       }});
     }
     if (path === "/health") {
-      return respond({ok:true,configured:Boolean(env.GITHUB_TOKEN && env.PUBLISH_KEY),mediaUpload:true},200,origin);
+      return respond({ok:true,configured:Boolean(githubConfigured(env) && env.PUBLISH_KEY),mediaUpload:true},200,origin);
     }
     if (!ORIGINS.includes(origin)) return respond({error:"Origin denied"},403,origin);
-    if (!env.GITHUB_TOKEN || !env.PUBLISH_KEY) return respond({error:"Not configured"},503,origin);
+    if (!githubConfigured(env) || !env.PUBLISH_KEY) return respond({error:"Not configured"},503,origin);
     const providedKey = request.headers.get("X-Publish-Key") || "";
     if (!providedKey || providedKey !== env.PUBLISH_KEY) return respond({error:"Unauthorized"},401,origin);
 
+    if (path === "/github/check" && request.method === "POST") {
+      try {
+        const token = await resolveGithubToken(env);
+        const result = await github("GET",token);
+        return respond({ok:result.ok,authMode:githubAuthMode(env),githubStatus:result.status},result.ok?200:502,origin);
+      } catch {
+        return respond({ok:false,authMode:githubAuthMode(env),error:"GitHub authentication failed"},502,origin);
+      }
+    }
     if (path === "/instagram/check" && request.method === "POST") {
       try {
         const r = await fetch("https://graph.facebook.com/v27.0/17841434959386132?fields=id,username", {
@@ -171,10 +268,11 @@ export default {
           !html.includes("MixLabo") || !/<html\b/i.test(html)) {
         return respond({error:"Invalid page"},400,origin);
       }
-      const oldFile = await github("GET",env.GITHUB_TOKEN);
+      const token = await resolveGithubToken(env);
+      const oldFile = await github("GET",token);
       if (!oldFile.ok) return respond({error:"GitHub read failed",githubStatus:oldFile.status},502,origin);
       const current = await oldFile.json();
-      const saved = await github("PUT",env.GITHUB_TOKEN,{
+      const saved = await github("PUT",token,{
         message:"Publish MixLabo recipes",content:encodeHTML(html),sha:current.sha,branch:"main"
       });
       if (!saved.ok) return respond({error:"GitHub update failed"},502,origin);
