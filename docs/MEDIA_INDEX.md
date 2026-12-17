@@ -395,3 +395,5 @@
 - [blue-lagoon.webp](../mix50/approved/2026-12-17-video/blue-lagoon.webp) — Git blob 63840e594c467a9728a2c1b5a8c57dfabc23f0f6
 - [raspberry-tea-fizz.mp4](../mix50/approved/2026-12-17-video/raspberry-tea-fizz.mp4) — Git blob 4aff33c3765a5f04c92b0e8e969992dc9011c0d5
 - [raspberry-tea-fizz.webp](../mix50/approved/2026-12-17-video/raspberry-tea-fizz.webp) — Git blob 9b5413f9a5d9ba5c56d4a8004fe3b7593bebe7c9
+
+- Проверка публикации (коммит c650fef0b3e7ba726e0f2f09c3434a14c7793c86, GitHub Pages run 50165678952 — success): публичный раздел «Видео → Безалкогольные» на MixLabo.de содержит 50 позиций; четыре карточки используют новые MP4 и WebP. Каждый из четырёх MP4 открыт непосредственно на сайте, браузер подтвердил 720×1280, 8 секунд, readyState=4, ошибки отсутствуют. Все исходные локальные ролики декодированы FFmpeg без ошибок.
