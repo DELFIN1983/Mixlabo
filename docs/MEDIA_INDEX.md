@@ -384,3 +384,14 @@
 - [ginger-lime-cooler.webp](../mix50/approved/2026-12-17-nonalcoholic/ginger-lime-cooler.webp) — 1024×1536 px, Git blob c793b822c869def6b1566b0572cab3c4fb9d20e4
 - [pineapple-breeze.webp](../mix50/approved/2026-12-17-nonalcoholic/pineapple-breeze.webp) — 1024×1536 px, Git blob d0d8786c4bfef62b42a6b0206c3ad4e608f4cd20
 - [cranberry-rose.webp](../mix50/approved/2026-12-17-nonalcoholic/cranberry-rose.webp) — 1024×1536 px, Git blob 22c7e287067b16cbcefdae4637e448a2d2d0f275
+
+## 17.12.2026 — новые безалкогольные видео с рецептом внутри
+Оригиналы пользователя сохранились в Library; новая медиа-версия, прежние файлы не перезаписаны. 720×1280, 8 с, H.264/AAC. Strawberry Basil Soda — малиновый; Apple Ginger Fizz — золотистый; Blue Lagoon — бирюзовый; Raspberry Tea Fizz — фиолетовый.
+- [strawberry-basil-soda.mp4](../mix50/approved/2026-12-17-video/strawberry-basil-soda.mp4) — Git blob 764b196d48d9b16a2e2af125c5453ebb079a685a
+- [strawberry-basil-soda.webp](../mix50/approved/2026-12-17-video/strawberry-basil-soda.webp) — Git blob 09aceb1db1c03e6f6491d169eff7bb85accf7326
+- [apple-ginger-fizz.mp4](../mix50/approved/2026-12-17-video/apple-ginger-fizz.mp4) — Git blob d599098d677f99199873b28dc692228331bcf113
+- [apple-ginger-fizz.webp](../mix50/approved/2026-12-17-video/apple-ginger-fizz.webp) — Git blob e48e64e669b87b597cbe9192d5a41bdaa2b4aa1d
+- [blue-lagoon.mp4](../mix50/approved/2026-12-17-video/blue-lagoon.mp4) — Git blob 2d787e4ba38ee23fc941b78afc0b4897b949d817
+- [blue-lagoon.webp](../mix50/approved/2026-12-17-video/blue-lagoon.webp) — Git blob 63840e594c467a9728a2c1b5a8c57dfabc23f0f6
+- [raspberry-tea-fizz.mp4](../mix50/approved/2026-12-17-video/raspberry-tea-fizz.mp4) — Git blob 4aff33c3765a5f04c92b0e8e969992dc9011c0d5
+- [raspberry-tea-fizz.webp](../mix50/approved/2026-12-17-video/raspberry-tea-fizz.webp) — Git blob 9b5413f9a5d9ba5c56d4a8004fe3b7593bebe7c9
