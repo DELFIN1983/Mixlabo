@@ -372,3 +372,15 @@
 - [manhattan.webp](../mix50/approved/2026-12-17-recipe-correction/manhattan.webp) — 1024×1536 px, Git blob 1bb26234e0c9382111508de81451eeae09532d40
 - [boulevardier.webp](../mix50/approved/2026-12-17-recipe-correction/boulevardier.webp) — 1024×1536 px, Git blob 8a11474a26128449a76306d44c27b108ae71e804
 - [americano.webp](../mix50/approved/2026-12-17-recipe-correction/americano.webp) — 1024×1536 px, Git blob 0ea782eef0c011a8d391ac7dc09b66a603468980
+
+## 17.12.2026 — первая серия безалкогольных рецептов
+Девять индивидуальных постеров, 1024×1536 WebP; рецепт на русском внутри изображения, новые пути для 27 карточек RU/DE/EN. Старые версии, видео и рецепты сохранены.
+- [mango-mojito.webp](../mix50/approved/2026-12-17-nonalcoholic/mango-mojito.webp) — 1024×1536 px, Git blob f5ba8a9c14cae899243ffbd10d8c183d06db0b21
+- [tequila-sunrise-zero.webp](../mix50/approved/2026-12-17-nonalcoholic/tequila-sunrise-zero.webp) — 1024×1536 px, Git blob 231f21ae0561c30f63cfa5255917d6a4fd4bdd55
+- [blue-lagoon-zero.webp](../mix50/approved/2026-12-17-nonalcoholic/blue-lagoon-zero.webp) — 1024×1536 px, Git blob fd6b04e99e8fadf3776830c3117031d275c2ef0f
+- [citrus-spark.webp](../mix50/approved/2026-12-17-nonalcoholic/citrus-spark.webp) — 1024×1536 px, Git blob ef0b6f6f9d81d83259f389498a2baaa341b5b581
+- [pomegranate-fizz.webp](../mix50/approved/2026-12-17-nonalcoholic/pomegranate-fizz.webp) — 1024×1536 px, Git blob 70dd0fc427386a35f85888cbc632647ebeab5d39
+- [pear-blossom.webp](../mix50/approved/2026-12-17-nonalcoholic/pear-blossom.webp) — 1024×1536 px, Git blob f2b9639ec074166170a3cd2d57c93368ffec4732
+- [ginger-lime-cooler.webp](../mix50/approved/2026-12-17-nonalcoholic/ginger-lime-cooler.webp) — 1024×1536 px, Git blob c793b822c869def6b1566b0572cab3c4fb9d20e4
+- [pineapple-breeze.webp](../mix50/approved/2026-12-17-nonalcoholic/pineapple-breeze.webp) — 1024×1536 px, Git blob d0d8786c4bfef62b42a6b0206c3ad4e608f4cd20
+- [cranberry-rose.webp](../mix50/approved/2026-12-17-nonalcoholic/cranberry-rose.webp) — 1024×1536 px, Git blob 22c7e287067b16cbcefdae4637e448a2d2d0f275
