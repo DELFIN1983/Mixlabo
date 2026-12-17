@@ -350,3 +350,13 @@
 - [manhattan.webp](../mix50/approved/2026-12-16-bright/manhattan.webp) — 505×508 px, Git blob 83391566f1277ba15cbdd952a875b76b247795bb
 - [boulevardier.webp](../mix50/approved/2026-12-16-bright/boulevardier.webp) — 506×508 px, Git blob 52fe5a5e2ee45cbd90be71233568033d04d4d03b
 - [americano.webp](../mix50/approved/2026-12-16-bright/americano.webp) — 504×508 px, Git blob 3d58f572f1223d2a754e98ca9f03245f8def03f2
+
+## 17.12.2026 — утверждённые заключительные алкогольные постеры
+Семь индивидуальных исходных PNG 1024×1536 сохранены в личной библиотеке. WebP того же разрешения, русская рецептура в изображениях; RU/DE/EN используют одинаковый постер. Исходные обложки и видео остаются.
+- [dark-and-stormy-style.webp](../mix50/approved/2026-12-17-recipes/dark-and-stormy-style.webp) — 1024×1536 px, Git blob b1270087ec4498a2cf51bac4866f259c143eafc1
+- [moscow-mule.webp](../mix50/approved/2026-12-17-recipes/moscow-mule.webp) — 1024×1536 px, Git blob 13d13fbb1d22a34f93ba4a8587bba7a2adb0907f
+- [paloma.webp](../mix50/approved/2026-12-17-recipes/paloma.webp) — 1024×1536 px, Git blob cebacce1748ef08e071585d8b17f6cdd5472ed0b
+- [gin-fizz.webp](../mix50/approved/2026-12-17-recipes/gin-fizz.webp) — 1024×1536 px, Git blob 628e3cb5be1c1e5873a516d4465d3f5409bab1d3
+- [tom-collins.webp](../mix50/approved/2026-12-17-recipes/tom-collins.webp) — 1024×1536 px, Git blob a9aed16529b4f636cf17f9eee9242298e784e003
+- [daiquiri.webp](../mix50/approved/2026-12-17-recipes/daiquiri.webp) — 1024×1536 px, Git blob 7878cf50a9627cb5071360859181b06c13d2992f
+- [classic-margarita.webp](../mix50/approved/2026-12-17-recipes/classic-margarita.webp) — 1024×1536 px, Git blob aee668516f6a767956ec070a5890b63e04b15d06
