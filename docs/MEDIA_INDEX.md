@@ -362,3 +362,13 @@
 - [classic-margarita.webp](../mix50/approved/2026-12-17-recipes/classic-margarita.webp) — 1024×1536 px, Git blob aee668516f6a767956ec070a5890b63e04b15d06
 
 Публикация подтверждена на mixlabo.de: 21 ссылка в каталоге и 7 доступных декодируемых изображений 1024×1536 (коммит 89b0b1e30a9c463fff6acc33cf12eee20386e004).
+
+## 17.12.2026 — предыдущая серия с добавленными рецептурами
+Семь уточнённых постеров 1024×1536 с русскими рецептами. Старые версии от 16.12 сохранены; новые пути:
+- [whisky-sour.webp](../mix50/approved/2026-12-17-recipe-correction/whisky-sour.webp) — 1024×1536 px, Git blob 1fae9b5d2cc584a611310375a7d1e3c192e2f7ab
+- [old-fashioned.webp](../mix50/approved/2026-12-17-recipe-correction/old-fashioned.webp) — 1024×1536 px, Git blob 62521a6cd296728d9b1fa683f3f4b8bebb17c7ac
+- [vodka-martini.webp](../mix50/approved/2026-12-17-recipe-correction/vodka-martini.webp) — 1024×1536 px, Git blob 32826aa4f492f4385e493a3675eedb9676b60db4
+- [dry-martini.webp](../mix50/approved/2026-12-17-recipe-correction/dry-martini.webp) — 1024×1536 px, Git blob c58680f9a94ef3b82a5d33793167d22ead6bc8cc
+- [manhattan.webp](../mix50/approved/2026-12-17-recipe-correction/manhattan.webp) — 1024×1536 px, Git blob 1bb26234e0c9382111508de81451eeae09532d40
+- [boulevardier.webp](../mix50/approved/2026-12-17-recipe-correction/boulevardier.webp) — 1024×1536 px, Git blob 8a11474a26128449a76306d44c27b108ae71e804
+- [americano.webp](../mix50/approved/2026-12-17-recipe-correction/americano.webp) — 1024×1536 px, Git blob 0ea782eef0c011a8d391ac7dc09b66a603468980
