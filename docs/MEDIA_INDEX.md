@@ -360,3 +360,5 @@
 - [tom-collins.webp](../mix50/approved/2026-12-17-recipes/tom-collins.webp) — 1024×1536 px, Git blob a9aed16529b4f636cf17f9eee9242298e784e003
 - [daiquiri.webp](../mix50/approved/2026-12-17-recipes/daiquiri.webp) — 1024×1536 px, Git blob 7878cf50a9627cb5071360859181b06c13d2992f
 - [classic-margarita.webp](../mix50/approved/2026-12-17-recipes/classic-margarita.webp) — 1024×1536 px, Git blob aee668516f6a767956ec070a5890b63e04b15d06
+
+Публикация подтверждена на mixlabo.de: 21 ссылка в каталоге и 7 доступных декодируемых изображений 1024×1536 (коммит 89b0b1e30a9c463fff6acc33cf12eee20386e004).
