@@ -101,3 +101,20 @@
 
 ## 18.12.2026 — серия 6 (4)
 - Серия 5 развёрнута GitHub Pages (run 50260135129, success). Добавлены PEAR CHAMOMILE FIZZ, BANANA VANILLA SHAKE, POMEGRANATE GINGER MULE, CHERRY ALMOND SHAKE. 12 ссылок RU/DE/EN; рецептуры, прочие категории и видео неизменны. Осталось 11 старых безалкогольных постеров.
+
+## 18.12.2026 — контроль публикации и остановка из-за отключения рабочей среды
+- GitHub Pages run 50261348885 — success, коммит 7870ea95f590ed56afda025181d22259c4201df8. Повторное чтение recipes.html из этого коммита: 459 статей, 96 ссылок на 32 новых постера от 18.12.2026, 27 ссылок на 9 ранее утверждённых постеров от 17.12.2026. Всего 41 из 52 безалкогольных карточек оформлена в новом стиле; 11 остаются. Изменены только изображения, исходный текст рецептур, видео, категории и прочие разделы не менялись.
+- Рабочая среда генерации отключилась (environment_offline, 409), локальные файлы недоступны. После восстановления начать с двух полученных, но не проверенных/не опубликованных постеров: Orange Cold Brew — generated_images/exec-cddd79e8-2fbe-4db6-b543-6e5c146fa2a4.png; Mango Coconut Cooler — generated_images/exec-66207088-50c0-4a81-af61-e413e5dd86f3.png. Apple Rosemary Tonic вернулся без подтверждённого файла. Остальные генерации не завершены/выдали ошибку доступа к референсу. Если локальные файлы не сохранились, генерировать заново. Не считать их опубликованными.
+- Точная оставшаяся очередь (свет, поза, реальный цвет напитка; русский рецепт и название на бокале; брать точные ингредиенты из recipes.html):
+  - ORANGE COLD BREW — electric blue and icy cyan; seated at bar with layered glass held just above countertop; amber orange base with a dark cold brew upper layer and bubbles.
+  - MANGO COCONUT COOLER — warm golden amber and champagne; standing by tropical fruit counter, holding coconut half and finished glass; opaque golden mango coconut cooler.
+  - PINEAPPLE MINT SLUSH — ruby crimson and warm pink; bending slightly toward cocktail to add mint, one hand resting near pineapple; icy golden pineapple slush with green mint flecks.
+  - PEACH LEMONADE — violet and lavender; standing in graceful contrapposto, glass held near waist; soft golden peach blended iced lemonade.
+  - APPLE ROSEMARY TONIC — warm golden amber and champagne; standing from back three-quarter viewpoint, looking toward viewer, rosemary sprig poised; clear golden apple rosemary tonic.
+  - GRAPEFRUIT ROSE FIZZ — ruby crimson and warm pink; upright with one palm on countertop, gently sprinkling petals beside glass; pale pink grapefruit fizz with bubbles.
+  - VANILLA CHAI COOLER — violet and lavender; seated by tall copper urns, sprinkling cinnamon over chai; light creamy cinnamon chai cooler.
+  - Tropical Mirage — electric blue and icy cyan; standing in dramatic side profile, pouring the final blue layer gently; layered red grenadine, yellow tropical juice, blue syrup with slight green transition.
+  - Strawberry Milkshake — magenta and bright rose; standing at ornate milkshake station, holding a strawberry above frothy glass; creamy pastel strawberry milkshake.
+  - GRAPE ROSE SPRITZ — emerald and turquoise; seated on elegant settee, holding stemmed grape spritz toward viewer; clear rosé-violet grape spritz.
+  - PEAR MAPLE COOLER — warm golden amber and champagne; standing elegantly in hat and tailored vest, placing thin pear slice on glass; pale honey-gold pear maple cooler.
+- Референс: mix50/approved/2026-12-17-nonalcoholic/mango-mojito.webp. После восстановления среды закончить все 11 позиций, заменить ссылки RU/DE/EN (33), проверить визуально надписи и доступность на сайте, обновить паспорт и индекс. Видео не трогать. Дополнительные расходы не допускать.

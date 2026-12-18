@@ -444,3 +444,7 @@
 - [banana-vanilla-shake.webp](../mix50/approved/2026-12-18-nonalcoholic/banana-vanilla-shake.webp) — Git blob 9856025ab84917630e9bb7f775482ca0eaef5ed9
 - [pomegranate-ginger-mule.webp](../mix50/approved/2026-12-18-nonalcoholic/pomegranate-ginger-mule.webp) — Git blob 1420e91032d2e94009770a62afd6af4b9a12afcd
 - [cherry-almond-shake.webp](../mix50/approved/2026-12-18-nonalcoholic/cherry-almond-shake.webp) — Git blob 9bbb80564165d7547244fcab1ea14bbf9f564764
+
+
+## 18.12.2026 — контроль состояния
+- Последняя подтверждённая публикация: 7870ea95f590ed56afda025181d22259c4201df8, GitHub Pages run 50261348885 — success. Загружено 32 новых WebP и сохранено 9 постеров от 17.12; всего 41/52 в новом стиле. 11 оставшихся позиций перечислены в MIXLABO_HANDOVER.md. Рабочая среда offline; файлы, не проверенные и не опубликованные, не внесены в каталог материалов.
