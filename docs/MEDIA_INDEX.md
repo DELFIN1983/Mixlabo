@@ -397,3 +397,14 @@
 - [raspberry-tea-fizz.webp](../mix50/approved/2026-12-17-video/raspberry-tea-fizz.webp) — Git blob 9b5413f9a5d9ba5c56d4a8004fe3b7593bebe7c9
 
 - Проверка публикации (коммит c650fef0b3e7ba726e0f2f09c3434a14c7793c86, GitHub Pages run 50165678952 — success): публичный раздел «Видео → Безалкогольные» на MixLabo.de содержит 50 позиций; четыре карточки используют новые MP4 и WebP. Каждый из четырёх MP4 открыт непосредственно на сайте, браузер подтвердил 720×1280, 8 секунд, readyState=4, ошибки отсутствуют. Все исходные локальные ролики декодированы FFmpeg без ошибок.
+
+
+## 18.12.2026 — новые рецептурные постеры, серия 2
+- [raspberry-cocktail-with-cream.webp](../mix50/approved/2026-12-18-nonalcoholic/raspberry-cocktail-with-cream.webp) — Git blob f66fcb2b9c61b31d01122e6566c9bb9680790116
+- [strawberry-cocktail-with-cream.webp](../mix50/approved/2026-12-18-nonalcoholic/strawberry-cocktail-with-cream.webp) — Git blob e9327ca8bac3294b546d1236a3eb5bc1b9824e74
+- [blueberry-cocktail-with-cream.webp](../mix50/approved/2026-12-18-nonalcoholic/blueberry-cocktail-with-cream.webp) — Git blob 9627dd4d1e93ab58d74cec37bda7ed148da8eea7
+- [neon-berry-dream.webp](../mix50/approved/2026-12-18-nonalcoholic/neon-berry-dream.webp) — Git blob 13dc49c005a12c8401bd8c3040a18eed5cdd47ae
+- [cherry-vanilla-soda.webp](../mix50/approved/2026-12-18-nonalcoholic/cherry-vanilla-soda.webp) — Git blob 6580e87896d1feca25aa59d23b9dc67b3bfa9e1d
+- [blackberry-lime-fizz.webp](../mix50/approved/2026-12-18-nonalcoholic/blackberry-lime-fizz.webp) — Git blob 94cdb06186140b5ba2fff279e878a9acaaf74383
+- [apple-ginger-fizz.webp](../mix50/approved/2026-12-18-nonalcoholic/apple-ginger-fizz.webp) — Git blob 3dd0f4f13fcf5bf44ab113dbae8ef02c13861a1f
+- [grapefruit-tonic.webp](../mix50/approved/2026-12-18-nonalcoholic/grapefruit-tonic.webp) — Git blob 7743e31687de36e318649bb5433e20209ede5289
