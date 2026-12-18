@@ -437,3 +437,10 @@
 - [coffee-tonic-zero.webp](../mix50/approved/2026-12-18-nonalcoholic/coffee-tonic-zero.webp) — Git blob 1a5ffb4c85e3c9ba257867be96b0e801adf7bae4
 - [coconut-coffee-shake.webp](../mix50/approved/2026-12-18-nonalcoholic/coconut-coffee-shake.webp) — Git blob a5234b1dbb095feac92cbae33cc18cc31031b37b
 - [apricot-ginger-cooler.webp](../mix50/approved/2026-12-18-nonalcoholic/apricot-ginger-cooler.webp) — Git blob 20805605021a82bbaefb911a8df6677a7abef662
+
+
+## 18.12.2026 — серия 6
+- [pear-chamomile-fizz.webp](../mix50/approved/2026-12-18-nonalcoholic/pear-chamomile-fizz.webp) — Git blob 336bf3c100c12cdd3676e44ef64f930fb4b030dc
+- [banana-vanilla-shake.webp](../mix50/approved/2026-12-18-nonalcoholic/banana-vanilla-shake.webp) — Git blob 9856025ab84917630e9bb7f775482ca0eaef5ed9
+- [pomegranate-ginger-mule.webp](../mix50/approved/2026-12-18-nonalcoholic/pomegranate-ginger-mule.webp) — Git blob 1420e91032d2e94009770a62afd6af4b9a12afcd
+- [cherry-almond-shake.webp](../mix50/approved/2026-12-18-nonalcoholic/cherry-almond-shake.webp) — Git blob 9bbb80564165d7547244fcab1ea14bbf9f564764

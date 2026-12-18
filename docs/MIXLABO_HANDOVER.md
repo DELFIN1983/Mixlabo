@@ -98,3 +98,6 @@
 
 ## 18.12.2026 — серия 5 (5)
 - Серия 4 развёрнута GitHub Pages (run 50259025384, success). Добавлены PASSION SPRITZ ZERO, STRAWBERRY BASIL SODA, COFFEE TONIC ZERO, COCONUT COFFEE SHAKE, APRICOT GINGER COOLER. 15 ссылок RU/DE/EN; рецептуры, прочие категории и видео неизменны. Осталось 15 старых безалкогольных постеров.
+
+## 18.12.2026 — серия 6 (4)
+- Серия 5 развёрнута GitHub Pages (run 50260135129, success). Добавлены PEAR CHAMOMILE FIZZ, BANANA VANILLA SHAKE, POMEGRANATE GINGER MULE, CHERRY ALMOND SHAKE. 12 ссылок RU/DE/EN; рецептуры, прочие категории и видео неизменны. Осталось 11 старых безалкогольных постеров.
