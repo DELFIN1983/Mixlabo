@@ -466,3 +466,8 @@
 
 ## 18.12.2026 — Peach Lemonade
 - [peach-lemonade.webp](../mix50/approved/2026-12-18-nonalcoholic/peach-lemonade.webp) — Git blob 65216d9043ef5281c89a28d4aa4788dd7cc08e54; 1024×1536, WebP, 3 языковые карточки.
+
+## 18.12.2026 — полезные, серия 1
+- [detox-mix.webp](../mix50/approved/2026-12-18-healthy/detox-mix.webp) — Git blob 7d63da9ab68c26d9fac9517456a8648cac9797fb; 1024×1536 WebP, RU/DE/EN.
+- [strawberry-smoothie.webp](../mix50/approved/2026-12-18-healthy/strawberry-smoothie.webp) — Git blob b485525f4d64d8dc5cd21334f006f0ba3522f453; 1024×1536 WebP, RU/DE/EN.
+- [wild-berries.webp](../mix50/approved/2026-12-18-healthy/wild-berries.webp) — Git blob 96ee4015118922ea24c57e0f2158e3435e2ed62d; 1024×1536 WebP, RU/DE/EN.
