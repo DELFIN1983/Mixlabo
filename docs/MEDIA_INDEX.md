@@ -471,3 +471,11 @@
 - [detox-mix.webp](../mix50/approved/2026-12-18-healthy/detox-mix.webp) — Git blob 7d63da9ab68c26d9fac9517456a8648cac9797fb; 1024×1536 WebP, RU/DE/EN.
 - [strawberry-smoothie.webp](../mix50/approved/2026-12-18-healthy/strawberry-smoothie.webp) — Git blob b485525f4d64d8dc5cd21334f006f0ba3522f453; 1024×1536 WebP, RU/DE/EN.
 - [wild-berries.webp](../mix50/approved/2026-12-18-healthy/wild-berries.webp) — Git blob 96ee4015118922ea24c57e0f2158e3435e2ed62d; 1024×1536 WebP, RU/DE/EN.
+
+## 18.12.2026 — полезные, серия 2
+- [apple-spinach-smoothie.webp](../mix50/approved/2026-12-18-healthy/apple-spinach-smoothie.webp) — Git blob bc51663c783fedff4b940f0eca0df97b0b5fb201; WebP 1024×1536.
+- [banana-oat-breakfast.webp](../mix50/approved/2026-12-18-healthy/banana-oat-breakfast.webp) — Git blob 8924342bbd9f851e7dacb692a4002f13a5ac20fc; WebP 1024×1536.
+- [blueberry-skyr.webp](../mix50/approved/2026-12-18-healthy/blueberry-skyr.webp) — Git blob f896cf581653e6c0b4feb875d26144882edf53f1; WebP 1024×1536.
+- [mango-carrot.webp](../mix50/approved/2026-12-18-healthy/mango-carrot.webp) — Git blob 8365136eece52bcdc45f495869ae361d8871f6ce; WebP 1024×1536.
+- [pear-kale-smoothie.webp](../mix50/approved/2026-12-18-healthy/pear-kale-smoothie.webp) — Git blob 3ad393adefd141c2bab1f8ecff7f4d7c3559b94e; WebP 1024×1536.
+- [raspberry-kefir.webp](../mix50/approved/2026-12-18-healthy/raspberry-kefir.webp) — Git blob f5c1ae3a9d6a72bf7502c9adc88ec40eef0d7764; WebP 1024×1536.
