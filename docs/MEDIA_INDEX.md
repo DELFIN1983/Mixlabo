@@ -448,3 +448,8 @@
 
 ## 18.12.2026 — контроль состояния
 - Последняя подтверждённая публикация: 7870ea95f590ed56afda025181d22259c4201df8, GitHub Pages run 50261348885 — success. Загружено 32 новых WebP и сохранено 9 постеров от 17.12; всего 41/52 в новом стиле. 11 оставшихся позиций перечислены в MIXLABO_HANDOVER.md. Рабочая среда offline; файлы, не проверенные и не опубликованные, не внесены в каталог материалов.
+
+
+## 18.12.2026 — серия 7
+- [orange-cold-brew.webp](../mix50/approved/2026-12-18-nonalcoholic/orange-cold-brew.webp) — Git blob 1f7187c7c058d7cefb9f232b71e4fae3068e9082
+- [mango-coconut-cooler.webp](../mix50/approved/2026-12-18-nonalcoholic/mango-coconut-cooler.webp) — Git blob 77a901ab40776d8df25c256a41b5acb3a9ce1894

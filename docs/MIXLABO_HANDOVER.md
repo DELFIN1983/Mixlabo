@@ -118,3 +118,6 @@
   - GRAPE ROSE SPRITZ — emerald and turquoise; seated on elegant settee, holding stemmed grape spritz toward viewer; clear rosé-violet grape spritz.
   - PEAR MAPLE COOLER — warm golden amber and champagne; standing elegantly in hat and tailored vest, placing thin pear slice on glass; pale honey-gold pear maple cooler.
 - Референс: mix50/approved/2026-12-17-nonalcoholic/mango-mojito.webp. После восстановления среды закончить все 11 позиций, заменить ссылки RU/DE/EN (33), проверить визуально надписи и доступность на сайте, обновить паспорт и индекс. Видео не трогать. Дополнительные расходы не допускать.
+
+## 18.12.2026 — среда восстановлена, серия 7 (2)
+- Рабочая среда снова доступна, локальные файлы Orange Cold Brew и Mango Coconut Cooler сохранились. Оба визуально проверены, заменены 6 ссылок RU/DE/EN. Осталось 9 постеров, генерация возобновлена. Остальные разделы не изменены.
