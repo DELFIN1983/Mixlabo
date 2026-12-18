@@ -461,3 +461,5 @@
 - [vanilla-chai-cooler.webp](../mix50/approved/2026-12-18-nonalcoholic/vanilla-chai-cooler.webp) — Git blob 53ceb3532bc2a5509361b168a5b7a62083a5295e
 - [pineapple-mint-slush.webp](../mix50/approved/2026-12-18-nonalcoholic/pineapple-mint-slush.webp) — Git blob ea3a6fe0cc25f5d03a3a358f5afe1ce21f0fd1b9
 - Осталось 4 позиции (указаны в handover), лимит генерации Plus достигнут. Добавленные файлы визуально проверены.
+
+- Подтверждение последней публикации серии 8: коммит d44a628c82c38be059eeda73f41c80010fcf6591, GitHub Pages run 50273012125 — completed / success. 39 новых постеров опубликованы, 9 сохранены от предыдущей серии; осталось 4 позиции (2 видимые, 2 резервные). Видеоконтент не изменялся.
