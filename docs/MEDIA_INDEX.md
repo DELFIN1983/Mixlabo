@@ -453,3 +453,11 @@
 ## 18.12.2026 — серия 7
 - [orange-cold-brew.webp](../mix50/approved/2026-12-18-nonalcoholic/orange-cold-brew.webp) — Git blob 1f7187c7c058d7cefb9f232b71e4fae3068e9082
 - [mango-coconut-cooler.webp](../mix50/approved/2026-12-18-nonalcoholic/mango-coconut-cooler.webp) — Git blob 77a901ab40776d8df25c256a41b5acb3a9ce1894
+
+## 18.12.2026 — серия 8
+- [apple-rosemary-tonic.webp](../mix50/approved/2026-12-18-nonalcoholic/apple-rosemary-tonic.webp) — Git blob ec07cc8bb3258dae8ef49071db1e03b5d823032f
+- [grapefruit-rose-fizz.webp](../mix50/approved/2026-12-18-nonalcoholic/grapefruit-rose-fizz.webp) — Git blob d5a11f67fd259e5c435d833b9146f282b103ee18
+- [tropical-mirage.webp](../mix50/approved/2026-12-18-nonalcoholic/tropical-mirage.webp) — Git blob 350c48ec3bf8ac09095d1f13fd7e5081d1facaf1
+- [vanilla-chai-cooler.webp](../mix50/approved/2026-12-18-nonalcoholic/vanilla-chai-cooler.webp) — Git blob 53ceb3532bc2a5509361b168a5b7a62083a5295e
+- [pineapple-mint-slush.webp](../mix50/approved/2026-12-18-nonalcoholic/pineapple-mint-slush.webp) — Git blob ea3a6fe0cc25f5d03a3a358f5afe1ce21f0fd1b9
+- Осталось 4 позиции (указаны в handover), лимит генерации Plus достигнут. Добавленные файлы визуально проверены.
