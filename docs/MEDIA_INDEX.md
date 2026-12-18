@@ -421,3 +421,11 @@
 - [watermelon-rose-cooler.webp](../mix50/approved/2026-12-18-nonalcoholic/watermelon-rose-cooler.webp) — Git blob ef7a7f86668b6fdacd619e93a762d73522e647fd
 - [strawberry-coconut-cloud.webp](../mix50/approved/2026-12-18-nonalcoholic/strawberry-coconut-cloud.webp) — Git blob 481381a10d52554136c7b17395d2771d06531da4
 - [blackcurrant-spritz.webp](../mix50/approved/2026-12-18-nonalcoholic/blackcurrant-spritz.webp) — Git blob 3a44cd356f5f583d06e7b03e524f71eda05611c9
+
+
+## 18.12.2026 — серия 4
+- [orange-rooibos.webp](../mix50/approved/2026-12-18-nonalcoholic/orange-rooibos.webp) — Git blob 2be6d1c26da6db1aadb4a1d4ccb0c087997e6d58
+- [kiwi-lime-slush.webp](../mix50/approved/2026-12-18-nonalcoholic/kiwi-lime-slush.webp) — Git blob ccb2ac5bb91dfb6ee3b71871e64f1b6357ee5c99
+- [passion-coconut-fizz.webp](../mix50/approved/2026-12-18-nonalcoholic/passion-coconut-fizz.webp) — Git blob 583d104c4bf099f4268099355b416683fb46bb0c
+- [orange-basil-cooler.webp](../mix50/approved/2026-12-18-nonalcoholic/orange-basil-cooler.webp) — Git blob 716e748d6c92f05453c39371d2f32c1f057da08d
+- [mango-passion-lemonade.webp](../mix50/approved/2026-12-18-nonalcoholic/mango-passion-lemonade.webp) — Git blob 3a8b2f473dd31fa0c6af4bbb0186885fec76d7ad

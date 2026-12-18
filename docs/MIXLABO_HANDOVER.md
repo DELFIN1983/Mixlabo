@@ -92,3 +92,6 @@
 
 ## 18.12.2026 — серия 3 (10)
 - Серия 2 успешно развёрнута GitHub Pages (run 50255174612, success). Из следующей очереди визуально проверены и добавлены: ELDERFLOWER COOLER, HIBISCUS SUNSET, PEACH ICED TEA, RASPBERRY TEA FIZZ, MELON MINT SPLASH, CUCUMBER ELDER FIZZ, BLUEBERRY LEMON FIZZ, WATERMELON ROSE COOLER, STRAWBERRY COCONUT CLOUD, BLACKCURRANT SPRITZ. 30 ссылок RU/DE/EN; исходные рецептуры, прочие категории и видео неизменны. Осталось 25 старых безалкогольных постеров; Orange Rooibos требует повторной генерации из-за опечатки в ингредиенте.
+
+## 18.12.2026 — серия 4 (5)
+- Серия 3 развёрнута GitHub Pages (run 50258255906, success). Добавлены ORANGE ROOIBOS, KIWI LIME SLUSH, PASSION COCONUT FIZZ, ORANGE BASIL COOLER, MANGO PASSION LEMONADE; Orange Rooibos повторно проверен после исправления опечатки «ройбуш». 15 ссылок RU/DE/EN; рецептуры, прочие категории и видео неизменны. Осталось 20 старых безалкогольных постеров.
