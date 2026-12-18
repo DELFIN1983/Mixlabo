@@ -408,3 +408,16 @@
 - [blackberry-lime-fizz.webp](../mix50/approved/2026-12-18-nonalcoholic/blackberry-lime-fizz.webp) — Git blob 94cdb06186140b5ba2fff279e878a9acaaf74383
 - [apple-ginger-fizz.webp](../mix50/approved/2026-12-18-nonalcoholic/apple-ginger-fizz.webp) — Git blob 3dd0f4f13fcf5bf44ab113dbae8ef02c13861a1f
 - [grapefruit-tonic.webp](../mix50/approved/2026-12-18-nonalcoholic/grapefruit-tonic.webp) — Git blob 7743e31687de36e318649bb5433e20209ede5289
+
+
+## 18.12.2026 — серия 3
+- [elderflower-cooler.webp](../mix50/approved/2026-12-18-nonalcoholic/elderflower-cooler.webp) — Git blob 09e463d80881a432ac2ed31683366888ebf3bc86
+- [hibiscus-sunset.webp](../mix50/approved/2026-12-18-nonalcoholic/hibiscus-sunset.webp) — Git blob 9146469fd10f35c4eedb2d8cc04ad27813032fe9
+- [peach-iced-tea.webp](../mix50/approved/2026-12-18-nonalcoholic/peach-iced-tea.webp) — Git blob 62600c3ffca7fca02969e76591b9bb3c6eb74efe
+- [raspberry-tea-fizz.webp](../mix50/approved/2026-12-18-nonalcoholic/raspberry-tea-fizz.webp) — Git blob 63ed3cb75396bfedb8d3545b46ae04fc4997afc2
+- [melon-mint-splash.webp](../mix50/approved/2026-12-18-nonalcoholic/melon-mint-splash.webp) — Git blob d8d6d9fa30268ba4c90c190de7f2ad72182be562
+- [cucumber-elder-fizz.webp](../mix50/approved/2026-12-18-nonalcoholic/cucumber-elder-fizz.webp) — Git blob 93174f398eb7e70f39871aac983e5993b9e030f2
+- [blueberry-lemon-fizz.webp](../mix50/approved/2026-12-18-nonalcoholic/blueberry-lemon-fizz.webp) — Git blob 205a11e890f510c9654bbbff391457bd276dd3c3
+- [watermelon-rose-cooler.webp](../mix50/approved/2026-12-18-nonalcoholic/watermelon-rose-cooler.webp) — Git blob ef7a7f86668b6fdacd619e93a762d73522e647fd
+- [strawberry-coconut-cloud.webp](../mix50/approved/2026-12-18-nonalcoholic/strawberry-coconut-cloud.webp) — Git blob 481381a10d52554136c7b17395d2771d06531da4
+- [blackcurrant-spritz.webp](../mix50/approved/2026-12-18-nonalcoholic/blackcurrant-spritz.webp) — Git blob 3a44cd356f5f583d06e7b03e524f71eda05611c9
