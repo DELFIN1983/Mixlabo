@@ -95,3 +95,6 @@
 
 ## 18.12.2026 — серия 4 (5)
 - Серия 3 развёрнута GitHub Pages (run 50258255906, success). Добавлены ORANGE ROOIBOS, KIWI LIME SLUSH, PASSION COCONUT FIZZ, ORANGE BASIL COOLER, MANGO PASSION LEMONADE; Orange Rooibos повторно проверен после исправления опечатки «ройбуш». 15 ссылок RU/DE/EN; рецептуры, прочие категории и видео неизменны. Осталось 20 старых безалкогольных постеров.
+
+## 18.12.2026 — серия 5 (5)
+- Серия 4 развёрнута GitHub Pages (run 50259025384, success). Добавлены PASSION SPRITZ ZERO, STRAWBERRY BASIL SODA, COFFEE TONIC ZERO, COCONUT COFFEE SHAKE, APRICOT GINGER COOLER. 15 ссылок RU/DE/EN; рецептуры, прочие категории и видео неизменны. Осталось 15 старых безалкогольных постеров.
