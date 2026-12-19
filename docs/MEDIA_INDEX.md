@@ -509,3 +509,5 @@
 ## 19.12.2026 — MixLabo 6, полезные, серия 6B
 - [blackcurrant-yogurt.webp](../mix50/approved/2026-12-19-healthy/blackcurrant-yogurt.webp) — Git blob da184720463c260f56f85683edd190fc7d5100be; WebP 1024×1536.
 - [beet-raspberry.webp](../mix50/approved/2026-12-19-healthy/beet-raspberry.webp) — Git blob 1163ab05087e2cecebb32164bd0eabe91fe7b22f; WebP 1024×1536.
+
+- [mango-skyr.webp](../mix50/approved/2026-12-19-healthy/mango-skyr.webp) — Git blob 3027bbd2ed2a732ef493aaad652461c580f2fc05; WebP 1024×1536.
