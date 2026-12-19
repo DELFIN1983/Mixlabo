@@ -290,21 +290,31 @@ const drinkById=new Map(reviewDrinks.map(d=>[d.id,d]));
 const reviewCategoryLabels={ru:['Безалкогольные','Алкогольные','Полезные'],de:['Alkoholfrei','Mit Alkohol','Healthy'],en:['Non-alcoholic','Alcoholic','Healthy']};
 const reviewCategoryKeys=['nonalcoholic','alcoholic','healthy'];
 const reviewCategoryTitles={"малиновый коктейль со сливками":"nonalcoholic","himbeer-cocktail mit sahne":"nonalcoholic","raspberry cocktail with cream":"nonalcoholic","клубничный коктейль со сливками":"nonalcoholic","erdbeer-cocktail mit sahne":"nonalcoholic","strawberry cocktail with cream":"nonalcoholic","черничный коктейль со сливками":"nonalcoholic","heidelbeer-cocktail mit sahne":"nonalcoholic","blueberry cocktail with cream":"nonalcoholic","neon berry dream":"nonalcoholic","golden sunset":"alcoholic","emerald kiss":"alcoholic","ruby fire":"alcoholic","blue lagoon night":"alcoholic","клубничный смузи":"healthy","erdbeer-smoothie":"healthy","strawberry smoothie":"healthy","манго мохито":"nonalcoholic","mango-mojito":"nonalcoholic","mango mojito":"nonalcoholic","tequila sunrise":"nonalcoholic","голубая лагуна":"nonalcoholic","blaue lagune":"nonalcoholic","blue lagoon":"nonalcoholic","лесные ягоды":"healthy","waldbeeren":"healthy","wild berries":"healthy","детокс микс":"healthy","detox-mix":"healthy","detox mix":"healthy"};
-function reviewOptions(){
- const sorted=[...reviewDrinks].sort((a,b)=>a[lang].localeCompare(b[lang],lang));
- const option=d=>`<option value="${safe(d.id)}">${safe(d[lang])}</option>`;
- return reviewCategoryKeys.map((cat,i)=>`<optgroup label="${reviewCategoryLabels[lang][i]}">${sorted.filter(d=>d.cat===cat).map(option).join('')}</optgroup>`).join('')+sorted.filter(d=>!reviewCategoryKeys.includes(d.cat)).map(option).join('');
+function reviewOptions(category){
+ const sorted=reviewDrinks.filter(d=>category==='premiere'?!reviewCategoryKeys.includes(d.cat):d.cat===category).sort((a,b)=>a[lang].localeCompare(b[lang],lang));
+ return '<option value="">'+safe(L[lang].reviewChoose)+'</option>'+sorted.map(d=>`<option value="${safe(d.id)}">${safe(d[lang])}</option>`).join('');
+}
+function reviewPicker(){
+ return `<div class="review-picker"><div class="review-categories" role="group" aria-label="${safe(L[lang].reviewChoose)}">${reviewCategoryKeys.map((cat,i)=>`<button type="button" data-review-category="${cat}" aria-expanded="false" aria-controls="review-drink-label">${reviewCategoryLabels[lang][i]}</button>`).join('')}</div><button type="button" class="review-premiere" data-review-category="premiere" aria-expanded="false" aria-controls="review-drink-label">MixLabo Fantasy</button><label id="review-drink-label" hidden>${L[lang].reviewChoose}<select name="drink" required disabled></select></label></div>`;
+}
+function setReviewCategory(form,category){
+ const select=form.elements.drink,label=select.closest('label');
+ form.dataset.reviewCategory=category;
+ form.querySelectorAll('[data-review-category]').forEach(button=>button.setAttribute('aria-expanded',String(button.dataset.reviewCategory===category)));
+ select.innerHTML=category?reviewOptions(category):'';
+ label.hidden=!category;select.disabled=!category;
+ updateReviewPhoto(form);
 }
 function bindReviewWheel(target,select){
  let last=-Infinity;
  target.addEventListener('wheel',e=>{
-  if(e.ctrlKey||e.metaKey||!e.deltaY||select.options.length<2)return;
+  if(e.ctrlKey||e.metaKey||!e.deltaY||select.disabled||select.options.length<3)return;
   e.preventDefault();
   const now=performance.now();
   if(now-last<125)return;
   last=now;
-  const count=select.options.length;
-  select.selectedIndex=(select.selectedIndex+(e.deltaY>0?1:-1)+count)%count;
+  const count=select.options.length-1;
+  select.selectedIndex=select.selectedIndex<1?(e.deltaY>0?1:count):1+(select.selectedIndex-1+(e.deltaY>0?1:-1)+count)%count;
   select.dispatchEvent(new Event('change',{bubbles:true}));
  },{passive:false});
 }
@@ -356,11 +366,11 @@ function refreshReviewDrinks(form){
  reviewSync.then(()=>{
   if(!form.isConnected)return;
   const sel=form.elements.drink,value=sel.value;
-  sel.innerHTML=reviewOptions();if(drinkById.has(value))sel.value=value;
+  if(form.dataset.reviewCategory){sel.innerHTML=reviewOptions(form.dataset.reviewCategory);if([...sel.options].some(o=>o.value===value))sel.value=value;}
   updateReviewPhoto(form);
  });
 }
-function reviewMarkup(t){return `<h1>${t.reviews}</h1><div class="review-tabs"><button type="button" data-tab="recipe" class="${reviewTab==='recipe'?'selected':''}">${t.reviewRecipe}</button><button type="button" data-tab="site" class="${reviewTab==='site'?'selected':''}">${t.reviewSite}</button></div><form class="review-form" id="review-form">${reviewTab==='recipe'?`<label>${t.reviewChoose}<select name="drink" required>${reviewOptions()}</select></label>`:''}<label>${t.reviewName}<input name="author" maxlength="40" autocomplete="nickname"></label><label>${t.reviewRating}<select name="rating">${[5,4,3,2,1].map(n=>`<option value="${n}">${'★'.repeat(n)}${'☆'.repeat(5-n)}</option>`).join('')}</select></label><label>${t.reviewText}<textarea name="comment" maxlength="500" required></textarea></label><button type="submit">${t.reviewSend}</button><div id="review-feedback" role="status" aria-live="polite"></div></form><p class="review-note">${t.reviewNote}</p><div id="review-list" class="review-list" aria-live="polite"></div>`}
+function reviewMarkup(t){return `<h1>${t.reviews}</h1><div class="review-tabs"><button type="button" data-tab="recipe" class="${reviewTab==='recipe'?'selected':''}">${t.reviewRecipe}</button><button type="button" data-tab="site" class="${reviewTab==='site'?'selected':''}">${t.reviewSite}</button></div><form class="review-form" id="review-form">${reviewTab==='recipe'?`${reviewPicker()}`:''}<label>${t.reviewName}<input name="author" maxlength="40" autocomplete="nickname"></label><label>${t.reviewRating}<select name="rating">${[5,4,3,2,1].map(n=>`<option value="${n}">${'★'.repeat(n)}${'☆'.repeat(5-n)}</option>`).join('')}</select></label><label>${t.reviewText}<textarea name="comment" maxlength="500" required></textarea></label><button type="submit">${t.reviewSend}</button><div id="review-feedback" role="status" aria-live="polite"></div></form><p class="review-note">${t.reviewNote}</p><div id="review-list" class="review-list" aria-live="polite"></div>`}
 function reviewsEndpoint(){return SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/reviews'}
 async function reviewsFetch(path,options={}){
   const response=await fetch(reviewsEndpoint()+path,{...options,headers:{apikey:SUPABASE_PUBLISHABLE_KEY,...(options.headers||{})}});
@@ -388,7 +398,7 @@ async function drawReviews(t){
 function wireReviews(t){
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{reviewTab=b.dataset.tab;render()});
   const f=document.getElementById('review-form');
-  if(f.elements.drink){f.elements.drink.addEventListener('change',()=>updateReviewPhoto(f));bindReviewWheel(f.elements.drink,f.elements.drink);updateReviewPhoto(f);refreshReviewDrinks(f);}
+  if(f.elements.drink){f.querySelectorAll('[data-review-category]').forEach(b=>b.onclick=()=>{setReviewCategory(f,b.dataset.reviewCategory);if(b.dataset.reviewCategory==='premiere'){f.elements.drink.value='MixLabo Fantasy';updateReviewPhoto(f);}else f.elements.drink.focus();});f.elements.drink.addEventListener('change',()=>updateReviewPhoto(f));bindReviewWheel(f.elements.drink,f.elements.drink);updateReviewPhoto(f);refreshReviewDrinks(f);}
   f.onsubmit=async e=>{
     e.preventDefault();const fd=new FormData(f),message=String(fd.get('comment')||'').trim();
     const feedback=document.getElementById('review-feedback');
@@ -403,7 +413,7 @@ function wireReviews(t){
     feedback.textContent=lang==='en'?'Sending…':lang==='ru'?'Отправляем…':'Wird gesendet…';
     try{
       await reviewsFetch('',{method:'POST',headers:{'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(body)});
-      if(f.isConnected){f.reset();f.elements.drink?.dispatchEvent(new Event('change',{bubbles:true}));feedback.textContent=t.reviewSaved;}
+      if(f.isConnected){f.reset();if(f.elements.drink)setReviewCategory(f,'');feedback.textContent=t.reviewSaved;}
       await drawReviews(t);
     }catch(err){if(f.isConnected)feedback.textContent=lang==='en'?'Submission failed. Check Supabase settings.':lang==='ru'?'Ошибка отправки. Проверьте настройки Supabase.':'Senden fehlgeschlagen. Supabase-Einstellungen prüfen.';console.error('MixLabo review submit:',err)}
     finally{if(submit.isConnected)submit.disabled=false}
@@ -508,7 +518,7 @@ render();
 .selected-drink-photo{display:block;width:100%;height:auto;border-radius:16px}
 .selected-drink-action{position:absolute;bottom:0;left:0;right:0;padding:10px 6px;background:#170b29ed;color:#fff;text-align:center;font-size:13px;font-weight:700;border-top:1px solid #ef91fc}
 .selected-drink-link:focus-visible,.selected-drink-link:hover{outline:2px solid #96faff;outline-offset:3px}
-.review-form optgroup{font-weight:bold;background:#21112f;color:#fff1b1}.review-form optgroup option{font-weight:normal;color:#fff;background:#21112f}
+.review-picker{display:grid;gap:12px;min-width:0}.review-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.review-form .review-categories button{justify-self:stretch;border-radius:12px;min-height:44px;padding:8px 4px;font-size:clamp(11px,1.5vw,15px);overflow-wrap:anywhere;background:#111326}.review-categories button[data-review-category="nonalcoholic"]{border-color:#39efff}.review-categories button[data-review-category="alcoholic"]{border-color:#ff80ef}.review-categories button[data-review-category="healthy"]{border-color:#70f5a1}.review-categories button[aria-expanded="true"]{background:#193f50;box-shadow:0 0 10px currentColor}.review-picker label[hidden]{display:none!important}.review-form .review-premiere{padding:0;background:none;border:0;border-radius:0;color:#a8b6c7;text-decoration:underline;font-size:12px}.review-premiere[aria-expanded="true"]{color:#fff}.review-form .review-picker select{min-width:0;max-width:100%;font-size:16px}
 </style>
 <!-- MixLabo: independent advertising slide; the original homepage artwork and features are retained. -->
 <style>
