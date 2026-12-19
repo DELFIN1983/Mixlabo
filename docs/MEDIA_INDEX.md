@@ -544,3 +544,6 @@
 - [strawberry-beet.webp](../mix50/approved/2026-12-19-healthy/strawberry-beet.webp) — Git blob b39cf940caf50171e7f99d9241922bdc7ed8c2d0; WebP 1024×1536.
 
 - [beet-raspberry-v2.webp](../mix50/approved/2026-12-19-healthy/beet-raspberry-v2.webp) — Git blob 19d18ea53151c833bff156b02ce38fed778dc478; WebP 1024×1536; финальная версия Beet Raspberry (открытый взгляд), предыдущая сохранена.
+
+## 19.12.2026 · Отзывы
+- Для 150 коктейлей используются те же актуальные изображения, что и в `recipes.html`, без создания дубликатов. Проверено 450 языковых карточек RU/DE/EN; резервные карточки исключены. Для двух видеопозиций сохраняются собственные обложки.
