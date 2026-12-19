@@ -152,3 +152,7 @@
 
 ## 19.12.2026 — полезные, серия 5
 - Добавлены 7 визуально проверенных новых постеров: apricot-almond, blackberry-flax, carrot-orange-ginger, melon-skyr, pear-chia, pumpkin-oat-cinnamon, watermelon-cucumber. 21 языковая ссылка, исходные рецептуры и видео не изменены. Blackberry Flax — лимонно-жёлтая неоновая подсветка. 23 новых и 6 ранее брендовых карточек, 21 из 50 ещё остаётся со старым дизайном, очередь продолжать с BLACKCURRANT YOGURT; затем остальные по порядку в recipes.html. Цветовой цикл: янтарная, рубиновая, фиолетовая, голубая, розовая, изумрудная и отдельно лимонно-жёлтая гаммы.
+
+
+## 19.12.2026 — полезные, серия 6A
+- Серия 5 подтверждена GitHub Pages run 50462557366 — success. В серии 6A добавлены tomato-celery и nectarine-kefir, 6 языковых ссылок, рецепты и видео неизменны. Nectarine Kefir — лимонно-жёлтая гамма. Всего 25 новых и 6 ранее брендовых, остаются 19 старых. Следующая очередь BLACKCURRANT YOGURT, BEET RASPBERRY, APPLE PEANUT OAT, KIWI SPINACH YOGURT, MANGO SKYR; далее оставшиеся по порядку.

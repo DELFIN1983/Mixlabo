@@ -499,3 +499,8 @@
 - [pear-chia.webp](../mix50/approved/2026-12-19-healthy/pear-chia.webp) — Git blob 2b7763b7aba9d2ae00b5a5d13868ab49e116b548; WebP 1024×1536.
 - [pumpkin-oat-cinnamon.webp](../mix50/approved/2026-12-19-healthy/pumpkin-oat-cinnamon.webp) — Git blob a4f6bf8df9070962b28500c244b2e243b79ce661; WebP 1024×1536.
 - [watermelon-cucumber.webp](../mix50/approved/2026-12-19-healthy/watermelon-cucumber.webp) — Git blob dc20d8798967c28b8e73c0d445ff4527ee992d9c; WebP 1024×1536.
+
+
+### 19.12.2026 — полезные, серия 6A
+- `mix50/approved/2026-12-19-healthy/tomato-celery.webp` — визуально проверен, blob `3c47c9716a66f9f79ddec16d90d12bedcbbdc305`, RU/DE/EN.
+- `mix50/approved/2026-12-19-healthy/nectarine-kefir.webp` — визуально проверен, blob `68aedd0fc29d01fcd71a0c558c173e22fdc270b6`, RU/DE/EN.
