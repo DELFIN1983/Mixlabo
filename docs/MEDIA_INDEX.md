@@ -482,3 +482,11 @@
 
 ## 19.12.2026 — полезные, серия 3
 - [beet-apple-ginger.webp](../mix50/approved/2026-12-19-healthy/beet-apple-ginger.webp) — Git blob e187a1d4959206972d27c448a33f50b59e448b4b, 1024×1536.
+
+## 19.12.2026 — полезные, серия 4
+- [avocado-spinach.webp](../mix50/approved/2026-12-19-healthy/avocado-spinach.webp) — Git blob fa27cbeea7f016bf93d4dad5d4b22e3313057228; WebP 1024×1536.
+- [cherry-oat.webp](../mix50/approved/2026-12-19-healthy/cherry-oat.webp) — Git blob 52b4eb5c70961b840843d815a3674986a739b9e4; WebP 1024×1536.
+- [cocoa-banana.webp](../mix50/approved/2026-12-19-healthy/cocoa-banana.webp) — Git blob d5b601a88dc4ad1fc610437b12309f0d1937b2de; WebP 1024×1536.
+- [cucumber-kiwi.webp](../mix50/approved/2026-12-19-healthy/cucumber-kiwi.webp) — Git blob 5d0695f1aab5a13ddc6802f11470fd6c9b482843; WebP 1024×1536.
+- [peach-flax.webp](../mix50/approved/2026-12-19-healthy/peach-flax.webp) — Git blob f5fef9484d724211733288c84792c6187d7f8a39; WebP 1024×1536.
+- [pineapple-kale.webp](../mix50/approved/2026-12-19-healthy/pineapple-kale.webp) — Git blob 1703cfad32a3d1b837513b4e929747b380abc4c4; WebP 1024×1536.
