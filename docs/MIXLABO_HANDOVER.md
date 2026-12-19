@@ -156,3 +156,7 @@
 
 ## 19.12.2026 — полезные, серия 6A
 - Серия 5 подтверждена GitHub Pages run 50462557366 — success. В серии 6A добавлены tomato-celery и nectarine-kefir, 6 языковых ссылок, рецепты и видео неизменны. Nectarine Kefir — лимонно-жёлтая гамма. Всего 25 новых и 6 ранее брендовых, остаются 19 старых. Следующая очередь BLACKCURRANT YOGURT, BEET RASPBERRY, APPLE PEANUT OAT, KIWI SPINACH YOGURT, MANGO SKYR; далее оставшиеся по порядку.
+
+
+## 19.12.2026 — MixLabo 6, полезные, серия 6B
+- Восстановлены паспорт и история репозитория main; предшествующий коммит 0d4e928 (серия 6A), GitHub Pages success. Blackcurrant Yogurt и Beet Raspberry: новые постеры 1024×1536 WebP, проверены русские дозировки, цвет напитка и название на бокале; заменены 6 ссылок, рецепты и видео сохранены. 27 новых и 6 ранее брендовых, остаются 17 старых. Следующая очередь APPLE PEANUT OAT, KIWI SPINACH YOGURT, MANGO SKYR, ORANGE TURMERIC, затем по порядку. В Beet Raspberry глаза опущены вследствие позы дегустации. Жёлтый неон включён в цикл.

@@ -504,3 +504,8 @@
 ### 19.12.2026 — полезные, серия 6A
 - `mix50/approved/2026-12-19-healthy/tomato-celery.webp` — визуально проверен, blob `3c47c9716a66f9f79ddec16d90d12bedcbbdc305`, RU/DE/EN.
 - `mix50/approved/2026-12-19-healthy/nectarine-kefir.webp` — визуально проверен, blob `68aedd0fc29d01fcd71a0c558c173e22fdc270b6`, RU/DE/EN.
+
+
+## 19.12.2026 — MixLabo 6, полезные, серия 6B
+- [blackcurrant-yogurt.webp](../mix50/approved/2026-12-19-healthy/blackcurrant-yogurt.webp) — Git blob da184720463c260f56f85683edd190fc7d5100be; WebP 1024×1536.
+- [beet-raspberry.webp](../mix50/approved/2026-12-19-healthy/beet-raspberry.webp) — Git blob 1163ab05087e2cecebb32164bd0eabe91fe7b22f; WebP 1024×1536.
