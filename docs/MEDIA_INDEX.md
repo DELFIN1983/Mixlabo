@@ -540,3 +540,5 @@
 
 - [blueberry-almond-oat.webp](../mix50/approved/2026-12-19-healthy/blueberry-almond-oat.webp) — Git blob 8b4e0285aa6e0cb66ff053edde587d8283ef3a68; WebP 1024×1536.
 - [cucumber-celery-pear.webp](../mix50/approved/2026-12-19-healthy/cucumber-celery-pear.webp) — Git blob 3ead07338247b794d7fd1f331f148fdbb05bc201; WebP 1024×1536.
+
+- [strawberry-beet.webp](../mix50/approved/2026-12-19-healthy/strawberry-beet.webp) — Git blob b39cf940caf50171e7f99d9241922bdc7ed8c2d0; WebP 1024×1536.
