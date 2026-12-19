@@ -521,3 +521,6 @@
 
 - [orange-turmeric.webp](../mix50/approved/2026-12-19-healthy/orange-turmeric.webp) — Git blob 500bb951c2d7cb7620f209c25a7ecb4ab3c0a66a; WebP 1024×1536.
 - [cherry-cocoa-skyr.webp](../mix50/approved/2026-12-19-healthy/cherry-cocoa-skyr.webp) — Git blob 30e44797f63f6e0de4dbd16fcce7e3b04bfd9433; WebP 1024×1536.
+
+- [pineapple-coconut-chia.webp](../mix50/approved/2026-12-19-healthy/pineapple-coconut-chia.webp) — Git blob 7de7095b6c5da2f7163fb03c7baf9e113c3f0205; WebP 1024×1536.
+- [banana-date-chufa.webp](../mix50/approved/2026-12-19-healthy/banana-date-chufa.webp) — Git blob ad702cd0af670dc26a7afac1a69c1564c46ec255; WebP 1024×1536.
