@@ -534,3 +534,6 @@
 
 - [passion-mango-yogurt.webp](../mix50/approved/2026-12-19-healthy/passion-mango-yogurt.webp) — Git blob e04f3b1a8ac0b22bf9bbd9d5cf8f7a0d20fc3237; WebP 1024×1536.
 - [pomegranate-pear.webp](../mix50/approved/2026-12-19-healthy/pomegranate-pear.webp) — Git blob da8d52df2f766e59f8d4710a66470f7669208ca9; WebP 1024×1536.
+
+- [grape-rose-spritz.webp](../mix50/approved/2026-12-19-nonalcoholic/grape-rose-spritz.webp) — Git blob bdb26bf6faed7923100c234708ed8d3a1fca32b9; WebP 1024×1536.
+- [caribbean-ginger-highball.webp](../mix50/approved/2026-12-19-alcoholic/caribbean-ginger-highball.webp) — Git blob e892b9827d938c46ae34ce52db702338736df3ec; WebP 1024×1536.
