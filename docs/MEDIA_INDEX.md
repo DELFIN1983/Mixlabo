@@ -490,3 +490,12 @@
 - [cucumber-kiwi.webp](../mix50/approved/2026-12-19-healthy/cucumber-kiwi.webp) — Git blob 5d0695f1aab5a13ddc6802f11470fd6c9b482843; WebP 1024×1536.
 - [peach-flax.webp](../mix50/approved/2026-12-19-healthy/peach-flax.webp) — Git blob f5fef9484d724211733288c84792c6187d7f8a39; WebP 1024×1536.
 - [pineapple-kale.webp](../mix50/approved/2026-12-19-healthy/pineapple-kale.webp) — Git blob 1703cfad32a3d1b837513b4e929747b380abc4c4; WebP 1024×1536.
+
+## 19.12.2026 — полезные, серия 5
+- [apricot-almond.webp](../mix50/approved/2026-12-19-healthy/apricot-almond.webp) — Git blob 988c154e131244596f0f1a87eccc47a2f6218b1b; WebP 1024×1536.
+- [blackberry-flax.webp](../mix50/approved/2026-12-19-healthy/blackberry-flax.webp) — Git blob cb02f0b9521e0e32724159d5a6cbd86780deb1f5; WebP 1024×1536.
+- [carrot-orange-ginger.webp](../mix50/approved/2026-12-19-healthy/carrot-orange-ginger.webp) — Git blob 478ce5167220e1894bcec000a7f5ada2e894ebb5; WebP 1024×1536.
+- [melon-skyr.webp](../mix50/approved/2026-12-19-healthy/melon-skyr.webp) — Git blob a040d2c92513cc7f5478547aaf3fa46b93574057; WebP 1024×1536.
+- [pear-chia.webp](../mix50/approved/2026-12-19-healthy/pear-chia.webp) — Git blob 2b7763b7aba9d2ae00b5a5d13868ab49e116b548; WebP 1024×1536.
+- [pumpkin-oat-cinnamon.webp](../mix50/approved/2026-12-19-healthy/pumpkin-oat-cinnamon.webp) — Git blob a4f6bf8df9070962b28500c244b2e243b79ce661; WebP 1024×1536.
+- [watermelon-cucumber.webp](../mix50/approved/2026-12-19-healthy/watermelon-cucumber.webp) — Git blob dc20d8798967c28b8e73c0d445ff4527ee992d9c; WebP 1024×1536.
