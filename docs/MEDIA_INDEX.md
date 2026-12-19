@@ -514,3 +514,7 @@
 
 - [apple-peanut-oat.webp](../mix50/approved/2026-12-19-healthy/apple-peanut-oat.webp) — Git blob 1924f45a52d1200a6a54013c98212e758d0422d6; WebP 1024×1536.
 - [grape-spinach.webp](../mix50/approved/2026-12-19-healthy/grape-spinach.webp) — Git blob 3d0867d83b4378e5cb28fc4352884b403b5f6d8c; WebP 1024×1536.
+
+- [kiwi-spinach-yogurt.webp](../mix50/approved/2026-12-19-healthy/kiwi-spinach-yogurt.webp) — Git blob 795c264b2bbc9b77f1d9b14c6b85be444af40a53; WebP 1024×1536.
+- [peach-chufa.webp](../mix50/approved/2026-12-19-healthy/peach-chufa.webp) — Git blob 12e9cb04e579510decc7085d38d7fb939cac5e3d; WebP 1024×1536.
+- [avocado-cocoa.webp](../mix50/approved/2026-12-19-healthy/avocado-cocoa.webp) — Git blob 0775161feca735bc4c3c5c0d622e6123cca0c829; WebP 1024×1536.
