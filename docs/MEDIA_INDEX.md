@@ -479,3 +479,6 @@
 - [mango-carrot.webp](../mix50/approved/2026-12-18-healthy/mango-carrot.webp) — Git blob 8365136eece52bcdc45f495869ae361d8871f6ce; WebP 1024×1536.
 - [pear-kale-smoothie.webp](../mix50/approved/2026-12-18-healthy/pear-kale-smoothie.webp) — Git blob 3ad393adefd141c2bab1f8ecff7f4d7c3559b94e; WebP 1024×1536.
 - [raspberry-kefir.webp](../mix50/approved/2026-12-18-healthy/raspberry-kefir.webp) — Git blob f5c1ae3a9d6a72bf7502c9adc88ec40eef0d7764; WebP 1024×1536.
+
+## 19.12.2026 — полезные, серия 3
+- [beet-apple-ginger.webp](../mix50/approved/2026-12-19-healthy/beet-apple-ginger.webp) — Git blob e187a1d4959206972d27c448a33f50b59e448b4b, 1024×1536.
