@@ -524,3 +524,6 @@
 
 - [pineapple-coconut-chia.webp](../mix50/approved/2026-12-19-healthy/pineapple-coconut-chia.webp) — Git blob 7de7095b6c5da2f7163fb03c7baf9e113c3f0205; WebP 1024×1536.
 - [banana-date-chufa.webp](../mix50/approved/2026-12-19-healthy/banana-date-chufa.webp) — Git blob ad702cd0af670dc26a7afac1a69c1564c46ec255; WebP 1024×1536.
+
+- [carrot-pear-flax.webp](../mix50/approved/2026-12-19-healthy/carrot-pear-flax.webp) — Git blob b9700e3b6de70f52d663fb55972fd845c4283995; WebP 1024×1536.
+- [apple-cinnamon-chufa.webp](../mix50/approved/2026-12-19-healthy/apple-cinnamon-chufa.webp) — Git blob 73393de89802374b622d26a60b1f232f8ad35f81; WebP 1024×1536.
