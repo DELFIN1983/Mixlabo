@@ -537,3 +537,6 @@
 
 - [grape-rose-spritz.webp](../mix50/approved/2026-12-19-nonalcoholic/grape-rose-spritz.webp) — Git blob bdb26bf6faed7923100c234708ed8d3a1fca32b9; WebP 1024×1536.
 - [caribbean-ginger-highball.webp](../mix50/approved/2026-12-19-alcoholic/caribbean-ginger-highball.webp) — Git blob e892b9827d938c46ae34ce52db702338736df3ec; WebP 1024×1536.
+
+- [blueberry-almond-oat.webp](../mix50/approved/2026-12-19-healthy/blueberry-almond-oat.webp) — Git blob 8b4e0285aa6e0cb66ff053edde587d8283ef3a68; WebP 1024×1536.
+- [cucumber-celery-pear.webp](../mix50/approved/2026-12-19-healthy/cucumber-celery-pear.webp) — Git blob 3ead07338247b794d7fd1f331f148fdbb05bc201; WebP 1024×1536.
