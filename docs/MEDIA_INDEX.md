@@ -527,3 +527,7 @@
 
 - [carrot-pear-flax.webp](../mix50/approved/2026-12-19-healthy/carrot-pear-flax.webp) — Git blob b9700e3b6de70f52d663fb55972fd845c4283995; WebP 1024×1536.
 - [apple-cinnamon-chufa.webp](../mix50/approved/2026-12-19-healthy/apple-cinnamon-chufa.webp) — Git blob 73393de89802374b622d26a60b1f232f8ad35f81; WebP 1024×1536.
+
+- [strawberry-milkshake.webp](../mix50/approved/2026-12-19-nonalcoholic/strawberry-milkshake.webp) — Git blob 6a980d034d1ce04ecf5e3a9372407e60d46a526f; WebP 1024×1536.
+- [pear-maple-cooler.webp](../mix50/approved/2026-12-19-nonalcoholic/pear-maple-cooler.webp) — Git blob 798d52e70e59d8356e5a4e2a88428d0b97bf32c1; WebP 1024×1536.
+- [amaretto-sour.webp](../mix50/approved/2026-12-19-alcoholic/amaretto-sour.webp) — Git blob cae84862f08d0759299c6109c88dd3f5d71c8bae; WebP 1024×1536.
