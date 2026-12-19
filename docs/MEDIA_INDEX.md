@@ -542,3 +542,5 @@
 - [cucumber-celery-pear.webp](../mix50/approved/2026-12-19-healthy/cucumber-celery-pear.webp) — Git blob 3ead07338247b794d7fd1f331f148fdbb05bc201; WebP 1024×1536.
 
 - [strawberry-beet.webp](../mix50/approved/2026-12-19-healthy/strawberry-beet.webp) — Git blob b39cf940caf50171e7f99d9241922bdc7ed8c2d0; WebP 1024×1536.
+
+- [beet-raspberry-v2.webp](../mix50/approved/2026-12-19-healthy/beet-raspberry-v2.webp) — Git blob 19d18ea53151c833bff156b02ce38fed778dc478; WebP 1024×1536; финальная версия Beet Raspberry (открытый взгляд), предыдущая сохранена.
