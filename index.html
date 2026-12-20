@@ -133,8 +133,25 @@ function loadMixCovers(root){
 }
 
 let mlVideoCategory='all';
+// Keep approved cocktail artwork consistent with the recipe and review catalog.
+function mlSyncVideoPosters(gallery){
+ const normalize=name=>String(name||'').toLowerCase().normalize('NFKC').replace(/[\p{P}\p{Z}]/gu,'');
+ const covers=new Map();
+ for(const d of reviewDrinks){
+  if(!d.img?.startsWith('mix50/approved/')||!d.cat)continue;
+  for(const name of [d.ru,d.de,d.en])covers.set(d.cat+'|'+normalize(name),d.img);
+ }
+ for(const card of gallery.querySelectorAll('.ml-video-next .ml-video-item')){
+  const video=card.querySelector('video');if(!video)continue;
+  const poster=covers.get(card.dataset.category+'|'+normalize(video.getAttribute('aria-label')));
+  if(!poster)continue;
+  if(video.hasAttribute('data-cover'))video.dataset.cover=poster;
+  else video.poster=poster;
+ }
+}
 function mlBindVideoFilters(){
  const gallery=document.querySelector('#panel .ml-video-gallery');
+ mlSyncVideoPosters(gallery);
  const nav=gallery.querySelector('.ml-video-filters');
  const words=mlVideoLabels[lang];
  function update(){
