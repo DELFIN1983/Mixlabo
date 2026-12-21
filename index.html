@@ -117,7 +117,7 @@ function mixCollection(){
  const more={ru:'Показать рецепт',de:'Rezept anzeigen',en:'Show recipe'}[lang];
  return mixFilms.map(d=>{
   const [name,body]=d[lang],base=({"strawberry-basil-soda":"mix50/approved/2026-12-17-video/strawberry-basil-soda","apple-ginger-fizz":"mix50/approved/2026-12-17-video/apple-ginger-fizz","blue-lagoon":"mix50/approved/2026-12-17-video/blue-lagoon","raspberry-tea-fizz":"mix50/approved/2026-12-17-video/raspberry-tea-fizz"})[d.slug]||'mix50/'+d.slug;
-  const videoSrc=d.slug==="raspberry-cocktail-with-cream"?"mix50/approved/2026-12-21-video/raspberry-cocktail-with-cream.mp4":base+".mp4";
+  const videoSrc=({"raspberry-cocktail-with-cream":"mix50/approved/2026-12-21-video/raspberry-cocktail-with-cream.mp4","strawberry-cocktail-with-cream":"mix50/approved/2026-12-21-video/strawberry-cocktail-with-cream.mp4"})[d.slug]||base+".mp4";
   return `<section class="ml-video-item" data-category="${d.cat}"><h2>${safe(name)}</h2><video controls playsinline preload="none" data-cover="${base}.webp" aria-label="${safe(name)}"><source src="${videoSrc}" type="video/mp4"></video><details><summary>${more}</summary>${body}</details></section>`
  }).join('');
 }
