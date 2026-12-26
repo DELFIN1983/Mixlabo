@@ -43,6 +43,13 @@
 .ml-video-gallery h1{margin:6px 0 20px}
 .ml-video-gallery h2{font-size:clamp(20px,2.4vw,29px);margin:7px 0;color:#ffa5e7}
 .ml-video-gallery p{color:#d4d6eb;margin:7px 0 15px}
+.ml-play-frame{position:relative;width:100%;margin:0 auto}
+.ml-video-feature .ml-play-frame{max-width:330px}
+.ml-video-item .ml-play-frame{max-width:420px}
+.ml-play-start{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:8px;min-width:76px;min-height:60px;max-width:92%;padding:12px 18px;border:2px solid #f892ef;border-radius:32px;background:#100b20ed;color:#fff;box-shadow:0 0 16px #f15cdb88;font:inherit;font-weight:bold;touch-action:manipulation;cursor:pointer}
+.ml-play-start:disabled{cursor:wait;opacity:1}
+.ml-play-start:focus-visible{outline:3px solid #76f3ff;outline-offset:4px}
+.ml-play-start[hidden]{display:none!important}
 .ml-video-gallery video{display:block;width:100%;background:#04030a;border-radius:14px;box-shadow:0 0 16px #8a47dc55}
 .ml-video-feature{border:1px solid #eb71db;border-radius:20px;text-align:center;background:linear-gradient(145deg,#260e38,#0c132d);padding:22px 16px 26px;box-shadow:0 0 22px #d447d844;margin:0 0 24px}
 .ml-video-feature video{max-width:330px;max-height:65vh;aspect-ratio:9/16;object-fit:contain;margin:0 auto}
@@ -121,11 +128,43 @@ function mixCollection(){
   return `<section class="ml-video-item" data-category="${d.cat}"><h2>${safe(name)}</h2><video controls playsinline preload="none" data-cover="${base}.webp" aria-label="${safe(name)}"><source src="${videoSrc}" type="video/mp4"></video><details><summary>${more}</summary>${body}</details></section>`
  }).join('');
 }
+// Keep the first tap a real, synchronous user-gesture play request (including iOS).
+function mlSetupVideoStart(v){
+ if(v.closest('.ml-play-frame'))return;
+ const words={ru:['▶','Воспроизвести','Загрузка…','Повторить'],de:['▶','Abspielen','Lädt…','Erneut versuchen'],en:['▶','Play','Loading…','Retry']}[lang];
+ const frame=document.createElement('div');frame.className='ml-play-frame';
+ const button=document.createElement('button');button.type='button';button.className='ml-play-start';
+ v.before(frame);frame.append(v,button);
+ let pending=false,attempt=0,started=false,timer;
+ function clearPending(){clearTimeout(timer);pending=false}
+ function idle(retry=false){clearPending();button.disabled=false;button.removeAttribute('aria-busy');button.textContent=retry?words[3]:words[0];button.setAttribute('aria-label',(retry?words[3]:words[1])+' — '+(v.getAttribute('aria-label')||''));button.hidden=false}
+ function loading(){pending=true;button.hidden=false;button.disabled=true;button.setAttribute('aria-busy','true');button.textContent=words[2];button.setAttribute('aria-label',words[2])}
+ function playing(){clearPending();started=true;v.controls=true;button.disabled=false;button.removeAttribute('aria-busy');button.hidden=true}
+ idle();v.controls=false;
+ button.addEventListener('click',()=>{
+  if(pending||!v.paused&&!v.ended)return;
+  const token=++attempt;
+  if(v.dataset.cover){v.poster=v.dataset.cover;delete v.dataset.cover}
+  if(v.error){v.load()}
+  loading();
+  timer=setTimeout(()=>{if(token===attempt&&pending){attempt++;v.pause();v.controls=true;idle(true)}},25000);
+  try{
+   const request=v.play();
+   if(request&&typeof request.then==='function')request.then(()=>{if(token===attempt&&!v.paused&&!v.ended)playing()}).catch(()=>{if(token===attempt){v.controls=true;idle(true)}});
+  }catch{v.controls=true;idle(true)}
+ });
+ v.addEventListener('play',()=>{if(!started)loading()});
+ v.addEventListener('playing',playing);
+ v.addEventListener('pause',()=>{attempt++;idle(button.textContent===words[3])});
+ v.addEventListener('ended',()=>{attempt++;idle()});
+ v.addEventListener('error',()=>{attempt++;v.controls=true;idle(true)});
+}
 let mixCovers;
 function loadMixCovers(root){
  mixCovers?.disconnect();
  const cover=v=>{if(v.dataset.cover){v.poster=v.dataset.cover;delete v.dataset.cover}};
  const list=root.querySelectorAll('video');
+ list.forEach(mlSetupVideoStart);
  if(!window.IntersectionObserver){list.forEach(cover);return}
  // Warm only nearby players, not the entire 150-video catalogue.
  const saveData=!!navigator.connection?.saveData;
@@ -133,7 +172,7 @@ function loadMixCovers(root){
    for(const e of entries)if(e.isIntersecting){
     const v=e.target;
     cover(v);
-    if(!saveData&&v.preload==='none')v.preload='auto';
+    if(!saveData&&v.paused&&v.preload==='none')v.preload='auto';
     mixCovers.unobserve(v);
    }
  },{rootMargin:'500px 0px'});
@@ -266,7 +305,7 @@ function mlDiscoverVideos(){
    }catch{/* Keep unmatched videos in All. */}
   }
   if(!root.isConnected||view!=='videos')return;
-  for(const name of available.filter(Boolean)){if(existing.has(name.toLowerCase()))continue;existing.add(name.toLowerCase());const card=document.createElement('section');card.className='ml-video-item';const title=name.replace(/^MixLabo_/i,'').replace(/_with_recipe\.mp4$/i,'').replace(/_/g,' ');const h=document.createElement('h2');h.textContent=title;const category=categories.get(normalize(title));if(category)card.dataset.category=category;const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='none';v.src='./'+encodeURIComponent(name);v.setAttribute('aria-label',title);const a=document.createElement('a');a.href='./recipes.html?lang='+encodeURIComponent(lang);a.textContent=({ru:'Рецепты MixLabo',de:'MixLabo Rezepte',en:'MixLabo recipes'})[lang];card.append(h,v,a);root.append(card)}
+  for(const name of available.filter(Boolean)){if(existing.has(name.toLowerCase()))continue;existing.add(name.toLowerCase());const card=document.createElement('section');card.className='ml-video-item';const title=name.replace(/^MixLabo_/i,'').replace(/_with_recipe\.mp4$/i,'').replace(/_/g,' ');const h=document.createElement('h2');h.textContent=title;const category=categories.get(normalize(title));if(category)card.dataset.category=category;const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='none';v.src='./'+encodeURIComponent(name);v.setAttribute('aria-label',title);const a=document.createElement('a');a.href='./recipes.html?lang='+encodeURIComponent(lang);a.textContent=({ru:'Рецепты MixLabo',de:'MixLabo Rezepte',en:'MixLabo recipes'})[lang];card.append(h,v,a);root.append(card);mlSetupVideoStart(v)}
  });
 }
 const mlBusinessCopy={"ru":{"cta":"Для заведений — заказать рекламный ролик","heading":"Премиальные рекламные видео коктейлей","intro":"Для баров, кафе, ресторанов и отелей. Создаём атмосферные ролики для Instagram Reels, TikTok, YouTube Shorts, цифровых меню и рекламных кампаний.","promise":"Получите идею ролика и коммерческое предложение в течение 24 часов в рабочие дни.","order":"Заказать видео для заведения","samples":"Примеры наших работ","packages":"Выберите пакет","from":"от","features":[["1 ролик • 10–20 секунд • 9:16","Логотип заведения (при наличии)","1 раунд корректировок"],["3 ролика • 9:16","Фирменный стиль и обложки","Версии для Reels, TikTok и Shorts"],["5 роликов","Индивидуальный визуальный стиль","Рекламные варианты и адаптация для цифрового меню"]],"terms":"Стартовые цены для коммерческих клиентов. Итоговая стоимость, налоги, сроки, форматы и права использования согласуются в индивидуальном предложении. Используем ИИ и цифровой монтаж.","form":"Получить коммерческое предложение","name":"Ваше имя","venue":"Название заведения","city":"Город","email":"E-mail","messenger":"Telegram (необязательно)","instagram":"Instagram (необязательно)","package":"Пакет","custom":"Индивидуальный заказ","cocktail":"Какой коктейль нужно показать? Ваши пожелания","send":"Отправить заявку","note":"Заявка без обязательств и предварительной оплаты. Данные передаются через Formspree для обработки запроса и ответа. Не отправляйте конфиденциальную информацию.","sending":"Отправляем заявку…","ok":"Заявка отправлена! Спасибо за интерес к MixLabo.","fail":"Не удалось отправить заявку. Данные сохранены в форме. Попробуйте ещё раз или свяжитесь с нами в Instagram.","contact":"Связаться в Instagram"},"de":{"cta":"Für Gastronomie – Werbevideo anfragen","heading":"Premium-Werbevideos für Cocktails","intro":"Für Bars, Cafés, Restaurants und Hotels. Stimmungsvolle Videos für Instagram Reels, TikTok, YouTube Shorts, digitale Speisekarten und Werbekampagnen.","promise":"Erhalten Sie an Werktagen innerhalb von 24 Stunden eine Videoidee und ein Angebot.","order":"Werbevideo für Ihr Lokal anfragen","samples":"Beispiele unserer Arbeit","packages":"Wählen Sie Ihr Paket","from":"ab","features":[["1 Werbevideo • 10–20 Sekunden • 9:16","Logo Ihres Lokals (falls vorhanden)","1 Korrekturrunde"],["3 Werbevideos • 9:16","Corporate Design und Titelbilder","Versionen für Reels, TikTok und Shorts"],["5 Werbevideos","Individueller visueller Stil","Werbevarianten und Anpassung für digitale Speisekarten"]],"terms":"Einstiegspreise für gewerbliche Kunden. Endpreis, steuerliche Angaben, Lieferzeit, Formate und Nutzungsrechte werden im individuellen Angebot vereinbart. Wir nutzen KI und digitalen Videoschnitt.","form":"Unverbindliches Angebot anfragen","name":"Ihr Name","venue":"Name des Betriebs","city":"Stadt","email":"E-Mail","messenger":"Telegram (optional)","instagram":"Instagram (optional)","package":"Paket","custom":"Individuelle Anfrage","cocktail":"Welcher Cocktail soll gezeigt werden? Ihre Wünsche","send":"Anfrage senden","note":"Unverbindliche Anfrage ohne Vorauszahlung. Ihre Angaben werden über Formspree zur Bearbeitung und Beantwortung übermittelt. Bitte keine vertraulichen Informationen senden.","sending":"Anfrage wird gesendet…","ok":"Anfrage gesendet! Vielen Dank für Ihr Interesse an MixLabo.","fail":"Anfrage konnte nicht gesendet werden. Ihre Angaben bleiben im Formular. Bitte erneut versuchen oder uns auf Instagram kontaktieren.","contact":"Kontakt über Instagram"},"en":{"cta":"For venues — request a promotional video","heading":"Premium cocktail advertising videos","intro":"For bars, cafés, restaurants and hotels. Atmospheric videos for Instagram Reels, TikTok, YouTube Shorts, digital menus and advertising campaigns.","promise":"Receive a video concept and a quote within 24 hours on business days.","order":"Request a video for your venue","samples":"Examples of our work","packages":"Choose your package","from":"from","features":[["1 promotional video • 10–20 seconds • 9:16","Your venue's logo (if available)","1 revision round"],["3 promotional videos • 9:16","Brand styling and covers","Versions for Reels, TikTok and Shorts"],["5 promotional videos","Individual visual style","Advertising variants and digital menu adaptation"]],"terms":"Starting prices for business customers. Final price, tax details, delivery, formats and usage rights are agreed in an individual quote. We use AI and digital editing.","form":"Request a no-obligation quote","name":"Your name","venue":"Venue name","city":"City","email":"Email","messenger":"Telegram (optional)","instagram":"Instagram (optional)","package":"Package","custom":"Custom request","cocktail":"Which cocktail should we feature? Your preferences","send":"Send enquiry","note":"No obligation or advance payment. Your details are submitted via Formspree to handle and reply to your enquiry. Please do not send confidential information.","sending":"Sending enquiry…","ok":"Enquiry sent! Thank you for your interest in MixLabo.","fail":"Unable to send your enquiry. Your details remain in the form. Please try again or contact us on Instagram.","contact":"Contact us on Instagram"}};
@@ -445,7 +484,7 @@ function wireReviews(t){
   };
   drawReviews(t)
 }
-document.getElementById('panel').addEventListener('play',e=>{if(e.target.tagName==='VIDEO')document.querySelectorAll('#panel video').forEach(v=>{if(v!==e.target)v.pause()})},true);
+document.getElementById('panel').addEventListener('play',e=>{if(e.target.tagName==='VIDEO')document.querySelectorAll('#panel video').forEach(v=>{if(v!==e.target&&!v.paused)v.pause()})},true);
 document.getElementById('review-entry').onclick=()=>show('reviews');
 render();
 </script><script>
