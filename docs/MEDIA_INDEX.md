@@ -611,3 +611,5 @@
 - [SCREWDRIVER](../mix50/approved/2026-12-26-video-posters/screwdriver.webp) — кадр 4.258 с из `mix50/screwdriver.mp4`; blob `02a1ab069879651a9bbfacd1a2aa67a8cc36fa05`.
 - [GREYHOUND](../mix50/approved/2026-12-26-video-posters/greyhound.webp) — кадр 4.229 с из `mix50/greyhound.mp4`; blob `b6e4c94492bbfaec47f9f2044812a185c45a69d7`.
 - [BLOODY MARY](../mix50/approved/2026-12-26-video-posters/bloody-mary.webp) — кадр 4.142 с из `mix50/bloody-mary.mp4`; blob `fa764c0b89d8164565c20a1591715b6d99c30db7`.
+
+- Публичный контроль: коммит 0f9936c81e0da6425c8191ca79eb846668d66975, GitHub Pages run 51987942966 — completed/success. Публичный index.html совпадает с проверенным исходником; все 50 новых WebP получены с mixlabo.de и побайтово совпадают с извлечёнными кадрами. Chrome: 50 алкогольных карточек с новыми обложками в RU/DE/EN; счётчики 150/50/50/50 сохранены, визуально проверены первые карточки. iPhone/Safari отдельно не проверен. Ролики и каталог рецептов не изменены.
