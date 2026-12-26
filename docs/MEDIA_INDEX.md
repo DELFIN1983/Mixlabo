@@ -557,3 +557,57 @@
 - `mix50/approved/2026-12-21-video/raspberry-cocktail-with-cream.mp4` — одобренный ролик 8 с, H.264/AAC 720×1280, 24 fps; 3 571 864 байта, blob `4f592f380957f575e55c793665c04677339127bf`. Исходник в Library: MixLabo_Raspberry_Cream_Flow.mp4. Старый MP4 не удалён; обложка пока сохранена, новая редакция рецепта включает ванильное мороженое.
 
 - `mix50/approved/2026-12-21-video/strawberry-cocktail-with-cream.mp4` — 8 с, H.264 540×960, 24 fps, 2 481 175 байт, Git blob `1cb82b04981e4e50888836becced74e51175ee73`. Исходник Flow GIF 270×480 128 кадров; без звука, масштабирование для совместимости, логотип в финале. Старое медиа не удалено.
+
+
+## 26.12.2026 · Алкогольные видео — обложки из фактических кадров
+- 50 WebP, извлечённых из 50 соответствующих MP4; исходные видео и рецептурные изображения не изменены. Все новые изображения визуально сверены по кадрам. Привязка по пути MP4. Публичный контроль после развёртывания отдельно.
+- [VIOLET KISS](../mix50/approved/2026-12-26-video-posters/violet-kiss.webp) — кадр 5.6 с из `MixLabo_Violet_Kiss.mp4?v=313`; blob `b5ae0c061ce4774f00ff45881a870fcdc82078ac`.
+- [BELLINI](../mix50/approved/2026-12-26-video-posters/bellini.webp) — кадр 4.2 с из `MixLabo_Bellini.mp4?v=313`; blob `bec8bf604de6a8dc2b3c7fb276764f274a6d6e87`.
+- [NEGRONI](../mix50/approved/2026-12-26-video-posters/negroni.webp) — кадр 4.2 с из `MixLabo_Negroni.mp4?v=313`; blob `dd6623d1ce6597503d326a1e517eff79cf6d38bd`.
+- [FIRE WHISKY](../mix50/approved/2026-12-26-video-posters/fire-whisky.webp) — кадр 2 с из `MixLabo_Fire_Whisky.mp4?v=313`; blob `01d0e6e37dbfd36b80929b4e4dbb15167d9c65e1`.
+- [SMOKY ROSE](../mix50/approved/2026-12-26-video-posters/smoky-rose.webp) — кадр 5.6 с из `MixLabo_Smoky_Rose.mp4?v=313`; blob `871eaf4ebfc28427291970db6aed0c48b3dfdc99`.
+- [RED TEMPTATION](../mix50/approved/2026-12-26-video-posters/red-temptation.webp) — кадр 5.6 с из `MixLabo_Red_Temptation.mp4?v=313`; blob `7d7cb5321b687d437a9243d84bd29ed13d583c89`.
+- [BLUE PASSION](../mix50/approved/2026-12-26-video-posters/blue-passion.webp) — кадр 5.6 с из `MixLabo_Blue_Passion.mp4?v=313`; blob `35fb214ac38727116eeabb2daff3695823f07784`.
+- [EMERALD KISS](../mix50/approved/2026-12-26-video-posters/emerald-kiss.webp) — кадр 7.023 с из `MixLabo_Emerald_Kiss_with_recipe.mp4`; blob `edb7969781735f6662fd5573bad78fe309f80f5f`.
+- [RUBY FIRE](../mix50/approved/2026-12-26-video-posters/ruby-fire.webp) — кадр 2 с из `MixLabo_Ruby_Fire_with_recipe.mp4?v=313`; blob `662a4dd9e82e13558ea6345fe7bd419d69c84985`.
+- [BLUE LAGOON NIGHT](../mix50/approved/2026-12-26-video-posters/blue-lagoon-night.webp) — кадр 1.388 с из `MixLabo_Blue_Lagoon_Night_with_recipe.mp4`; blob `75a3d150ee3906cb08fac0cb66a6bbc5baee47da`.
+- [GOLDEN SUNSET](../mix50/approved/2026-12-26-video-posters/golden-sunset.webp) — кадр 2 с из `MixLabo_Golden_Sunset_with_recipe.mp4`; blob `86cddbb34c7ca9f1a774d4e331a0261bcbc63b74`.
+- [PINK FANTASY](../mix50/approved/2026-12-26-video-posters/pink-fantasy.webp) — кадр 5.658 с из `mix50/pink-fantasy.mp4`; blob `f791ef061946022cb090169b90337dc3b739c51b`.
+- [BLACK DIAMOND](../mix50/approved/2026-12-26-video-posters/black-diamond.webp) — кадр 2 с из `mix50/black-diamond.mp4`; blob `af2754445e5d3de1944ea7c0b70c231415797c00`.
+- [CLASSIC MARGARITA](../mix50/approved/2026-12-26-video-posters/classic-margarita.webp) — кадр 1.845 с из `mix50/classic-margarita.mp4`; blob `3ed779f46e91f9dfba60ce085cc1e5be01b61d80`.
+- [WHITE PEARL](../mix50/approved/2026-12-26-video-posters/white-pearl.webp) — кадр 2 с из `mix50/white-pearl.mp4`; blob `ba2071b5a506c3ad8e3dec9dc45dd03ca1e9e291`.
+- [AMBER ROYAL](../mix50/approved/2026-12-26-video-posters/amber-royal.webp) — кадр 2 с из `mix50/amber-royal.mp4`; blob `a34fe708a7f422b806e7643d9d8e80adb07dd9d4`.
+- [DAIQUIRI](../mix50/approved/2026-12-26-video-posters/daiquiri.webp) — кадр 1.845 с из `mix50/daiquiri.mp4`; blob `e45eb7c7213a76b84a664c45761e296e625bbd96`.
+- [PURPLE DREAM](../mix50/approved/2026-12-26-video-posters/purple-dream.webp) — кадр 3.593 с из `mix50/purple-dream.mp4`; blob `ff5eb18b1889fe95e0f96971a1914802a34f6fb3`.
+- [MANHATTAN](../mix50/approved/2026-12-26-video-posters/manhattan.webp) — кадр 1.845 с из `mix50/manhattan.mp4`; blob `63f62050963a61a41dced209176c442647e25707`.
+- [VOLCANO](../mix50/approved/2026-12-26-video-posters/volcano.webp) — кадр 3.593 с из `mix50/volcano.mp4`; blob `b00e26df08261b3dcf4175933f289ce94d4a0885`.
+- [DRY MARTINI](../mix50/approved/2026-12-26-video-posters/dry-martini.webp) — кадр 1.845 с из `mix50/dry-martini.mp4`; blob `ae1f86a5d0b696bbbc086568525a49328763de85`.
+- [AMERICANO](../mix50/approved/2026-12-26-video-posters/americano.webp) — кадр 2 с из `mix50/americano.mp4`; blob `9b36c087742e7938aa672868475c4cace9039d85`.
+- [VODKA MARTINI](../mix50/approved/2026-12-26-video-posters/vodka-martini.webp) — кадр 1.845 с из `mix50/vodka-martini.mp4`; blob `1adcd20a2aa8d21719fe924a4a53c3672e502d63`.
+- [BOULEVARDIER](../mix50/approved/2026-12-26-video-posters/boulevardier.webp) — кадр 2 с из `mix50/boulevardier.mp4`; blob `1763d7416fcbe2720583c7d6bb0cf702c4f20c18`.
+- [SIDECAR](../mix50/approved/2026-12-26-video-posters/sidecar.webp) — кадр 1.845 с из `mix50/sidecar.mp4`; blob `889c86fcfb1155c3bee7dd732f36e7ed246d3fb2`.
+- [OLD FASHIONED](../mix50/approved/2026-12-26-video-posters/old-fashioned.webp) — кадр 1.969 с из `mix50/old-fashioned.mp4`; blob `48f47090cf9859a024da5dc5331aaf1490c39550`.
+- [COSMOPOLITAN](../mix50/approved/2026-12-26-video-posters/cosmopolitan.webp) — кадр 1.845 с из `mix50/cosmopolitan.mp4`; blob `8fa35b9a24ca6c0c19e601c91b011972577024c7`.
+- [WHISKY SOUR](../mix50/approved/2026-12-26-video-posters/whisky-sour.webp) — кадр 2 с из `mix50/whisky-sour.mp4`; blob `e2d24f1ed09dff73a11fb5fbd6b6e72f85538879`.
+- [HEMINGWAY DAIQUIRI](../mix50/approved/2026-12-26-video-posters/hemingway-daiquiri.webp) — кадр 1.845 с из `mix50/hemingway-daiquiri.mp4`; blob `4564b9dd80c860e8102342acd8fdcb778f4853b9`.
+- [AMARETTO SOUR](../mix50/approved/2026-12-26-video-posters/amaretto-sour.webp) — кадр 2 с из `mix50/amaretto-sour.mp4`; blob `761873e11ab6b2f261fb21303a4f104722a1dcab`.
+- [BEE'S KNEES](../mix50/approved/2026-12-26-video-posters/bee-s-knees.webp) — кадр 1.845 с из `mix50/bee-s-knees.mp4`; blob `6f4f0986e0e5c546993712114638751a5114d222`.
+- [BLACK RUSSIAN](../mix50/approved/2026-12-26-video-posters/black-russian.webp) — кадр 2 с из `mix50/black-russian.mp4`; blob `f2b2d5b1ef80eb276b9e7dd5dae665a124784223`.
+- [FRENCH MARTINI](../mix50/approved/2026-12-26-video-posters/french-martini.webp) — кадр 1.845 с из `mix50/french-martini.mp4`; blob `a7c3a3b412afca298f99789aa05d05da5e3d5b2c`.
+- [WHITE RUSSIAN](../mix50/approved/2026-12-26-video-posters/white-russian.webp) — кадр 2 с из `mix50/white-russian.mp4`; blob `f418534e83a2be807712852184fdf22bb7271763`.
+- [TOM COLLINS](../mix50/approved/2026-12-26-video-posters/tom-collins.webp) — кадр 3.593 с из `mix50/tom-collins.mp4`; blob `85681d06a9d27f8a59bb605008629746684ff697`.
+- [DARK AND STORMY STYLE](../mix50/approved/2026-12-26-video-posters/dark-and-stormy-style.webp) — кадр 5.717 с из `mix50/dark-and-stormy-style.mp4`; blob `c10567cc49d48bd7418ded87b9e43095625da0cd`.
+- [MOSCOW MULE](../mix50/approved/2026-12-26-video-posters/moscow-mule.webp) — кадр 3.593 с из `mix50/moscow-mule.mp4`; blob `fc50b9193a929a3b2623b8cc3b34aa78809f35cc`.
+- [ORANGE APERITIF SPRITZ](../mix50/approved/2026-12-26-video-posters/orange-aperitif-spritz.webp) — кадр 5.804 с из `mix50/orange-aperitif-spritz.mp4`; blob `39e3dc53b9578ebd52e8488ba51aa4bb750d761b`.
+- [HUGO SPRITZ](../mix50/approved/2026-12-26-video-posters/hugo-spritz.webp) — кадр 3.593 с из `mix50/hugo-spritz.mp4`; blob `948157ba4c0c85ca99ac05720a922e1bf23bcd39`.
+- [SEA BREEZE](../mix50/approved/2026-12-26-video-posters/sea-breeze.webp) — кадр 5.746 с из `mix50/sea-breeze.mp4`; blob `2c5f1b88e0499cb3a987c87695b9f34b8bd182c6`.
+- [BAY BREEZE](../mix50/approved/2026-12-26-video-posters/bay-breeze.webp) — кадр 3.593 с из `mix50/bay-breeze.mp4`; blob `ccf7851af959e4a19c0fdc260445c119e17d9554`.
+- [MAI TAI](../mix50/approved/2026-12-26-video-posters/mai-tai.webp) — кадр 6.037 с из `mix50/mai-tai.mp4`; blob `38322e4c2229161b448db41df70f38e7cfb53fa2`.
+- [GIN FIZZ](../mix50/approved/2026-12-26-video-posters/gin-fizz.webp) — кадр 4.871 с из `mix50/gin-fizz.mp4`; blob `b7192a7ac4528dbe5be81e29a000301555e7cf48`.
+- [PALOMA](../mix50/approved/2026-12-26-video-posters/paloma.webp) — кадр 4.842 с из `mix50/paloma.mp4`; blob `469f79b2d330a81f990d0a58fd58356405956d74`.
+- [FRENCH 75](../mix50/approved/2026-12-26-video-posters/french-75.webp) — кадр 4.462 с из `mix50/french-75.mp4`; blob `64fad4db7030445f70346efa9bfc17ac80036616`.
+- [MIMOSA](../mix50/approved/2026-12-26-video-posters/mimosa.webp) — кадр 4.433 с из `mix50/mimosa.mp4`; blob `e01afc95d59abec1fd333bbaff7e4c0c6a697790`.
+- [KIR ROYALE STYLE](../mix50/approved/2026-12-26-video-posters/kir-royale-style.webp) — кадр 4.346 с из `mix50/kir-royale-style.mp4`; blob `b8d0653a479196abfaea4ee47d30e501bff551eb`.
+- [SCREWDRIVER](../mix50/approved/2026-12-26-video-posters/screwdriver.webp) — кадр 4.258 с из `mix50/screwdriver.mp4`; blob `02a1ab069879651a9bbfacd1a2aa67a8cc36fa05`.
+- [GREYHOUND](../mix50/approved/2026-12-26-video-posters/greyhound.webp) — кадр 4.229 с из `mix50/greyhound.mp4`; blob `b6e4c94492bbfaec47f9f2044812a185c45a69d7`.
+- [BLOODY MARY](../mix50/approved/2026-12-26-video-posters/bloody-mary.webp) — кадр 4.142 с из `mix50/bloody-mary.mp4`; blob `fa764c0b89d8164565c20a1591715b6d99c30db7`.
